@@ -1,8 +1,8 @@
 # 3 · Who makes the next move?
 
-[Course](../README.md) · [Chapter 3, pages 10–13](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a08011a884689e44f6fd7ef0a1d34a1780767be0/chapters/03-rx-net.md) · [Next lesson](04-first-principles.md)
+[Course](../README.md) · [Chapter 3, pages 11–18](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/chapters/03-rx-net.md) · [Next lesson](04-first-principles.md)
 
-**Learning goal** · Explain the difference between asking for the next value and receiving a notification. Translate an old timing example by predicting its behavior.
+**Learning goal** · Explain the difference between asking for the next value and receiving a notification. Show how first-class event sources let a single rule work across APIs. Translate an old timing example by predicting its behavior.
 
 ## Run the card exercise twice
 
@@ -14,7 +14,39 @@ Place the four cards from Lesson 2 face down. Put the reader on one side of the 
 
 > Did the second round become a pull sequence when I dealt those cards quickly? Who actually made the next move?
 
-Speed and initiative are separate. Show the .NET and JavaScript names on page 11. Trace the connection towards the source and the delivered values back towards the reader. Take the address away. The reader can leave without being told that the producer has run out of cards.
+Speed and initiative are separate. Show the .NET and JavaScript names on page 12. Trace the connection towards the source and the delivered values back towards the reader. Take the address away. The reader can leave without being told that the producer has run out of cards.
+
+## One unifying interface for event sources
+
+**Screen** · Show three cards labelled “Favourite button”, “Speech recognizer” and “Ticket reader”. Keep all code hidden. The purpose of this exercise is to combine the sources before any station has been chosen.
+
+> I can hand you a function that displays a station. Can I also hand you the source of every future selection, so that you can decide what to do with it?
+
+Put a fourth card beside the others. It says **Keep the first nonblank station name**. Ask where this rule should go. Would the button need to know about the ticket reader? Would the ticket reader need to know whether somebody had already spoken?
+
+### Turn the three cards over
+
+| What we start with | What changes at the adapter | What the rule receives |
+| --- | --- | --- |
+| A button with a click listener | Each click becomes the favourite station name. | A source of strings |
+| A speech API that calls a function once | The recognition result becomes a value. | A source of strings |
+| A ticket reader returning a Promise | Fulfilment supplies the station. Rejection signals failure. | A source of strings |
+
+Show pages 13–15, then pause on the signatures on page 16. Point first to `IObservable<string>` in Rx.NET, then to `Observable<string>` in RxJS. On the .NET side, explain that the delegate is a callable value, the click is one occurrence and the adapted event source is something a query can consume. Give F# credit for the earlier first-class event work.
+
+> Now I can put all three sources in a list. I can hand that list to a function. Here is the most useful part. What comes back is another source that we can pass on again.
+
+### Predict the winner
+
+Reveal the input order one item at a time. Speech reports three spaces. A click supplies Bern. The ticket reader resolves with Basel. A second click follows.
+
+Ask viewers to predict both **which station appears** and **when the listener can be removed**. Run `npm run demo:sources` in the book checkout. The demonstration uses a local event target and controlled speech and ticket results, with no microphone or scanner.
+
+Show [the adapters and the rule](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/src/station-sources.ts). Follow `firstStation` down the screen. The merged source supplies a candidate. Trimming and filtering reject the spaces. Bern passes, `take(1)` ends the choice and the click listener is removed. The ticket operation still resolves. Its late value cannot reach this consumer.
+
+Point to the [independent-subscription test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/test/station-sources.test.mjs). Two observers can own separate work. Disconnecting one leaves the other able to choose a station. Ask what would change if both observed the same existing Promise.
+
+**Bridge to timing** · A common interface lets us apply one rule to these sources. It leaves us free to ask a second question. When should an edit be allowed through?
 
 ## Translate a timing rule
 
@@ -27,7 +59,7 @@ Ask the viewer to predict **values and times** for two different rules. Leave th
 | Restart the wait on each edit | `debounceTime(100)` sends Ber at 190 and Bern at 330. |
 | Pass the first immediately and close the gate for 100 ms | Default `throttleTime(100)` sends B at 0 and Bern at 230. |
 
-Show demo section 3 and the [two operator choices](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a08011a884689e44f6fd7ef0a1d34a1780767be0/src/station-search.ts). Both runs delivered two values. Counting them alone could never settle our translation.
+Show demo section 3 and the [two operator choices](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/src/station-search.ts). Both runs delivered two values. Counting them alone could never settle our translation.
 
 ## Pause on the empty desk
 

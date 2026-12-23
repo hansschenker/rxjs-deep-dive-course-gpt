@@ -1,6 +1,6 @@
 # 1 · How did Berlin get back on the screen?
 
-[Course](../README.md) · [Chapter 1, pages 3–5](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a08011a884689e44f6fd7ef0a1d34a1780767be0/chapters/01-history-and-evolution.md) · [Next lesson](02-linq.md)
+[Course](../README.md) · [Chapter 1, pages 3–6](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/chapters/01-history-and-evolution.md) · [Next lesson](02-linq.md)
 
 **Learning goal** · Explain why coordinating successful replies can be a separate job from finding the right stations.
 
@@ -21,13 +21,13 @@ Pause. Let the viewer name a possibility before showing the log. Make clear that
 | 330 ms · Bern starts | Which request finishes first? | Give the two durations, 240 ms for Ber and 50 ms for Bern. |
 | 380 ms and 430 ms | Which answer stays on screen? | Bern arrives first. Ber is allowed to replace it. |
 
-Reveal section 1 of [the demo](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a08011a884689e44f6fd7ef0a1d34a1780767be0/src/demo.ts). Identify the two starts and the two replies. Point out that the log prints the work done by the workflow. The edit at 230 ms appears in the input schedule above it.
+Reveal section 1 of [the demo](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/src/demo.ts). Identify the two starts and the two replies. Point out that the log prints the work done by the workflow. The edit at 230 ms appears in the input schedule above it.
 
 ## Bring in the history
 
 > An early Microsoft exercise asked programmers to solve much the same problem with a Wikipedia search. Its authors even described a debate about what a new request should do to the old one. Now imagine that each request dispatches a different parcel. Would you still want the second request to silence the first?
 
-Show the historical table on page 4. Introduce LINQ’s query vocabulary, the Microsoft Rx team’s move to push delivery and the early JavaScript implementation. Use page 5 to distinguish the older API, the version 5 rewrite and pipeable operators in 5.5. Keep the book’s links available in the lesson notes.
+Show the historical table on page 4. Introduce LINQ’s query vocabulary, the Microsoft Rx team’s move to push delivery and the early JavaScript implementation. Use page 5 to distinguish the older API, the version 5 rewrite and pipeable operators in 5.5. Page 6 links to 24 of Matthew Podwysocki’s early articles. Point out *Composing Callbacks* as a preview of Lesson 3.
 
 ## Leave one question open
 

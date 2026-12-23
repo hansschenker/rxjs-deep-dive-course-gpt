@@ -1,6 +1,6 @@
 # 4 · When does an answer become stale?
 
-[Course](../README.md) · [Chapter 4, pages 14–19](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a08011a884689e44f6fd7ef0a1d34a1780767be0/chapters/04-first-principles.md) · [Full-size figure](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/a08011a884689e44f6fd7ef0a1d34a1780767be0/figures/when-ber-closes.svg)
+[Course](../README.md) · [Chapter 4, pages 19–24](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/chapters/04-first-principles.md) · [Full-size figure](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/a7baf508c98fa3b4937304674f34adc36a07306c/figures/when-ber-closes.svg)
 
 **Learning goal** · Choose where cancellation belongs by identifying the event that invalidates a result. Verify the answer with a subscription trace.
 
@@ -14,7 +14,7 @@ Write the answers on separate lines. The latest started lookup is Ber. The lates
 
 Use the following figure from the book. Cover row B at first. During the explanation, distinguish the wait from the lookup. A wait can be cancelled before a lookup exists.
 
-![The first policy delivers Ber at 300 ms. The second cancels it at 230 ms. Both deliver Bern at 380 ms.](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/a08011a884689e44f6fd7ef0a1d34a1780767be0/figures/when-ber-closes.svg)
+![The first policy delivers Ber at 300 ms. The second cancels it at 230 ms. Both deliver Bern at 380 ms.](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/a7baf508c98fa3b4937304674f34adc36a07306c/figures/when-ber-closes.svg)
 
 | Point to | Ask the audience | Reveal |
 | --- | --- | --- |
@@ -25,13 +25,13 @@ Use the following figure from the book. Cover row B at first. During the explana
 
 ## Show the code last
 
-Open [the two workflows](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a08011a884689e44f6fd7ef0a1d34a1780767be0/src/station-search.ts). In `latestAfterSilence` trace the path from an edit to the switch. In `latestOnEdit` draw a box around the timer and its lookup. That whole box belongs to one edit. The outer switch can dispose of both.
+Open [the two workflows](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/src/station-search.ts). In `latestAfterSilence` trace the path from an edit to the switch. In `latestOnEdit` draw a box around the timer and its lookup. That whole box belongs to one edit. The outer switch can dispose of both.
 
 Show demo section 4. Point to `230 ms cancel Ber`. A cancellation in our timer-backed example releases scheduled work. Real network teardown depends on the adapter. A reply already displayed requires a separate action to clear it.
 
 ## Give the viewer a harder test
 
-Use the [equal-output test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a08011a884689e44f6fd7ef0a1d34a1780767be0/test/station-search.test.mjs). Let the Ber lookup take 240 ms again. Both workflows deliver only Bern at 380. One closes Ber at 330, the other at 230. Ask learners to name the test that would catch the difference before showing the Branch assertions.
+Use the [equal-output test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/test/station-search.test.mjs). Let the Ber lookup take 240 ms again. Both workflows deliver only Bern at 380. One closes Ber at 330, the other at 230. Ask learners to name the test that would catch the difference before showing the Branch assertions.
 
 > A screen recording can show us what appeared. It cannot tell us how long the old request stayed connected. For that, we have to watch the connection.
 
