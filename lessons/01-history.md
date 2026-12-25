@@ -1,6 +1,6 @@
 # 1 · How did Berlin get back on the screen?
 
-[Course](../README.md) · [Chapter 1, pages 3–12](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/chapters/01-history-and-evolution.md) · [Next lesson](02-linq.md)
+[Course](../README.md) · [Chapter 1, pages 3–12](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/01-history-and-evolution.md) · [Next lesson](02-linq.md)
 
 **Learning goal** · Explain why coordinating successful replies can be a separate job from finding the right stations.
 
@@ -21,7 +21,7 @@ Pause. Let the viewer name a possibility before showing the log. Make clear that
 | 330 ms · Bern starts | Which request finishes first? | Give the two durations, 240 ms for Ber and 50 ms for Bern. |
 | 380 ms and 430 ms | Which answer stays on screen? | Bern arrives first. Ber is allowed to replace it. |
 
-Reveal section 1 of [the demo](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/demo.ts). Identify the two starts and the two replies. Point out that the log prints the work done by the workflow. The edit at 230 ms appears in the input schedule above it.
+Reveal section 1 of [the demo](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/demo.ts). Identify the two starts and the two replies. Point out that the log prints the work done by the workflow. The edit at 230 ms appears in the input schedule above it.
 
 ## Bring in the history
 

@@ -1,8 +1,8 @@
 # 4 · When does an answer become stale?
 
-[Course](../README.md) · [Chapter 4, pages 25–32](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/chapters/04-first-principles.md) · [Full-size figure](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/6991f16191988ca409c34f686b61d63f1409ab2d/figures/when-ber-closes.svg)
+[Course](../README.md) · [Chapter 4, pages 25–35](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/04-first-principles.md) · [Full-size figure](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/d0382e9e790d0296c0a4afe044f485b137c82a83/figures/when-ber-closes.svg)
 
-**Learning goal** · Choose where cancellation belongs by identifying the event that invalidates a result. Verify the answer with a subscription trace. Then use [two levels of reactive computation](#a-two-level-teaching-model) to predict what a page will do next and which displays share the work.
+**Learning goal** · Choose where cancellation belongs by identifying the event that invalidates a result. Verify the answer with a subscription trace. Then use [two levels of reactive computation](#a-two-level-teaching-model) to predict what a page will do next and which displays share the work. In the [three-level model](#a-three-level-teaching-model), compare four flattening policies and decide who owns a shared station search.
 
 ## Return to the viewer’s decision
 
@@ -12,9 +12,9 @@ Write the answers on separate lines. The latest started lookup is Ber. The lates
 
 ## Reveal one timeline at a time
 
-Use the following figure from the reader’s lab on page 33. Cover row B at first. During the explanation, distinguish the wait from the lookup. A wait can be cancelled before a lookup exists.
+Use the following figure from the reader’s lab on page 36. Cover row B at first. During the explanation, distinguish the wait from the lookup. A wait can be cancelled before a lookup exists.
 
-![The first policy delivers Ber at 300 ms. The second cancels it at 230 ms. Both deliver Bern at 380 ms.](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/6991f16191988ca409c34f686b61d63f1409ab2d/figures/when-ber-closes.svg)
+![The first policy delivers Ber at 300 ms. The second cancels it at 230 ms. Both deliver Bern at 380 ms.](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/d0382e9e790d0296c0a4afe044f485b137c82a83/figures/when-ber-closes.svg)
 
 | Point to | Ask the audience | Reveal |
 | --- | --- | --- |
@@ -25,19 +25,19 @@ Use the following figure from the reader’s lab on page 33. Cover row B at firs
 
 ## Show the code last
 
-Open [the two workflows](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/station-search.ts). In `latestAfterSilence` trace the path from an edit to the switch. In `latestOnEdit` draw a box around the timer and its lookup. That whole box belongs to one edit. The outer switch can dispose of both.
+Open [the two workflows](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/station-search.ts). In `latestAfterSilence` trace the path from an edit to the switch. In `latestOnEdit` draw a box around the timer and its lookup. That whole box belongs to one edit. The outer switch can dispose of both.
 
 Show demo section 4. Point to `230 ms cancel Ber`. A cancellation in our timer-backed example releases scheduled work. Real network teardown depends on the adapter. A reply already displayed requires a separate action to clear it.
 
 ## Give the viewer a harder test
 
-Return to page 29. Use the [equal-output test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/station-search.test.mjs). Let the Ber lookup take 240 ms again. Both workflows deliver only Bern at 380. One closes Ber at 330, the other at 230. Ask learners to name the test that would catch the difference before showing the Branch assertions.
+Return to page 29. Use the [equal-output test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/station-search.test.mjs). Let the Ber lookup take 240 ms again. Both workflows deliver only Bern at 380. One closes Ber at 330, the other at 230. Ask learners to name the test that would catch the difference before showing the Branch assertions.
 
 > A screen recording can show us what appeared. It cannot tell us how long the old request stayed connected. For that, we have to watch the connection.
 
 ## A two-level teaching model
 
-[Book, pages 30–32](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/chapters/04-first-principles.md#a-two-level-teaching-model) · [Pagination experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/pagination-demo.ts) · [Workflow](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/pagination.ts) · [Tests](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/pagination.test.mjs)
+[Book, pages 30–32](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/04-first-principles.md#a-two-level-teaching-model) · [Pagination experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/pagination-demo.ts) · [Workflow](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/pagination.ts) · [Tests](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/pagination.test.mjs)
 
 > We just watched two searches give the same answer after doing different amounts of work. Let’s see if we can spot that difference with a list of stations and a little number beside it.
 
@@ -63,7 +63,7 @@ Give the viewer time to write both answers. Reveal **4** and **`/last`** togethe
 
 > Does E count? Yes. The badge reaches five. The missing link tells us to stop asking for pages. What would we do with an empty page that *did* carry a link?
 
-Keep the count and follow the link. Save the [empty page test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/pagination.test.mjs#L58-L66) for the code walkthrough. Ask the viewer to name one fact that travels forward and one that determines the next step before moving on.
+Keep the count and follow the link. Save the [empty page test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/pagination.test.mjs#L58-L66) for the code walkthrough. Ask the viewer to name one fact that travels forward and one that determines the next step before moving on.
 
 ### Level 2 — Computational topology
 
@@ -103,7 +103,7 @@ Show the cancellation of `/middle` and the start of `/other` at 15 ms. There is 
 
 ### Read the pipeline after the predictions
 
-Open [`createResults`](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/pagination.ts#L17-L38). Keep the operators in view. Ask the viewer to point to the decision that explains each observation.
+Open [`createResults`](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/pagination.ts#L17-L38). Keep the operators in view. Ask the viewer to point to the decision that explains each observation.
 
 | Observation | Where to point |
 | --- | --- |
@@ -113,7 +113,7 @@ Open [`createResults`](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/b
 | The badge can join late and keep page two alive. | `shareReplay({ bufferSize: 1, refCount: true })` shares the latest list and releases active work when the last observer leaves. |
 | Counting opens no extra request in run 1. | `map(countItems)` reads the length of the same shared list. |
 
-Now show [where the two displays connect](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/pagination-demo.ts#L34-L45). Both arrangements use the same operators. In run 1, `badge` refers to `list`. In run 2, the badge gets a second instance from a separate call to `createResults`. Compare the [single subscription per page](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/pagination.test.mjs#L34-L44) with [two subscriptions per page](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/pagination.test.mjs#L151-L164).
+Now show [where the two displays connect](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/pagination-demo.ts#L34-L45). Both arrangements use the same operators. In run 1, `badge` refers to `list`. In run 2, the badge gets a second instance from a separate call to `createResults`. Compare the [single subscription per page](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/pagination.test.mjs#L34-L44) with [two subscriptions per page](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/pagination.test.mjs#L151-L164).
 
 Point to `of('/first')` as the reason the separate badge can start late. Return to the empty page test and find the link that keeps the Loop going. Remind viewers that a real request adapter must support cancellation for the underlying transfer to stop.
 
@@ -121,10 +121,84 @@ Point to `of('/first')` as the reason the separate badge can start late. Return 
 
 > Move only the accumulation step outside the switch. Refresh at 15 milliseconds again. Which matches survive?
 
-Pause, then show the [two placements of the accumulator](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/pagination.test.mjs#L89-L127). Outside the switch, the accumulator survives the refresh and the list becomes **[A, B, X]**. Inside, it starts fresh and the list becomes **[X]**. Invite viewers to run `npm test` in the book checkout and find both assertions.
+Pause, then show the [two placements of the accumulator](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/pagination.test.mjs#L89-L127). Outside the switch, the accumulator survives the refresh and the list becomes **[A, B, X]**. Inside, it starts fresh and the list becomes **[X]**. Invite viewers to run `npm test` in the book checkout and find both assertions.
 
-**Closing card** · [Essential Statement 172](https://github.com/hansschenker/rxjs-cse-glossary/blob/cebdefcbcf5f958bb7f411da96ac2fa55d70ab7f/ESSENTIAL-STATEMENTS.md#computational-movement-and-topology)
+**Transition card** · [Essential Statement 172](https://github.com/hansschenker/rxjs-cse-glossary/blob/cebdefcbcf5f958bb7f411da96ac2fa55d70ab7f/ESSENTIAL-STATEMENTS.md#computational-movement-and-topology)
 
 > **Follow one result to understand movement. Follow the connections to understand who shares the work.**
+
+## A three-level teaching model
+
+[Book, pages 33–35](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/04-first-principles.md#a-three-level-teaching-model) · [Six runs](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/flattening-demo.ts) · [Workflows](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/flattening.ts) · [Tests](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/flattening.test.mjs) · [Examples gallery](https://github.com/hansschenker/rxjs-examples/blob/7f03671b43c2fe8985481342d33f9c407060ee6d/README.md#three-levels-of-reactive-learning)
+
+**Presenter setup** · Run `npm run demo:flattening` in the [book checkout](../README.md#prepare-the-demonstration-once). Split the output at the six titles. Keep the titles and the operator names covered until the predictions are in. Use [04.4](../figures/flattening-question.svg) for the question and [04.5](../figures/flattening-policies.svg) for the reveal.
+
+> We used two ways to read a workflow. We followed a result and we followed its connections. Now let’s use both to learn from one search. First we’ll watch it. Then we’ll change a rule. Finally we’ll decide what should happen when a traveller closes the list.
+
+### Level 1 — Reactive Examples
+
+**Screen · 04.4** · Reset the clock. These are two requests that have already reached the search. Set aside the earlier wait for quiet. Each lookup needs the time on its card **from the moment it starts**.
+
+![A arrives at zero and needs 300 ms. B arrives at 100 ms and needs 50 ms. Does B start now? May A still reply?](../figures/flattening-question.svg)
+
+> The traveller wants suggestions for the latest request. Ber is still running. Here comes the last letter of Bern. What has to happen right now? What will we see 50 milliseconds later?
+
+**Pause for a prediction.** Show only `150 ms  reply B · Bern` from run 2. Ask whether that line proves the earlier search was cancelled. Now uncover `0 ms  start A`, `100 ms  cancel A` and `100 ms  start B`. Advance to 300 ms. There is no second reply.
+
+**Transition** · Play just the first reply of run 1. It is the very same line.
+
+> Could Berlin still come back in this run? How would you find out before 300 milliseconds?
+
+### Level 2 — Reactive Experiments
+
+**Hold the input fixed.** Keep 04.4 on screen. The input ends at 101 ms. Read out the four rules in the first column below. For each, give the viewer time to write down when B starts and which replies they expect. Remind them they may write “never”.
+
+**Reveal · 04.5** · Start at the dotted line. Uncover one row at a time as you play runs 1–4. Point to a connection before tracing it to a reply.
+
+![The four timelines distinguish overlap, cancellation at 100 ms, waiting until 300 ms and a request that never starts.](../figures/flattening-policies.svg)
+
+| Rule | Where to point | Answer to reveal |
+| --- | --- | --- |
+| Allow overlap · `mergeMap` | Two solid lines after 100 ms | B replies at 150 ms. A can still replace it at 300 ms. |
+| Only latest · `switchMap` | The cross on A at 100 ms | B starts immediately. Its reply at 150 ms is the only one. |
+| Queue · `concatMap` | The dashed line before B starts | A replies and completes at 300 ms. B then takes 50 ms and replies at 350 ms. |
+| Ignore while busy · `exhaustMap` | The barred circle at B’s arrival | Only A replies at 300 ms. B never connects. |
+
+> When we say “B was slow”, are we timing the lookup or the wait to get started?
+
+Trace 200 ms of waiting and 50 ms of work in run 3. Compare the `input complete` line at 101 ms with `result complete` at 350 ms. The queue still has a job to do. In run 2 the cancelled timer releases its scheduled work. With a real network call, what stops beyond the connection depends on the adapter.
+
+**Change just the timing.** Move B to 400 ms and end the input at 401 ms. Hide the operator labels.
+
+> I get A at 300 milliseconds and B at 450. Can you name the rule?
+
+All four fit. A has finished when B arrives. Ask the viewer to design an input that would distinguish the four again. Accept any arrival strictly between 0 and 300 ms that makes the replies distinguishable, such as 200 ms.
+
+### Level 3 — Reactive Applications
+
+**Screen · Runs 5 and 6** · Restore B to 100 ms. Ask the audience to choose the rule for station suggestions. Use **only latest**. Put the list and the count badge side by side. Each reads one shared model. Explain the two zeros at the beginning by showing the idle model followed by the model for loading Ber. Loading Bern clears the list again.
+
+> At 120 milliseconds I close the list. The badge is still on screen. The search needs 30 more milliseconds. Who gets to decide whether it finishes?
+
+Freeze both runs just before the list closes. Invite the viewer to write the last line for each run.
+
+| Run | At 120 ms | What to show next |
+| --- | --- | --- |
+| 5 · Close the list | Keep the badge connected. | At 150 ms the badge shows **2** and completes. The matches are Bern and Bern Wankdorf. |
+| 6 · Close both | Disconnect the badge too. | Reveal `120 ms  cancel B · Bern`. There is no reply or completion for either view. |
+
+**Show the code last.** Open the [four policies](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/flattening.ts#L7-L15). Ask which single choice changed. Then open [the station finder](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/flattening.ts#L32-L64). Follow the actions from `load` through the pure `update` function. Point to `scan` for memory and `shareReplay` before the Split for ownership. The first view activates the search. The last view to leave releases active work.
+
+**Verify** · Run `npm test`. Show the [Branch lifetimes](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/flattening.test.mjs#L12-L46) and the [two view arrangements](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/flattening.test.mjs#L75-L90). Ask what would happen if Bern failed and the traveller tried Zürich. In the [recovery test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/flattening.test.mjs#L104-L126), recovery belongs to the individual lookup. The next request still finds Zürich HB. Finish with the [four identical answers when the requests no longer overlap](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/flattening.test.mjs#L128-L141).
+
+### A question to take away
+
+> Return to the queue. The input has finished. B is waiting. At 120 milliseconds the only viewer leaves. Will B ever start?
+
+Let the audience choose. Reveal the [early departure test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/flattening.test.mjs#L48-L58). Closing the result cancels A and releases the queue. B never starts. Ask the viewer to name one case in their own application in which a job must survive the closing of a view. Where would they put the connection that keeps that job alive?
+
+**Closing card** · [Essential Statement 175](https://github.com/hansschenker/rxjs-cse-glossary/blob/143b1bcc39c8812b521f00579f1ac867d3ee1599/ESSENTIAL-STATEMENTS.md#what-the-rxjs-examples-teach)
+
+> **The domain changes. The reactive computation model remains the same.**
 
 End with the [Part I credits](../credits.md). Preview the next chapter by asking whether a bicycle dispatcher and an accountant need the very same total at the same moment.

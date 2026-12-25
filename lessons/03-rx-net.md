@@ -1,6 +1,6 @@
 # 3 · Who makes the next move?
 
-[Course](../README.md) · [Chapter 3, pages 17–24](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/chapters/03-rx-net.md) · [Next lesson](04-first-principles.md)
+[Course](../README.md) · [Chapter 3, pages 17–24](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/03-rx-net.md) · [Next lesson](04-first-principles.md)
 
 **Learning goal** · Explain the difference between asking for the next value and receiving a notification. Show how first-class event sources let a single rule work across APIs. Translate an old timing example by predicting its behavior.
 
@@ -42,9 +42,9 @@ Reveal the input order one item at a time. Speech reports three spaces. A click 
 
 Ask viewers to predict both **which station appears** and **when the listener can be removed**. Run `npm run demo:sources` in the book checkout. The demonstration uses a local event target and controlled speech and ticket results, with no microphone or scanner.
 
-Show [the adapters and the rule](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/station-sources.ts). Follow `firstStation` down the screen. The merged source supplies a candidate. Trimming and filtering reject the spaces. Bern passes, `take(1)` ends the choice and the click listener is removed. The ticket operation still resolves. Its late value cannot reach this consumer.
+Show [the adapters and the rule](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/station-sources.ts). Follow `firstStation` down the screen. The merged source supplies a candidate. Trimming and filtering reject the spaces. Bern passes, `take(1)` ends the choice and the click listener is removed. The ticket operation still resolves. Its late value cannot reach this consumer.
 
-Point to the [independent-subscription test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/station-sources.test.mjs). Two observers can own separate work. Disconnecting one leaves the other able to choose a station. Ask what would change if both observed the same existing Promise.
+Point to the [independent-subscription test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/station-sources.test.mjs). Two observers can own separate work. Disconnecting one leaves the other able to choose a station. Ask what would change if both observed the same existing Promise.
 
 **Bridge to timing** · A common interface lets us apply one rule to these sources. It leaves us free to ask a second question. When should an edit be allowed through?
 
@@ -59,7 +59,7 @@ Ask the viewer to predict **values and times** for two different rules. Leave th
 | Restart the wait on each edit | `debounceTime(100)` sends Ber at 190 and Bern at 330. |
 | Pass the first immediately and close the gate for 100 ms | Default `throttleTime(100)` sends B at 0 and Bern at 230. |
 
-Show demo section 3 and the [two operator choices](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/station-search.ts). Both runs delivered two values. Counting them alone could never settle our translation.
+Show demo section 3 and the [two operator choices](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/station-search.ts). Both runs delivered two values. Counting them alone could never settle our translation.
 
 ## Pause on the empty desk
 

@@ -1,6 +1,6 @@
 # 2 · What does “the first two” count?
 
-[Course](../README.md) · [Chapter 2, pages 13–16](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/chapters/02-linq.md) · [Next lesson](03-rx-net.md)
+[Course](../README.md) · [Chapter 2, pages 13–16](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/02-linq.md) · [Next lesson](03-rx-net.md)
 
 **Learning goal** · Read a query as a sequence of decisions. Predict which values reach the consumer and which inputs the producer needs to deliver.
 
@@ -16,14 +16,14 @@ Have the viewer take the first two cards, then remove short queries. Reset. This
 
 Show the short C# query on page 14. Read `Select` as “compute the trimmed text”, `Where` as “keep a match” and `Take` as “stop at the limit”. Trace the reader’s demand back through the three steps until Be appears. No C# editor is needed.
 
-Switch to [the two functions](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/station-search.ts), `firstTwoMatches` and `matchesAmongFirstTwo`. Find the same three decisions. Ask which edit causes each connection to close.
+Switch to [the two functions](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/src/station-search.ts), `firstTwoMatches` and `matchesAmongFirstTwo`. Find the same three decisions. Ask which edit causes each connection to close.
 
 | Order after trimming | Last source item observed | Output |
 | --- | --- | --- |
 | Filter, then limit | Third item, `"Ber"` | Be and Ber |
 | Limit, then filter | Second item, `" Be "` | Be |
 
-Show demo section 2. Both rows occur at virtual time zero. To reveal the hidden difference, show the `seen` assertions in [the Chapter 2 test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/station-search.test.mjs).
+Show demo section 2. Both rows occur at virtual time zero. To reveal the hidden difference, show the `seen` assertions in [the Chapter 2 test](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/test/station-search.test.mjs).
 
 ## Change one condition
 
