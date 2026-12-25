@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif">
+<title id="title">Who shares the page requests?</title>
+<desc id="desc">Search and Refresh meet at a Join. The latest search Branch follows the next link in a Loop and accumulates matches. A Split lets the list display the matches and the badge count the same matches on a Line.</desc>
+<defs>
+<marker id="arrow112740" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 12"><path d="M0 0 L12 6 L0 12 Z" fill="#112740"/></marker>
+<marker id="arrow007269" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 12"><path d="M0 0 L12 6 L0 12 Z" fill="#007269"/></marker>
+<marker id="arrowb32759" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 12 12"><path d="M0 0 L12 6 L0 12 Z" fill="#b32759"/></marker>
+</defs>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#f1f6fa" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1440" height="9" rx="0" fill="#007269" stroke="none" stroke-width="2"/>
+<text x="64" y="70" font-size="24" font-weight="700" fill="#007269" text-anchor="start">LEVEL 2     /     COMPUTATIONAL TOPOLOGY</text>
+<text x="1376" y="70" font-size="23" font-weight="700" fill="#435c73" text-anchor="end">RxJS DEEP DIVE     /     04.2</text>
+<text x="62" y="143" font-size="52" font-weight="700" fill="#112740" text-anchor="start">Who shares the page requests?</text>
+<text x="64" y="193" font-size="29" font-weight="400" fill="#435c73" text-anchor="start">One search is active. The list and the badge use the same accumulated matches.</text>
+<rect x="64" y="234" width="1312" height="370" rx="20" fill="#ffffff" stroke="#cbd9e3" stroke-width="2"/>
+<rect x="88" y="304" width="171" height="74" rx="12" fill="#f1f6fa" stroke="none" stroke-width="2"/>
+<text x="173" y="351" font-size="29" font-weight="700" fill="#112740" text-anchor="middle">Search</text>
+<rect x="88" y="460" width="171" height="74" rx="12" fill="#f1f6fa" stroke="none" stroke-width="2"/>
+<text x="173" y="507" font-size="29" font-weight="700" fill="#112740" text-anchor="middle">Refresh</text>
+<rect x="399" y="263" width="631" height="311" rx="20" fill="#eff8f6" stroke="#a0d5cc" stroke-width="2"/>
+<text x="431" y="309" font-size="29" font-weight="700" fill="#007269" text-anchor="start">Branch</text>
+<text x="995" y="309" font-size="26" font-weight="400" fill="#435c73" text-anchor="end">Current search</text>
+<path d="M259 341H291Q313 341 313 363V397Q313 419 335 419H425" fill="none" stroke="#112740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow112740)"/>
+<path d="M259 497H291Q313 497 313 475V441Q313 419 335 419" fill="none" stroke="#112740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="324" cy="419" r="7" fill="#112740"/>
+<text x="321" y="287" font-size="27" font-weight="700" fill="#112740" text-anchor="middle">Join</text>
+<rect x="431" y="376" width="210" height="86" rx="14" fill="#007269" stroke="none" stroke-width="2"/>
+<text x="536" y="410" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">Request</text>
+<text x="536" y="443" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle">a page</text>
+<path d="M641 419H780" fill="none" stroke="#007269" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow007269)"/>
+<text x="712" y="395" font-size="25" font-weight="700" fill="#007269" text-anchor="middle">Matches</text>
+<path d="M603 462V492Q603 510 585 510H503Q485 510 485 492V468" fill="none" stroke="#b32759" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowb32759)"/>
+<text x="544" y="548" font-size="25" font-weight="700" fill="#b32759" text-anchor="middle">Loop via next link</text>
+<rect x="788" y="376" width="211" height="86" rx="14" fill="#112740" stroke="none" stroke-width="2"/>
+<text x="893" y="410" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">Accumulate</text>
+<text x="893" y="443" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">matches</text>
+<path d="M999 419H1092" fill="none" stroke="#112740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1092 419V362Q1092 341 1113 341H1162" fill="none" stroke="#112740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow112740)"/>
+<path d="M1092 419V476Q1092 497 1113 497H1162" fill="none" stroke="#112740" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow112740)"/>
+<circle cx="1092" cy="419" r="7" fill="#112740"/>
+<text x="1092" y="287" font-size="27" font-weight="700" fill="#112740" text-anchor="middle">Split</text>
+<rect x="1168" y="300" width="186" height="82" rx="12" fill="#e3f4f0" stroke="none" stroke-width="2"/>
+<text x="1261" y="335" font-size="27" font-weight="700" fill="#007269" text-anchor="middle">List</text>
+<text x="1261" y="366" font-size="23" font-weight="400" fill="#435c73" text-anchor="middle">Show items</text>
+<rect x="1168" y="456" width="186" height="82" rx="12" fill="#e3f4f0" stroke="none" stroke-width="2"/>
+<text x="1261" y="491" font-size="27" font-weight="700" fill="#007269" text-anchor="middle">Badge</text>
+<text x="1261" y="522" font-size="23" font-weight="400" fill="#435c73" text-anchor="middle">Count items</text>
+<text x="1134" y="482" font-size="24" font-weight="700" fill="#112740" text-anchor="middle">Line</text>
+<rect x="64" y="646" width="1312" height="108" rx="16" fill="#112740" stroke="none" stroke-width="2"/>
+<text x="98" y="711" font-size="26" font-weight="700" fill="#87ded4" text-anchor="start">AT 15 ms</text>
+<path d="M310 672V728" fill="none" stroke="#57728a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="342" y="711" font-size="31" font-weight="700" fill="#ffffff" text-anchor="start">The list closes. Who can keep page two alive?</text>
+</svg>

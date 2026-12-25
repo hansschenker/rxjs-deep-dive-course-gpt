@@ -3,7 +3,7 @@
 **Hans Schenker** · Author and teaching direction  
 **ChatGPT (OpenAI)** · AI co-author
 
-[Series credits and introduction](credits.md) · [The book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) · [Part I reading edition](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/editions/RxJS-Deep-Dive-Part-I.pdf)
+[Series credits and introduction](credits.md) · [The book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) · [Part I reading edition](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/editions/RxJS-Deep-Dive-Part-I.pdf)
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
@@ -13,25 +13,36 @@ This is the opening question of the course. The [book manuscript](https://github
 
 | Lesson | Book pages | What the audience does |
 | --- | --- | --- |
-| [1 · How did Berlin get back on the screen?](lessons/01-history.md) | 3–6 | Reconstruct a failure from five events, then trace the idea back to early Rx. |
-| [2 · What does “the first two” count?](lessons/02-linq.md) | 7–10 | Choose a position for a limit and predict how much work it saves. |
-| [3 · Who makes the next move?](lessons/03-rx-net.md) | 11–18 | Compose a button, a callback and a Promise through one interface. Compare two timing rules. |
-| [4 · When does an answer become stale?](lessons/04-first-principles.md) | 19–24 | Change the cancellation boundary and observe a reply disappear. |
+| [1 · How did Berlin get back on the screen?](lessons/01-history.md) | 3–12 | Reconstruct a failure from five events, then trace the idea back to early Rx. |
+| [2 · What does “the first two” count?](lessons/02-linq.md) | 13–16 | Choose a position for a limit and predict how much work it saves. |
+| [3 · Who makes the next move?](lessons/03-rx-net.md) | 17–24 | Compose a button, a callback and a Promise through one interface. Compare two timing rules. |
+| [4 · When does an answer become stale?](lessons/04-first-principles.md) | 25–32 | Choose when to cancel a lookup. Then [follow one paginated search](lessons/04-first-principles.md#a-two-level-teaching-model) and find out who shares the requests. |
 
 ## Prepare the demonstration once
 
-Use a separate checkout of [the book revision for Part I](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/tree/a7baf508c98fa3b4937304674f34adc36a07306c). In its root directory, run the following commands with Node.js 22 or later.
+Use a separate checkout of [the book revision for Part I](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/tree/6991f16191988ca409c34f686b61d63f1409ab2d). In its root directory, run the following commands with Node.js 22 or later.
 
 ```bash
 npm ci
 npm test
 npm run demo
 npm run demo:sources
+npm run demo:pagination
 ```
 
-The first demonstration prints all four sections at once. The second runs the separate [station choice exercise](lessons/03-rx-net.md#one-unifying-interface-for-event-sources) for Lesson 3. Keep the terminal output hidden until the audience has made a prediction. Show the relevant section only. The timed search uses virtual milliseconds. The station choice uses a real Promise and no clock. The presenter can explain one instant at any pace.
+Keep the terminal output hidden until the audience has made a prediction. Show the relevant section only. The station search and pagination use virtual milliseconds. The presenter can explain one instant at any pace.
 
-[Example functions](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/src/station-search.ts) · [Demonstration](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/src/demo.ts) · [Checks](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/a7baf508c98fa3b4937304674f34adc36a07306c/test/station-search.test.mjs) · [Full-size timing figure](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/a7baf508c98fa3b4937304674f34adc36a07306c/figures/when-ber-closes.svg)
+| Command | What to show |
+| --- | --- |
+| `npm run demo` | The four station search sections, one per lesson. |
+| `npm run demo:sources` | The [station choice exercise](lessons/03-rx-net.md#one-unifying-interface-for-event-sources) in Lesson 3, with a real Promise and no clock. |
+| `npm run demo:pagination` | Seven runs for the [two-level teaching model](lessons/04-first-principles.md#a-two-level-teaching-model) in Lesson 4. Compare the visible results before revealing the request counts. |
+
+[Example functions](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/station-search.ts) · [Demonstration](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/demo.ts) · [Checks](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/test/station-search.test.mjs) · [Full-size timing figure](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/6991f16191988ca409c34f686b61d63f1409ab2d/figures/when-ber-closes.svg)
+
+### Lesson 4 recording visuals
+
+Open each widescreen figure on its own. [Computational movement](figures/pagination-movement.svg) pauses on page two. [Computational topology](figures/pagination-topology.svg) adds a second input and a second display. [The late badge](figures/pagination-replay.svg) puts both arrangements on one clock. The [book experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6991f16191988ca409c34f686b61d63f1409ab2d/src/pagination-demo.ts) supplies the times.
 
 ## How a chapter becomes a lesson
 
