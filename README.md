@@ -72,6 +72,14 @@ npm run demo:cf26
 
 Run one scene with `npm run demo:queue`, `npm run demo:pace` or `npm run demo:share`. The two station scripts each show a full run and an interrupted run. Give both scripts the same `closeAt` value for a fair comparison. The browser lab has its own controls. If you change the shared workflow, run `npm run sync:lab` and `npm test` to update and check the embedded copy.
 
+## What Happens Next?
+
+[Read the 11-page guide (PDF)](handouts/RxJS-What-Happens-Next.pdf) · [Download the interactive RxJS Trace Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-26-29/RxJS-Trace-Lab.html) · [Teach the four scenes](lessons/what-happens-next.md)
+
+Use this review after [CF-26](lessons/CF-26.md). It brings together CF-26 through CF-29, from the printer’s first read to the continuation behind `pipe()`. Open the downloaded [RxJS-Trace-Lab.html](labs/CF-26-29/RxJS-Trace-Lab.html) in a browser. The four simulations work offline without installation.
+
+Start at 500 ms. Switch from **Queue** to **Pace** and watch ticket C. Next, reverse the order of two consumers, move a delay across `take(1)` and follow an apple from the scale to the display. The guide closes with Essential Statements 183–207.
+
 ## Prepare the demonstration once
 
 For **Part I**, use a separate checkout of [the book revision for Part I](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/tree/d0382e9e790d0296c0a4afe044f485b137c82a83). In its root directory, run the following commands with Node.js 22 or later.
