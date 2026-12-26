@@ -13,7 +13,13 @@ AI co-author
 
 ## Spoken introduction
 
-“Welcome to RxJS Deep Dive. I’m Hans Schenker. I’m creating the book and this course with ChatGPT as my AI co-author. We’ll start with a curious problem. A traveller types Bern into a search box. For a moment the answer is correct. Then Berlin comes back. What went wrong?”
+“Welcome to RxJS Deep Dive. I’m Hans Schenker. I’m creating the book and this course with ChatGPT as my AI co-author. Our journey starts with a game of Snake. You choose the direction. The clock decides when the snake moves. Let’s see what happens if you press two keys before the clock ticks.”
+
+Continue with the [opening lesson](lessons/00-our-rxjs-journey.md). Show page 1 of the [illustrated handout](handouts/Our-RxJS-Journey.pdf) and pause for a prediction.
+
+## Opening Lesson 1 on its own
+
+“A traveller types Bern into a search box. For a moment the answer is correct. Then Berlin comes back. What went wrong?”
 
 ## Closing card for Part I
 

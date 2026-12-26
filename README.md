@@ -3,11 +3,21 @@
 **Hans Schenker** · Author and teaching direction  
 **ChatGPT (OpenAI)** · AI co-author
 
-[Series credits and introduction](credits.md) · [The book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) · [Part I reading edition](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/editions/RxJS-Deep-Dive-Part-I.pdf)
+[Start with Our RxJS Journey](lessons/00-our-rxjs-journey.md) · [Series credits](credits.md) · [The book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) · [Part I reading edition](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/editions/RxJS-Deep-Dive-Part-I.pdf)
+
+## Introduction · Our RxJS Journey
+
+The snake is moving right. You press **Up**, then **Left**, before the clock ticks. Write down the next move. Keep your prediction until the lesson returns to the two keys.
+
+[Opening lesson](lessons/00-our-rxjs-journey.md) · [Nine-page illustrated handout](handouts/Our-RxJS-Journey.pdf) · [Download the PDF](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/handouts/Our-RxJS-Journey.pdf)
+
+The lesson and handout include the same 60 links to the original explanations, code and labs. For a quick overview, read pages 1 and 8. On page 9 you can try the [Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/#redirect) before moving on to [Lesson 1](lessons/01-history.md).
+
+## The first station search
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
-This is the opening question of the course. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md) and [CF-26](lessons/CF-26.md) are drafts. No video has been recorded.
+This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md) and [CF-26](lessons/CF-26.md) are drafts. No video has been recorded.
 
 ## Part I · The origins of a reactive workflow
 

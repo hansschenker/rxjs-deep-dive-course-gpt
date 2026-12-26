@@ -1,12 +1,14 @@
 # 1 · How did Berlin get back on the screen?
 
-[Course](../README.md) · [Chapter 1, pages 3–12](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/01-history-and-evolution.md) · [Next lesson](02-linq.md)
+[Course](../README.md) · [Introduction · Our RxJS Journey](00-our-rxjs-journey.md) · [Chapter 1, pages 3–12](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/01-history-and-evolution.md) · [Next lesson](02-linq.md)
 
 **Learning goal** · Explain why coordinating successful replies can be a separate job from finding the right stations.
 
 ## Open on the wrong answer
 
-Use the [opening credits](../credits.md). Keep the text **Bern** fixed at the top of the screen. Below it, show Bern and Bern Wankdorf. Replace that list with one that includes Berlin. Leave the text box alone.
+After [Our RxJS Journey](00-our-rxjs-journey.md), go straight to the station finder. For a standalone lesson, use the [series title card](../credits.md) and [short opening](../credits.md#opening-lesson-1-on-its-own).
+
+Keep the text **Bern** fixed at the top of the screen. Below it, show Bern and Bern Wankdorf. Replace that list with one that includes Berlin. Leave the text box alone.
 
 > Look at the text box. It still says Bern. If I told you that both requests succeeded, where would you look next?
 
