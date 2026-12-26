@@ -1,0 +1,22 @@
+{
+  "name": "rxjs-course-cf25",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/CF-25.test.mjs",
+    "demo:cf25": "npm run build && node dist/redirect.mjs && node dist/coast.mjs && node dist/monitor.mjs"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "fast-check": "4.3.0",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

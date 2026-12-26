@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif">
+  <title id="title">Same destination, two starting positions</title>
+  <desc id="desc">Both displays show 40 at 400 milliseconds. At 450 milliseconds both cancel the old movement. Starting from the previous target jumps to 100. Starting from the last display holds 40. At 850 milliseconds the positions are 68 and 32. Both reach 20 at 1,480 milliseconds. Each short track shows one position from zero to 100.</desc>
+  <rect width="1440" height="810" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="70" font-size="24" font-weight="700" fill="#007269">REDIRECT  /  COMPARE</text>
+  <text x="1376" y="70" font-size="23" font-weight="700" fill="#435c73" text-anchor="end">RxJS DEEP DIVE  /  CF-25.2</text>
+  <text x="62" y="143" font-size="52" font-weight="700" fill="#112740">Same destination, two starting positions</text>
+  <text x="64" y="193" font-size="29" fill="#435c73">Both cancel the old move at 450 ms. Each short track shows one position from 0 to 100.</text>
+
+  <rect x="64" y="232" width="1312" height="394" rx="20" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+  <rect x="625" y="245" width="226" height="368" rx="12" fill="#fdf0f4"/>
+  <path d="M92 344H1348M92 478H1348" stroke="#d7e2ea" stroke-width="2"/>
+  <g font-size="29" font-weight="700" text-anchor="middle" fill="#112740">
+    <text x="100" y="305" text-anchor="start">Start from</text>
+    <text x="496" y="285">400 ms</text>
+    <text x="738" y="285" fill="#b32759">450 ms</text>
+    <text x="980" y="285">850 ms</text>
+    <text x="1222" y="285">1,480 ms</text>
+  </g>
+  <g font-size="24" fill="#435c73" text-anchor="middle">
+    <text x="496" y="320">First frame</text>
+    <text x="738" y="320" font-weight="700" fill="#b32759">Aim for 20</text>
+    <text x="980" y="320">40% elapsed</text>
+    <text x="1222" y="320">Final frame</text>
+  </g>
+  <g font-size="30" font-weight="700">
+    <text x="100" y="424" fill="#112740">Previous target</text>
+    <text x="100" y="558" fill="#007269">Last display</text>
+  </g>
+  <!-- The columns are observations. Each track spans 164 units, representing positions 0 through 100. -->
+  <defs>
+    <g id="tracks" stroke="#9cb1c2" stroke-linecap="round" stroke-width="4">
+      <path d="M414 0H578M656 0H820M898 0H1062M1140 0H1304"/>
+      <path d="M414 -7V7M578 -7V7M656 -7V7M820 -7V7M898 -7V7M1062 -7V7M1140 -7V7M1304 -7V7"/>
+    </g>
+  </defs>
+  <use href="#tracks" y="442"/>
+  <use href="#tracks" y="576"/>
+  <g fill="#112740">
+    <circle cx="479.6" cy="442" r="11"/>
+    <circle cx="820" cy="442" r="12" fill="#b32759"/>
+    <circle cx="1009.52" cy="442" r="11"/>
+    <circle cx="1172.8" cy="442" r="11"/>
+  </g>
+  <g fill="#007269">
+    <circle cx="479.6" cy="576" r="11"/>
+    <circle cx="721.6" cy="576" r="11"/>
+    <circle cx="950.48" cy="576" r="11"/>
+    <circle cx="1172.8" cy="576" r="11"/>
+  </g>
+  <g font-size="43" font-weight="700" font-family="Consolas, Liberation Mono, monospace" text-anchor="middle">
+    <g fill="#112740">
+      <text x="496" y="407">40</text>
+      <text x="738" y="407" fill="#b32759">100</text>
+      <text x="980" y="407">68</text>
+      <text x="1222" y="407">20</text>
+    </g>
+    <g fill="#007269">
+      <text x="496" y="541">40</text>
+      <text x="738" y="541">40</text>
+      <text x="980" y="541">32</text>
+      <text x="1222" y="541">20</text>
+    </g>
+  </g>
+  <rect x="64" y="659" width="1312" height="100" rx="16" fill="#112740"/>
+  <text x="100" y="719" font-size="26" font-weight="700" fill="#87ded4">CHECK</text>
+  <path d="M254 684V734" stroke="#57728a" stroke-width="2"/>
+  <text x="290" y="720" font-size="30" font-weight="700" fill="#fff">If we tested only the final position, would we catch the jump?</text>
+</svg>
