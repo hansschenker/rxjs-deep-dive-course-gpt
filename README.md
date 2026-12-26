@@ -28,6 +28,12 @@ This is the opening question of Lesson 1. The [book manuscript](https://github.c
 | [3 · Who makes the next move?](lessons/03-rx-net.md) | 17–24 | Compose a button, a callback and a Promise through one interface. Compare two timing rules. |
 | [4 · When does an answer become stale?](lessons/04-first-principles.md) | 25–35 | Choose when to cancel a lookup, [follow a paginated search](lessons/04-first-principles.md#a-two-level-teaching-model) and [compare four policies for competing requests](lessons/04-first-principles.md#a-three-level-teaching-model). |
 
+## Practical RxJS Operator Naming Scheme
+
+[Teach this exercise in Lesson 4](lessons/04-first-principles.md#practical-rxjs-operator-naming-scheme) · [Open the interactive teaching tool](https://netxpert.ch/rxjs-operator-renaming/) · [Compare all 114 names](https://netxpert.ch/rxjs-operator-renaming/#test)
+
+Start with `map` and ask the viewer to predict what arrives. Then read `takeLastCount(2)` aloud. Which word tells us where to look? Which word tells us what the 2 counts? Hold back the completion card until the audience has decided when the last two edits can be delivered.
+
 ## CF-25 · Time, Motion and State in Reactive Computation
 
 [Run the Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Open the lesson](lessons/CF-25.md) · [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-25/Motion-Lab.html) · [Book companion to Chapter 10](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/5a06aec76a4f2f7533c1b9f59cad96301755abd9/chapters/motion.md)

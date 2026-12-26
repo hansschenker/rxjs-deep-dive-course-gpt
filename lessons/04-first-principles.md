@@ -2,7 +2,7 @@
 
 [Course](../README.md) · [Chapter 4, pages 25–35](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/chapters/04-first-principles.md) · [Full-size figure](https://raw.githubusercontent.com/hansschenker/rxjs-deep-dive-book-gpt/d0382e9e790d0296c0a4afe044f485b137c82a83/figures/when-ber-closes.svg)
 
-**Learning goal** · Choose where cancellation belongs by identifying the event that invalidates a result. Verify the answer with a subscription trace. Then use [two levels of reactive computation](#a-two-level-teaching-model) to predict what a page will do next and which displays share the work. In the [three-level model](#a-three-level-teaching-model), compare four flattening policies and decide who owns a shared station search.
+**Learning goal** · Choose where cancellation belongs by identifying the event that invalidates a result. Verify the answer with a subscription trace. Then use [two levels of reactive computation](#a-two-level-teaching-model) to predict what a page will do next and which displays share the work. In the [three-level model](#a-three-level-teaching-model), compare four flattening policies and decide who owns a shared station search. Use the [Practical RxJS Operator Naming Scheme](#practical-rxjs-operator-naming-scheme) to predict what changes when one word changes.
 
 ## Return to the viewer’s decision
 
@@ -173,6 +173,50 @@ Trace 200 ms of waiting and 50 ms of work in run 3. Compare the `input complete`
 > I get A at 300 milliseconds and B at 450. Can you name the rule?
 
 All four fit. A has finished when B arrives. Ask the viewer to design an input that would distinguish the four again. Accept any arrival strictly between 0 and 300 ms that makes the replies distinguishable, such as 200 ms.
+
+#### Practical RxJS Operator Naming Scheme
+
+[Open the interactive teaching tool](https://netxpert.ch/rxjs-operator-renaming/) · [Read the example in Chapter 4](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/04-first-principles.md#practical-rxjs-operator-naming-scheme) · [Presenter’s reference](https://github.com/hansschenker/rxjs-operator-renaming/blob/1b3e90f9427d1eeeb25717a63cb9f26b285816a5/naming-lessons.md)
+
+**Screen** · Bring back the four timelines in 04.5 with B at 100 ms. Cover `Map` in each operator name. Point to the moment when B arrives while A is active.
+
+> Which word tells you that A may still reply alongside B? Which word tells you that A loses its connection?
+
+Uncover `mergeMap` and `switchMap`. The **Behavioral Root** can be a strategy such as `merge` or an action such as `take`. A family helps us group operators. The root gives the reader a first prediction.
+
+**Show the formula one part at a time.** The brackets mean optional. Keep the actual argument outside the name.
+
+> **Operator Name = Behavioral Root + [Explicit Behavioral Modifier] + [Explicit Input Form]**
+
+**Pause before each reveal.** Use the cards for the first three steps. In the last step, search for the proposed name and read the original RxJS spelling in the left column.
+
+| Open in the browser | Ask before revealing | Answer to listen for |
+| --- | --- | --- |
+| [62 Behavioral Roots](https://netxpert.ch/rxjs-operator-renaming/#root) | Start with `map`. If we double 1, 2 and 3, how many values arrive? Select **Show the result**, then try `take`. | `map` delivers 2, 4, 6. The `take(2)` example delivers 1, 2 and finishes early. |
+| [14 Modifiers](https://netxpert.ch/rxjs-operator-renaming/#modifier) | Select `Last`. If A, B and C have arrived, can we release the final two while the source stays open? | Another value might still arrive. Completion releases B and C separately. |
+| [16 Input Forms](https://netxpert.ch/rxjs-operator-renaming/#form) | Compare `Signal` and `When`. Do I hand you the Save sequence or a function that supplies one? | `Signal` takes the Control Source directly. `When` takes a factory or selector. |
+| [114-name Naming Test](https://netxpert.ch/rxjs-operator-renaming/#test) | Search for `takeLastCount`. Which part tells us what the 2 measures? | `Count` means two values. The original RxJS call is `takeLast(2)`. |
+
+**Try it away from the screen.** Lay out three edit cards. This time we are watching the edits themselves. Play **Be** at 0 ms, **Ber** at 100 ms and **Bern** at 200 ms. Hold back a fourth card marked **complete**.
+
+> One observer asks for `takeCount(2)`. Another asks for `takeLastCount(2)`. At 250 milliseconds, what has each observer received? What would change if the second observer left now?
+
+**Reveal** · The first received **Be** and **Ber** and finished at 100 ms. The second is still waiting. If that observer leaves now, neither retained edit reaches them. Replay the ending with the observer still connected. Turn over **complete** at 300 ms. Hand over **Ber** and **Bern** one at a time, then announce completion.
+
+**Show the RxJS spelling last.** The right column of the Naming Test contains teaching proposals. Use the left column for code. Replay the recording separately for each subscription.
+
+```typescript
+import { take, takeLast } from 'rxjs'
+
+const firstTwo$ = edits$.pipe(take(2))
+const lastTwo$ = edits$.pipe(takeLast(2))
+```
+
+**One more prediction** · Search for `bufferSignal` in the Naming Test. Its RxJS spelling is `buffer`. Both `buffer(save$)` and `bufferWhen(() => save$)` release a Batch on each Save. After two Save clicks, while the source stays open, how many times has each connected to the same live Save sequence? Reveal **one** and **three**. The factory runs at the start and after each click. [Check the control connections](https://github.com/hansschenker/rxjs-operator-renaming/blob/1b3e90f9427d1eeeb25717a63cb9f26b285816a5/scripts/predictions.test.mjs#L82-L96).
+
+**Return to the four timelines.** The test keeps `mergeMap` and `mergeAll`. In the first, a projection describes a Branch for each admitted query. The source supplies Branches in the second. Both flatten. Now ask who keeps the selected Branch alive when a display closes.
+
+[Essential Statement 210](https://github.com/hansschenker/rxjs-cse-glossary/blob/15e36b32c2ae84525101689b85827c84b50e07bd/ESSENTIAL-STATEMENTS.md#practical-rxjs-operator-naming-scheme) · [The complete Naming Test](https://github.com/hansschenker/rxjs-operator-renaming/blob/1b3e90f9427d1eeeb25717a63cb9f26b285816a5/practical-naming.md#naming-test)
 
 ### Level 3 — Reactive Applications
 
