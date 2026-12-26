@@ -1,0 +1,28 @@
+{
+  "name": "rxjs-course-cf26",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/CF-26.test.mjs && node sync-lab.mjs",
+    "test:cf26": "npm test",
+    "demo": "npm run build && node dist/queue.mjs && node dist/pace.mjs && node dist/share.mjs",
+    "demo:cf26": "npm run demo",
+    "demo:queue": "npm run build && node dist/queue.mjs",
+    "demo:pace": "npm run build && node dist/pace.mjs",
+    "demo:share": "npm run build && node dist/share.mjs",
+    "sync:lab": "npm run build && node sync-lab.mjs --write"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "fast-check": "4.3.0",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

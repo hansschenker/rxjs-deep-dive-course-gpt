@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif">
+  <title id="title">Where is ticket C at 500 ms?</title>
+  <desc id="desc">In two runs, a printer starts printing ticket A at zero milliseconds. Each ticket takes one second. In both runs the receipt for A arrives at 1,000 milliseconds, B at 2,000 and C at 3,000. At 500 milliseconds A is still printing. Can the receipts tell us whether the station has already read C?</desc>
+  <rect width="1440" height="810" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="70" font-size="24" font-weight="700" fill="#007269">READINESS  /  PREDICT</text>
+  <text x="1376" y="70" font-size="23" font-weight="700" fill="#435c73" text-anchor="end">RxJS DEEP DIVE  /  CF-26.1</text>
+  <text x="62" y="143" font-size="52" font-weight="700" fill="#112740">Where is ticket C at 500 ms?</text>
+  <text x="64" y="193" font-size="29" fill="#435c73">One printer starts with A at 0 ms. Each ticket takes 1,000 ms to print.</text>
+
+  <rect x="64" y="232" width="1312" height="394" rx="20" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+  <!-- The same time scale is used on both cards. x = 389 + 0.294 × elapsed milliseconds. -->
+  <rect x="469" y="248" width="134" height="362" rx="12" fill="#fdf0f4"/>
+  <g font-size="28" font-weight="700" text-anchor="middle" fill="#112740">
+    <text x="100" y="299" text-anchor="start">Receipts</text>
+    <text x="389" y="299">0 ms</text>
+    <text x="536" y="299" fill="#b32759">500 ms</text>
+    <text x="683" y="299">1,000 ms</text>
+    <text x="977" y="299">2,000 ms</text>
+    <text x="1271" y="299">3,000 ms</text>
+  </g>
+  <path d="M92 327H1348" stroke="#d7e2ea" stroke-width="2"/>
+  <path d="M389 327V590M683 327V590M977 327V590M1271 327V590" stroke="#d7e2ea" stroke-width="2"/>
+  <path d="M389 404H1271M389 538H1271" stroke="#9cb1c2" stroke-width="4"/>
+  <path d="M536 327V590" stroke="#b32759" stroke-dasharray="8 8" stroke-width="4"/>
+  <g fill="#fff" stroke="#b32759" stroke-width="4">
+    <circle cx="536" cy="404" r="8"/>
+    <circle cx="536" cy="538" r="8"/>
+  </g>
+
+  <defs>
+    <g id="ticket">
+      <path d="M-38 -32H38Q46 -32 46 -24V-9A9 9 0 0 0 46 9V24Q46 32 38 32H-38Q-46 32 -46 24V9A9 9 0 0 0 -46 -9V-24Q-46 -32 -38 -32Z"/>
+      <path d="M24 -28V28" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>
+    </g>
+    <g id="receipts">
+      <circle cx="389" r="8"/>
+      <use href="#ticket" x="683"/>
+      <use href="#ticket" x="977"/>
+      <use href="#ticket" x="1271"/>
+      <g font-family="Consolas, Liberation Mono, monospace" font-size="42" text-anchor="middle" font-weight="700" fill="#fff">
+        <text x="676" y="14">A</text>
+        <text x="970" y="14">B</text>
+        <text x="1264" y="14">C</text>
+      </g>
+    </g>
+  </defs>
+  <g font-size="32" font-weight="700" fill="#112740">
+    <text x="100" y="415">Run 1</text>
+    <use href="#receipts" y="404"/>
+  </g>
+  <g font-size="32" font-weight="700" fill="#007269">
+    <text x="100" y="549">Run 2</text>
+    <use href="#receipts" y="538"/>
+  </g>
+
+  <rect x="64" y="659" width="1312" height="100" rx="16" fill="#112740"/>
+  <text x="100" y="719" font-size="26" font-weight="700" fill="#87ded4">PREDICT</text>
+  <path d="M254 684V734" stroke="#57728a" stroke-width="2"/>
+  <text x="290" y="720" font-size="30" font-weight="700" fill="#fff">Can the receipts tell us whether the station has already read C?</text>
+</svg>

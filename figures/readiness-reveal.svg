@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif">
+  <title id="title">Same print times, different read times</title>
+  <desc id="desc">Queue reads tickets A, B and C at zero milliseconds. Pace reads A at zero, B at 1,000 and C at 2,000 milliseconds. In both runs printing A lasts from zero to 1,000 milliseconds, B from 1,000 to 2,000 and C from 2,000 to 3,000. At 500 milliseconds, C is queued behind B in Queue and still unread in Pace.</desc>
+  <rect width="1440" height="810" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="70" font-size="24" font-weight="700" fill="#007269">READINESS  /  COMPARE</text>
+  <text x="1376" y="70" font-size="23" font-weight="700" fill="#435c73" text-anchor="end">RxJS DEEP DIVE  /  CF-26.2</text>
+  <text x="62" y="143" font-size="52" font-weight="700" fill="#112740">Same print times, different read times</text>
+  <text x="64" y="193" font-size="29" fill="#435c73">Queue reads all three tickets at once. Pace waits for each print to finish before reading again.</text>
+
+  <rect x="64" y="232" width="1312" height="394" rx="20" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+  <!-- Read markers represent instants. The print bars span the full duration on the same clock. -->
+  <rect x="469" y="248" width="134" height="362" rx="12" fill="#fdf0f4"/>
+  <g font-size="28" font-weight="700" text-anchor="middle" fill="#112740">
+    <text x="100" y="299" text-anchor="start">Clock</text>
+    <text x="389" y="299">0 ms</text>
+    <text x="536" y="299" fill="#b32759">500 ms</text>
+    <text x="683" y="299">1,000 ms</text>
+    <text x="977" y="299">2,000 ms</text>
+    <text x="1271" y="299">3,000 ms</text>
+  </g>
+  <path d="M92 327H1348M92 512H1348" stroke="#d7e2ea" stroke-width="2"/>
+  <path d="M389 327V590M683 327V590M977 327V590M1271 327V590" stroke="#d7e2ea" stroke-width="2"/>
+  <path d="M389 374H1271M389 464H1271" stroke="#9cb1c2" stroke-width="4"/>
+  <path d="M536 327V534" stroke="#b32759" stroke-dasharray="8 8" stroke-width="4"/>
+  <g fill="#fff" stroke="#b32759" stroke-width="4">
+    <circle cx="536" cy="374" r="8"/>
+    <circle cx="536" cy="464" r="8"/>
+  </g>
+
+  <defs>
+    <g id="ticket">
+      <path d="M-38 -30H38Q46 -30 46 -22V-9A9 9 0 0 0 46 9V22Q46 30 38 30H-38Q-46 30 -46 22V9A9 9 0 0 0 -46 -9V-22Q-46 -30 -38 -30Z"/>
+      <path d="M24 -26V26" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>
+    </g>
+  </defs>
+  <g font-size="29" font-weight="700">
+    <text x="100" y="384" fill="#112740">Queue reads</text>
+    <text x="100" y="474" fill="#007269">Pace reads</text>
+    <text x="100" y="574" fill="#112740">Both print</text>
+  </g>
+  <g transform="translate(389 374)">
+    <path d="M-70 -30H70Q78 -30 78 -22V-9A9 9 0 0 0 78 9V22Q78 30 70 30H-70Q-78 30 -78 22V9A9 9 0 0 0 -78 -9V-22Q-78 -30 -70 -30Z" fill="#112740"/>
+    <path d="M-24 -26V26M24 -26V26" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".75"/>
+    <g font-family="Consolas, Liberation Mono, monospace" font-size="39" font-weight="700" text-anchor="middle" fill="#fff">
+      <text x="-46" y="13">A</text>
+      <text x="0" y="13">B</text>
+      <text x="46" y="13">C</text>
+    </g>
+  </g>
+  <g fill="#007269">
+    <use href="#ticket" x="389" y="464"/>
+    <use href="#ticket" x="683" y="464"/>
+    <use href="#ticket" x="977" y="464"/>
+  </g>
+  <g font-family="Consolas, Liberation Mono, monospace" font-size="39" font-weight="700" text-anchor="middle" fill="#fff">
+    <text x="382" y="477">A</text>
+    <text x="676" y="477">B</text>
+    <text x="970" y="477">C</text>
+  </g>
+  <rect x="389" y="534" width="882" height="58" rx="9" fill="#e4f3f4" stroke="#007269" stroke-width="3"/>
+  <path d="M683 534V592M977 534V592" stroke="#007269" stroke-width="3"/>
+  <g font-family="Consolas, Liberation Mono, monospace" font-size="36" font-weight="700" text-anchor="middle" fill="#112740">
+    <text x="536" y="575">A</text>
+    <text x="830" y="575">B</text>
+    <text x="1124" y="575">C</text>
+  </g>
+
+  <rect x="64" y="659" width="1312" height="100" rx="16" fill="#112740"/>
+  <text x="100" y="719" font-size="26" font-weight="700" fill="#87ded4">AT 500 ms</text>
+  <path d="M280 684V734" stroke="#57728a" stroke-width="2"/>
+  <text x="316" y="720" font-size="30" font-weight="700" fill="#fff">In Queue, C waits behind B. In Pace, C is still unread.</text>
+</svg>

@@ -7,7 +7,7 @@
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
-This is the opening question of the course. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the [CF-25 companion lesson](lessons/CF-25.md) are drafts. No video has been recorded.
+This is the opening question of the course. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md) and [CF-26](lessons/CF-26.md) are drafts. No video has been recorded.
 
 ## Part I · The origins of a reactive workflow
 
@@ -44,6 +44,33 @@ npm run demo:cf25
 ```
 
 To show just one run after building, use `node dist/redirect.mjs`, `node dist/coast.mjs` or `node dist/monitor.mjs` from that directory. Each script starts with one adjustable parameter. Run `npm run build` after editing a script. The offline HTML has its own copy of the compiled workflow and controls for changing parameters.
+
+## CF-26 · Concurrency, Backpressure and Distribution in Reactive Computation
+
+[Open the lesson](lessons/CF-26.md) · [Download the offline Ticket Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-26/Ticket-Lab.html) · [Book companion to Chapter 12](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/2bc7ced34caeea05fd4ff99e20a96725a16609d3/chapters/readiness.md)
+
+One printer delivers A at one second, B at two and C at three. [Where is C after half a second?](figures/readiness-question.svg) Give the audience time to decide whether the receipts tell the whole story. Then [reveal the reads](figures/readiness-reveal.svg). Compare the two runs with a sender waiting at an unbuffered CSP channel.
+
+Open [Ticket-Lab.html](labs/CF-26/Ticket-Lab.html) locally in a browser. It runs offline without installation. Step through virtual time with the arrow keys or choose a timestamp. Change the disconnection time or close a display and predict what will still run.
+
+| Recording cue | TypeScript experiment | Change one thing |
+| --- | --- | --- |
+| [Where do B and C wait?](lessons/CF-26.md#1--queue) | [Queue](labs/CF-26/queue.mts) | Disconnect at 1,500 ms. How many tickets have left the reader? |
+| [Which completion allows another read?](lessons/CF-26.md#2--pace) | [Pace](labs/CF-26/pace.mts) | Move `repeat(3)` past `concatMap(print)`. Does C ever leave the reader in the interrupted run? |
+| [How many prints for two displays?](lessons/CF-26.md#3--share) | [Share](labs/CF-26/share.mts) | Move `share()` across the print operation. What happens when the desk closes? |
+
+### Run the CF-26 experiments
+
+From the course repository root, use Node.js 22 or later. The [shared module](labs/CF-26/CF-26.mts) and [12 checks](labs/CF-26/CF-26.test.mts) come from [CF-26](https://github.com/hansschenker/rxjs-cf/blob/bdac564c3356bd0aeef59228be26dce0e2092fc3/docs/CF-26.md). The checks include 100 generated print schedules.
+
+```bash
+cd labs/CF-26
+npm ci
+npm test
+npm run demo:cf26
+```
+
+Run one scene with `npm run demo:queue`, `npm run demo:pace` or `npm run demo:share`. The two station scripts each show a full run and an interrupted run. Give both scripts the same `closeAt` value for a fair comparison. The browser lab has its own controls. If you change the shared workflow, run `npm run sync:lab` and `npm test` to update and check the embedded copy.
 
 ## Prepare the demonstration once
 
@@ -85,6 +112,6 @@ Use [Lesson 4](lessons/04-first-principles.md#a-three-level-teaching-model) with
 
 Begin with one question that can be answered by looking at the screen. Pause before the decisive event. Give the audience enough information to predict it. Show the trace and only then reveal the source. Close with one changed assumption that the audience can test.
 
-When a chapter changes, rerun its examples and review the corresponding lesson. Update the revision links together after checking the times and the wording. Part I runs from the book. CF-25 includes a local teaching copy of [the foundation’s workflows](https://github.com/hansschenker/rxjs-cf/blob/32b7f453f8ced451132fada86c927b946433e770/examples/CF-25.mts) so presenters can run all three demonstrations from one checkout. The course lab opens at the prediction for each scene. The [book plan](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/journey.md) guides the later modules.
+When a chapter changes, rerun its examples and review the corresponding lesson. Update the revision links together after checking the times and the wording. Part I runs from the book. The companion lessons include local teaching copies of the [CF-25](https://github.com/hansschenker/rxjs-cf/blob/32b7f453f8ced451132fada86c927b946433e770/examples/CF-25.mts) and [CF-26](https://github.com/hansschenker/rxjs-cf/blob/bdac564c3356bd0aeef59228be26dce0e2092fc3/examples/CF-26.mts) workflows so presenters can run the demonstrations from one checkout. Each lab opens at a prediction. The [book plan](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/journey.md) guides the later modules.
 
 The AI co-author contributed research, drafting, screen demonstrations and verification. The earlier companion text *From folds to RxJS* credits **GPT-6.3 Astra** as AI co-author. See the [screen credits and spoken opening](credits.md) for the series attribution.
