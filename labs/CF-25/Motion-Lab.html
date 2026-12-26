@@ -478,12 +478,24 @@ function show(i,running) {
   el('next').disabled=index===steps.length-1
   Array.from(el('timeline').children).forEach((b,j)=>{if(j===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
 }
-renderConfig(0,labs[0].selected)
-show(labs[0].focus,false)
-const clicks$ = fromEvent(document,'click').pipe(map(e=>e.target.closest('button')))
+// Direct links and browser history enter the same workflow as the experiment buttons.
+const fragments=['#redirect','#coast','#monitor']
+const navigation$=fromEvent(window,'hashchange').pipe(
+  startWith(null),
+  map(()=>nav[fragments.indexOf(location.hash)] ?? nav[0])
+)
+const clicks$=fromEvent(document,'click').pipe(
+  map(e=>e.target.closest('button')),
+  rxjs.tap(button=>{
+    const fragment=fragments[button?.dataset.lab]
+    if(fragment && +button.dataset.lab!==lab && /^https?:$/.test(location.protocol)){
+      history.pushState(null,'',fragment)
+    }
+  })
+)
 const keys$ = fromEvent(document,'keydown').pipe(map(e=>
   e.key==='ArrowLeft'?el('back'):e.key==='ArrowRight'?el('next'):null))
-const controls$=merge(clicks$,keys$).pipe(rxjs.filter(b=>b&&!b.disabled))
+const controls$=merge(navigation$,clicks$,keys$).pipe(rxjs.filter(b=>b&&!b.disabled))
 controls$.pipe(switchMap(button=>{
   const d=button.dataset
   const resume=paused

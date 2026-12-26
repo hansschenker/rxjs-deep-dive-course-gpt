@@ -20,21 +20,21 @@ This is the opening question of the course. The [book manuscript](https://github
 
 ## CF-25 · Time, Motion and State in Reactive Computation
 
-[Open the lesson](lessons/CF-25.md) · [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-25/Motion-Lab.html) · [Book companion to Chapter 10](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/5a06aec76a4f2f7533c1b9f59cad96301755abd9/chapters/motion.md)
+[Run the Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Open the lesson](lessons/CF-25.md) · [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-25/Motion-Lab.html) · [Book companion to Chapter 10](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/5a06aec76a4f2f7533c1b9f59cad96301755abd9/chapters/motion.md)
 
 At 400 ms two train symbols are at 40. At 450 ms the destination changes to 20. How can one train jump all the way to 100 when both have cancelled the old movement? Use the [prediction card](figures/motion-question.svg) before uncovering [the four observations](figures/motion-reveal.svg).
 
-This companion to *Time as an input* builds on [Lesson 4](lessons/04-first-principles.md#read-the-pipeline-after-the-predictions). Open [Motion-Lab.html](labs/CF-25/Motion-Lab.html) locally in a browser. Each experiment pauses for a prediction. Press **Next** to reveal an event or **Replay** to see the complete run. No installation is needed for the browser lab.
+This companion to *Time as an input* builds on [Lesson 4](lessons/04-first-principles.md#read-the-pipeline-after-the-predictions). Choose an experiment below to open it in your browser. For offline use, save [Motion-Lab.html](labs/CF-25/Motion-Lab.html) and open it locally. Each experiment pauses for a prediction. Press **Next** to reveal an event or **Replay** to see the complete run. No installation is needed for the browser lab.
 
-| Recording cue | TypeScript experiment | Change one thing |
-| --- | --- | --- |
-| [Where does the symbol start?](lessons/CF-25.md#1--redirect) | [Redirect](labs/CF-25/redirect.mts) | Change the target from 20 to 60. Predict which way each train moves. |
-| [Does the car stop?](lessons/CF-25.md#2--coast) | [Coast](labs/CF-25/coast.mts) | Release the accelerator at 250 ms. Predict the distance at 1,000 ms. |
-| [Which reports get through?](lessons/CF-25.md#3--monitor) | [Monitor](labs/CF-25/monitor.mts) | Give the gauge a longer interval while leaving the icon connected. |
+| Run in browser | Recording cue | TypeScript source | Change one thing |
+| --- | --- | --- | --- |
+| [Redirect](https://netxpert.ch/rxjs-deep-dive-course-gpt/#redirect) | [Where does the symbol start?](lessons/CF-25.md#1--redirect) | [redirect.mts](labs/CF-25/redirect.mts) | Change the target from 20 to 60. Predict which way each train moves. |
+| [Coast](https://netxpert.ch/rxjs-deep-dive-course-gpt/#coast) | [Does the car stop?](lessons/CF-25.md#2--coast) | [coast.mts](labs/CF-25/coast.mts) | Release the accelerator at 250 ms. Predict the distance at 1,000 ms. |
+| [Monitor](https://netxpert.ch/rxjs-deep-dive-course-gpt/#monitor) | [Which reports get through?](lessons/CF-25.md#3--monitor) | [monitor.mts](labs/CF-25/monitor.mts) | Give the gauge a longer interval while leaving the icon connected. |
 
 ### Run the CF-25 experiments
 
-Use Node.js 22 or later. Begin in the **course repository**. The three experiments share the [RxJS 7.8.2 implementation](labs/CF-25/CF-25.mts) and [16 checks](labs/CF-25/CF-25.test.mts), including 100 generated acceleration and observation histories.
+For the TypeScript scripts and tests, use Node.js 22 or later. Begin in the **course repository**. The three experiments share the [RxJS 7.8.2 implementation](labs/CF-25/CF-25.mts) and [16 checks](labs/CF-25/CF-25.test.mts), including 100 generated acceleration and observation histories.
 
 ```bash
 cd labs/CF-25
