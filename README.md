@@ -17,7 +17,7 @@ The lesson and handout include the same 60 links to the original explanations, c
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
-This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md) and [CF-26](lessons/CF-26.md) are drafts. No video has been recorded.
+This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md) and [AAT-01](lessons/AAT-01.md) are drafts. No video has been recorded.
 
 ## Part I · The origins of a reactive workflow
 
@@ -95,6 +95,12 @@ Run one scene with `npm run demo:queue`, `npm run demo:pace` or `npm run demo:sh
 Use this review after [CF-26](lessons/CF-26.md). It brings together CF-26 through CF-29, from the printer’s first read to the continuation behind `pipe()`. Open the downloaded [RxJS-Trace-Lab.html](labs/CF-26-29/RxJS-Trace-Lab.html) in a browser. The four simulations work offline without installation.
 
 Start at 500 ms. Switch from **Queue** to **Pace** and watch ticket C. Next, reverse the order of two consumers, move a delay across `take(1)` and follow an apple from the scale to the display. The guide closes with Essential Statements 183–207.
+
+## Advanced Acceptance Test 01 — Reactive Messaging
+
+[Open the interactive WhatsApp simulation](https://netxpert.ch/rxjs-whatsapp/) · [Teach the lesson](lessons/AAT-01.md) · [Book companion to Chapter 18](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/58f13583f318b7739cc9a705decdfbfabf16b146/chapters/message-order.md#advanced-acceptance-test-01--reactive-messaging)
+
+Ali writes “Take the second one.” His advice reaches Ayşe before either train option. Show the [prediction card](figures/messaging-question.svg) and ask when she can make sense of his reply. Step from 52 to 53 ms, then [reveal both conversations](figures/messaging-reveal.svg). Can a test that checks all 100 message IDs catch the mistake?
 
 ## Prepare the demonstration once
 

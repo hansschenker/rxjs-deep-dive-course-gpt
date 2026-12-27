@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc" lang="en" font-family="Arial, Liberation Sans, sans-serif">
+  <title id="title">One arrival releases two messages</title>
+  <desc id="desc">Arrival order displays D43 at 50 ms, G1 at 51, D41 at 52 and D42 at 53. Chat order holds D43, displays G1 at 51, D41 at 52 and D42 followed by D43 at 53. Neither displays the replay at 54.</desc>
+  <rect width="1440" height="810" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="70" font-size="24" font-weight="700" fill="#007269">REACTIVE MESSAGING  /  REVEAL</text>
+  <text x="1376" y="70" font-size="23" font-weight="700" fill="#435c73" text-anchor="end">RxJS DEEP DIVE  /  AAT-01</text>
+  <text x="62" y="143" font-size="52" font-weight="700" fill="#112740">One arrival releases two messages</text>
+  <text x="64" y="193" font-size="29" fill="#435c73">The same five arrivals produce two different conversations. Read across each row.</text>
+  <rect x="64" y="232" width="1312" height="394" rx="20" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+  <rect x="938" y="245" width="194" height="368" rx="12" fill="#e4f3f4"/>
+  <path d="M90 308H1350 M90 414H1350 M90 504H1350" stroke="#d7e2ea" stroke-width="2"/>
+  <g font-weight="700" font-size="27" fill="#112740">
+    <text x="96" y="287">Virtual time</text>
+    <text x="96" y="370">Phone receives</text>
+    <text x="96" y="469" fill="#934024">Arrival order</text>
+    <text x="96" y="570" fill="#007269">Chat order</text>
+  </g>
+  <text x="405" y="287" text-anchor="middle" font-size="28" font-weight="700" fill="#112740">50 ms</text>
+  <text x="405" y="355" text-anchor="middle" font-size="30" font-weight="700" fill="#112740">D43</text>
+  <text x="405" y="387" text-anchor="middle" font-size="22" font-weight="400" fill="#435c73">Live reply</text>
+  <rect x="355" y="434" width="100" height="52" rx="12" fill="#b8443f"/>
+  <text x="405" y="469" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">D43</text>
+  <text x="405" y="570" text-anchor="middle" font-size="24" font-weight="400" fill="#435c73">Wait</text>
+  <text x="615" y="287" text-anchor="middle" font-size="28" font-weight="700" fill="#112740">51 ms</text>
+  <text x="615" y="355" text-anchor="middle" font-size="30" font-weight="700" fill="#112740">G1</text>
+  <text x="615" y="387" text-anchor="middle" font-size="22" font-weight="400" fill="#435c73">Group</text>
+  <rect x="565" y="434" width="100" height="52" rx="12" fill="#5d528c"/>
+  <text x="615" y="469" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">G1</text>
+  <rect x="565" y="535" width="100" height="52" rx="12" fill="#5d528c"/>
+  <text x="615" y="570" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">G1</text>
+  <text x="825" y="287" text-anchor="middle" font-size="28" font-weight="700" fill="#112740">52 ms</text>
+  <text x="825" y="355" text-anchor="middle" font-size="30" font-weight="700" fill="#112740">D41</text>
+  <text x="825" y="387" text-anchor="middle" font-size="22" font-weight="400" fill="#435c73">History</text>
+  <rect x="775" y="434" width="100" height="52" rx="12" fill="#e7eef5"/>
+  <text x="825" y="469" text-anchor="middle" font-size="26" font-weight="700" fill="#112740">D41</text>
+  <rect x="775" y="535" width="100" height="52" rx="12" fill="#e7eef5"/>
+  <text x="825" y="570" text-anchor="middle" font-size="26" font-weight="700" fill="#112740">D41</text>
+  <text x="1035" y="287" text-anchor="middle" font-size="28" font-weight="700" fill="#007269">53 ms</text>
+  <text x="1035" y="355" text-anchor="middle" font-size="30" font-weight="700" fill="#112740">D42</text>
+  <text x="1035" y="387" text-anchor="middle" font-size="22" font-weight="400" fill="#435c73">History</text>
+  <rect x="985" y="434" width="100" height="52" rx="12" fill="#e7eef5"/>
+  <text x="1035" y="469" text-anchor="middle" font-size="26" font-weight="700" fill="#112740">D42</text>
+  <rect x="948" y="535" width="174" height="52" rx="12" fill="#007269"/>
+  <text x="1035" y="570" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">D42 → D43</text>
+  <text x="1245" y="287" text-anchor="middle" font-size="28" font-weight="700" fill="#112740">54 ms</text>
+  <text x="1245" y="355" text-anchor="middle" font-size="30" font-weight="700" fill="#112740">D43</text>
+  <text x="1245" y="387" text-anchor="middle" font-size="22" font-weight="400" fill="#435c73">Replay</text>
+  <text x="1245" y="469" text-anchor="middle" font-size="24" font-weight="400" fill="#435c73">No change</text>
+  <text x="1245" y="570" text-anchor="middle" font-size="24" font-weight="400" fill="#435c73">No change</text>
+  <rect x="64" y="659" width="1312" height="100" rx="16" fill="#112740"/>
+  <text x="100" y="719" font-size="26" font-weight="700" fill="#87ded4">CHECK</text>
+  <path d="M247 684V734" stroke="#57728a" stroke-width="2"/>
+  <text x="282" y="720" font-size="29" font-weight="700" fill="#fff">Both policies show all 100 IDs. Only one shows D43 after D42.</text>
+</svg>
