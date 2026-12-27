@@ -174,6 +174,8 @@ Trace 200 ms of waiting and 50 ms of work in run 3. Compare the `input complete`
 
 All four fit. A has finished when B arrives. Ask the viewer to design an input that would distinguish the four again. Accept any arrival strictly between 0 and 300 ms that makes the replies distinguishable, such as 200 ms.
 
+**Change when the work begins.** Keep B at 100 ms and its duration at 50 ms. Suppose a service starts the lookup immediately and saves the answer for a later connection. Can the display still show A first? Use [the Earthquakes worksheet](earthquakes.md#worksheet--four-observations) to separate the start of work from the start of observation. Then [add a third report](earthquakes.md#assignment-for-a-third-report).
+
 #### Practical RxJS Operator Naming Scheme
 
 [Open the interactive teaching tool](https://netxpert.ch/rxjs-operator-renaming/) · [Read the example in Chapter 4](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/04-first-principles.md#practical-rxjs-operator-naming-scheme) · [Presenter’s reference](https://github.com/hansschenker/rxjs-operator-renaming/blob/1b3e90f9427d1eeeb25717a63cb9f26b285816a5/naming-lessons.md)

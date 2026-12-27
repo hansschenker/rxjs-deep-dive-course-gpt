@@ -34,6 +34,14 @@ This is the opening question of Lesson 1. The [book manuscript](https://github.c
 | [3 · Who makes the next move?](lessons/03-rx-net.md) | 17–24 | Compose a button, a callback and a Promise through one interface. Compare two timing rules. |
 | [4 · When does an answer become stale?](lessons/04-first-principles.md) | 25–35 | Choose when to cancel a lookup, [follow a paginated search](lessons/04-first-principles.md#a-two-level-teaching-model) and [compare four policies for competing requests](lessons/04-first-principles.md#a-three-level-teaching-model). |
 
+## Earthquakes · When does the work begin?
+
+[Compare both Scala repositories](lessons/earthquakes.md#two-scala-repositories) · [Teach the lesson](lessons/earthquakes.md) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/earthquakes/Earthquakes-Lab.html) · [Try the assignment](lessons/earthquakes.md#assignment-for-a-third-report)
+
+A arrives first. B takes only 50 ms to look up. Can B finish before we even connect to its answer? Change when each lookup starts, then change how the Branches are combined. Close the reader at 120 ms and check which jobs finish without it.
+
+This companion to Parts 4 and 5 uses [Lectures, Worksheets and Assignments](course-outline.md#lectures-worksheets-and-assignments). The [TypeScript experiment](labs/earthquakes/earthquakes.mts) passes the flattening policy as a function. [Run the demo and checks](lessons/earthquakes.md#run-the-lab) with RxJS 7.8.2 and a virtual clock.
+
 ## Practical RxJS Operator Naming Scheme
 
 [Teach this exercise in Lesson 4](lessons/04-first-principles.md#practical-rxjs-operator-naming-scheme) · [Open the interactive teaching tool](https://netxpert.ch/rxjs-operator-renaming/) · [Compare all 114 names](https://netxpert.ch/rxjs-operator-renaming/#test)

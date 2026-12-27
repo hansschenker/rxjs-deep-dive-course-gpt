@@ -21,6 +21,18 @@ This eight-part study path follows the order of topics in [*Principles of Reacti
 
 For each part, **predict** one visible result, **specify** the rule that would make it true, then **verify** it with a trace. Introduce the operator after the prediction. Use [Lesson 9’s teaching hierarchy](lessons/09-theme-based-teaching.md#the-teaching-hierarchy) when there are competing policies.
 
+## Lectures, Worksheets and Assignments
+
+Use the same question at three stages. In the **lecture**, introduce a concept and ask for a prediction. In the **worksheet**, vary one choice, specify what should happen and inspect the trace. In the **assignment**, change the problem and verify an independent answer. This gives *Intuition → Specification → Verification* a practical rhythm throughout the course.
+
+| Teaching format | Example from Parts 4 and 5 |
+| --- | --- |
+| [Lecture](lessons/earthquakes.md#lecture--one-report-and-a-sequence-of-reports) | Can a later earthquake report’s country be known first? |
+| [Worksheet](lessons/earthquakes.md#worksheet--four-observations) | Compare when the lookup starts, when the reader connects, when the answer is ready and when it appears. |
+| [Assignment](lessons/earthquakes.md#assignment-for-a-third-report) | A third report arrives. Predict the order and choose a policy that limits concurrent work. |
+
+[How the two Scala repositories inform this model](lessons/earthquakes.md#two-scala-repositories) · [Martin Odersky’s three-level teaching model](lessons/CF-30-odersky.md#the-three-level-teaching-model)
+
 ## Level 1 · Functional Programming
 
 **How do we compose computations?** Start with a rule small enough to check on paper.
@@ -76,6 +88,8 @@ The scanner supplies the timing. The two subscriptions share one listener. An Ob
 Let the traveller search again. Each new name can start a Branch. Return a sequence from each step so that the next step can select, remember or combine its values.
 
 **Try it** · Reconstruct [the late Berlin reply](lessons/01-history.md) and [choose when to close the old search](lessons/04-first-principles.md). Then use [the first-class events exercise](lessons/CF-30-odersky.md#composable-event-abstractions) to explain how a click, a typed message and a reusable reaction fit together. Check the time of the final accepted reply and the closing time of the previous Branch separately.
+
+**From Futures to Observables** · In [Erik Meijer’s earthquake example](lessons/earthquakes.md#lecture--one-report-and-a-sequence-of-reports), each report needs one geographical lookup. The reports themselves form a sequence. In [our RxJS worksheet](lessons/earthquakes.md#worksheet--four-observations), pass the combining rule as a function and test which work can start before the reader connects.
 
 ## Level 3 · Reactive Systems
 

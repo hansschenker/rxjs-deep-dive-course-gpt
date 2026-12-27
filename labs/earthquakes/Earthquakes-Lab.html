@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquakes · RxJS Deep Dive</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#142c42;background:#f2f6fa;--ink:#142c42;--muted:#475f74;--teal:#006d62;--blue:#376493;--line:#ccdae4;--amber:#a34412;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;border-top:5px solid var(--teal)}
+main{width:min(1080px,94%);margin:24px auto}
+h1,h2,p{margin:0}
+header b,.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);font-weight:800}
+h1{font-size:clamp(29px,4vw,42px);line-height:1.13;letter-spacing:-.04em;margin:6px 0 10px}
+h2{font-size:19px;letter-spacing:-.02em}
+header p,footer,details,.caption{color:var(--muted)}
+form{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:20px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
+.buttons{display:flex;gap:4px}
+.buttons label{position:relative}
+.buttons input{position:absolute;opacity:0;width:1px;height:1px}
+.buttons span,button,.close{display:flex;justify-content:center;align-items:center;border:1px solid #b7cbd9;background:white;border-radius:8px;color:var(--ink);font:600 15px/1.25 system-ui,sans-serif;cursor:pointer;min-height:44px;padding:9px 15px;text-align:center}
+input:checked+span{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover,.buttons label:hover input:not(:checked)+span,.close:hover{background:#ddf3f0}
+input:focus-visible+span,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e08724;outline-offset:3px}
+.close{align-self:flex-end;gap:8px}
+.close input{margin:0;accent-color:var(--amber);height:18px;width:18px}
+.close:has(:checked){background:#fff3e9;color:#833508;border-color:#cb855e}
+.question{background:var(--ink);color:white;padding:16px 20px;display:flex;align-items:center;gap:16px;border-radius:14px;justify-content:space-between}
+.question p{font-size:17px;font-weight:600}
+.question .eyebrow{color:#a8e8da;margin-bottom:4px}
+button{background:#aeefda;border-color:transparent;min-width:118px;flex-shrink:0}
+section{border:1px solid var(--line);background:white;border-radius:15px;margin-top:14px;padding:18px 22px}
+.top,.legend,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.legend,.caption{font-size:13px}
+.legend{gap:18px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span::before{content:"";width:19px;height:8px;border-radius:4px;background:var(--teal)}
+.legend span+span::before{background:var(--blue)}
+.plot{display:grid;grid-template-columns:112px 1fr;align-items:center;margin:17px 12px 8px 0}
+.axis{position:relative;height:26px;font-size:12px;color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.lanes{position:relative}
+.rows{display:grid;gap:14px}
+.lane{height:52px;position:relative;background:#f4f8fb;border-radius:5px}
+.labels div{height:52px;display:flex;flex-direction:column;justify-content:center}
+.labels b{font-size:15px}
+.labels small{color:var(--muted);font-size:12px}
+.tick,.cut{position:absolute;top:0;bottom:0;border-left:1px solid #d3e0e9}
+.cut{border-left:2px dashed var(--amber);z-index:4}
+.bar{position:absolute;background:var(--teal);height:10px;top:10px;border-radius:3px}
+.bar.reader{background:var(--blue);top:32px}
+.reader::after{content:"";position:absolute;background:var(--blue);border:2px solid white;right:-7px;top:-2px;width:10px;height:10px;border-radius:50%}
+.reader.stopped::after{display:none}
+.hint{display:grid;place-items:center;height:100%;position:relative;color:var(--muted);font-size:14px;font-weight:650}
+.caption{margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:8px 12px;border-bottom:1px solid #e3eaf0}
+th:first-child{text-align:left}
+thead th{background:#ecf3f8;font-size:13px}
+tbody tr:last-child{color:var(--teal);font-weight:700}
+.order{margin-top:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.order strong{color:var(--blue)}
+#answer{padding:12px 15px;margin-top:14px;background:#ddf3eb;color:#0d554f;border-left:4px solid var(--teal);border-radius:0 8px 8px 0}
+#answer.closed{background:#fff3e9;color:#833508;border-color:var(--amber)}
+details{margin:16px 0;font-size:14px;max-width:95ch}
+summary{font-weight:650;cursor:pointer;color:var(--ink)}
+details p{margin-top:8px}
+footer{font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+@media(max-width:880px){form{justify-content:flex-start;gap:12px}.buttons span,.close{padding:9px 12px;font-size:14px}}
+@media(max-width:680px){main{margin:16px auto}form{margin:14px 0}fieldset,.close{width:100%}.buttons label{flex:1}.buttons span{padding:7px 4px;height:100%}.question{padding:14px;align-items:flex-start;flex-direction:column;gap:10px}.question p{font-size:16px}section{padding:14px 12px}.plot{grid-template-columns:78px 1fr;margin-right:10px}.axis{font-size:11px}.labels b{font-size:14px}.labels small{font-size:11px}.legend{gap:12px;font-size:12px}th,td{padding:7px 3px;font-size:13px}thead th{font-size:12px}th:first-child{width:12%}.order{gap:5px;font-size:14px}#answer{font-size:15px}.caption{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <b>RxJS Deep Dive &nbsp; / &nbsp; Earthquakes</b>
+  <h1>Can a lookup finish before we connect?</h1>
+  <p>Two earthquake reports need country names. A arrives at 0 ms and takes 300 ms to look up. B arrives at 100 ms and takes just 50 ms.</p>
+</header>
+<form id="controls">
+  <fieldset><legend>Start each lookup</legend>
+    <div class="buttons">
+      <label><input type="radio" name="start" value="arrival" checked><span>On report arrival</span></label>
+      <label><input type="radio" name="start" value="connection"><span>On Branch connection</span></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Connect to the Branches</legend>
+    <div class="buttons">
+      <label><input type="radio" name="flatten" value="merge"><span>mergeAll</span></label>
+      <label><input type="radio" name="flatten" value="concat" checked><span>concatAll</span></label>
+    </div>
+  </fieldset>
+  <label class="close"><input type="checkbox" name="early">Close at 120 ms</label>
+</form>
+<div class="question">
+  <div><div class="eyebrow">Your prediction</div><p id="question"></p></div>
+  <button type="button" id="reveal" aria-controls="observed" aria-expanded="false">Reveal</button>
+</div>
+<section aria-label="Lookup and delivery times">
+  <div class="top">
+    <h2>Two reports, one reader</h2>
+    <div class="legend"><span>Lookup running</span><span>Branch connected</span></div>
+  </div>
+  <div class="plot" aria-hidden="true">
+    <div class="axis">Time in ms</div><div id="axis" class="axis"></div>
+    <div class="labels rows"><div><b>Report A</b><small>0 ms arrival</small></div><div><b>Report B</b><small>100 ms arrival</small></div></div>
+    <div class="lanes"><div class="rows"><div id="laneA" class="lane"></div><div id="laneB" class="lane"></div></div><div id="cut" class="cut" hidden></div></div>
+  </div>
+  <p class="caption" id="legend"></p>
+  <div id="observed" hidden>
+    <table aria-label="Measured times in virtual milliseconds. A dash means the event never occurred.">
+      <thead><tr><th>Report</th><th>Start</th><th>Connect</th><th>Ready</th><th>Shown</th></tr></thead>
+      <tbody id="times"></tbody>
+    </table>
+    <p class="order"><b>Visible order</b><strong id="order"></strong></p>
+    <p id="answer"></p>
+  </div>
+  <p id="announce" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>
+</section>
+<details>
+  <summary>How to compare the runs</summary>
+  <p>Choose <b>concatAll</b>. Switch between the two start rules. Compare the time B becomes ready with the time the reader connects. Keep the start rule and switch to <b>mergeAll</b>. Does the order change? Choose <b>Predict again</b> to hide the observations.</p>
+  <p>A Branch carries one lookup result. In this model a completed lookup retains its answer for a later connection. Each run has one reader and an independent virtual clock. Closing the reader disconnects the Branches. Jobs already started still finish, but no further answers reach the reader.</p>
+  <p>This offline worksheet displays measured RxJS 7.8.2 traces for two simulated reports. The times are teaching choices. No earthquake feed or location service is contacted.</p>
+</details>
+<footer><span>Hans Schenker, author · ChatGPT (OpenAI), AI co-author</span><span>RxJS 7.8.2 &nbsp; / &nbsp; Virtual time</span></footer>
+</main>
+<script id="observations" type="application/json">
+{"arrival-merge":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":100,"kind":"start","id":"B"},{"at":100,"kind":"connect","id":"B"},{"at":150,"kind":"ready","id":"B"},{"at":150,"kind":"show","id":"B"},{"at":300,"kind":"ready","id":"A"},{"at":300,"kind":"show","id":"A"},{"at":300,"kind":"complete","id":null}],"arrival-merge-close":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":100,"kind":"start","id":"B"},{"at":100,"kind":"connect","id":"B"},{"at":120,"kind":"close","id":null},{"at":150,"kind":"ready","id":"B"},{"at":300,"kind":"ready","id":"A"}],"arrival-concat":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":100,"kind":"start","id":"B"},{"at":150,"kind":"ready","id":"B"},{"at":300,"kind":"ready","id":"A"},{"at":300,"kind":"show","id":"A"},{"at":300,"kind":"connect","id":"B"},{"at":300,"kind":"show","id":"B"},{"at":300,"kind":"complete","id":null}],"arrival-concat-close":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":100,"kind":"start","id":"B"},{"at":120,"kind":"close","id":null},{"at":150,"kind":"ready","id":"B"},{"at":300,"kind":"ready","id":"A"}],"connection-merge":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":100,"kind":"connect","id":"B"},{"at":100,"kind":"start","id":"B"},{"at":150,"kind":"ready","id":"B"},{"at":150,"kind":"show","id":"B"},{"at":300,"kind":"ready","id":"A"},{"at":300,"kind":"show","id":"A"},{"at":300,"kind":"complete","id":null}],"connection-merge-close":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":100,"kind":"connect","id":"B"},{"at":100,"kind":"start","id":"B"},{"at":120,"kind":"close","id":null},{"at":150,"kind":"ready","id":"B"},{"at":300,"kind":"ready","id":"A"}],"connection-concat":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":300,"kind":"ready","id":"A"},{"at":300,"kind":"show","id":"A"},{"at":300,"kind":"connect","id":"B"},{"at":300,"kind":"start","id":"B"},{"at":350,"kind":"ready","id":"B"},{"at":350,"kind":"show","id":"B"},{"at":350,"kind":"complete","id":null}],"connection-concat-close":[{"at":0,"kind":"report","id":"A"},{"at":0,"kind":"connect","id":"A"},{"at":0,"kind":"start","id":"A"},{"at":100,"kind":"report","id":"B"},{"at":120,"kind":"close","id":null},{"at":300,"kind":"ready","id":"A"}]}
+</script>
+<script>
+const el = id => document.getElementById(id)
+const traces = JSON.parse(el('observations').textContent)
+const percent = t => t / 350 * 100 + '%'
+const ticks = Array.from({length:8}, (_,i) => 50*i)
+el('axis').innerHTML = ticks.map(t => '<span style="left:'+percent(t)+'">'+t+'</span>').join('')
+el('cut').style.left = percent(120)
+let revealed = false
+function render() {
+  const values = new FormData(el('controls'))
+  const closed = values.has('early')
+  const key = values.get('start')+'-'+values.get('flatten')+(closed ? '-close' : '')
+  const events = traces[key] || []
+  const at = (id,kind) => events.find(e => e.id===id && e.kind===kind)?.at
+  const ms = t => t==null ? '—' : t+' ms'
+  const tags = ticks.map(t => '<i class="tick" style="left:'+percent(t)+'"></i>').join('')
+  const bar = (start,end,kind) => start==null || end==null ? '' :
+    '<i class="bar '+kind+'" style="left:'+percent(start)+';width:'+percent(end-start)+'"></i>'
+  const end = at(null,'close')
+  el('question').textContent = closed ? 'Which lookups will finish after we close? Will the reader see either answer?' :
+    'When will B start, and when will the reader see its answer?'
+  el('reveal').textContent = revealed ? 'Predict again' : 'Reveal'
+  el('reveal').setAttribute('aria-expanded', String(revealed))
+  el('cut').hidden = !closed
+  el('observed').hidden = !revealed
+  el('legend').textContent = (revealed ? 'A blue dot marks delivery. A dash in the table means the event never occurred.' :
+    'Reveal the trace to compare work and delivery.')+(closed ? ' The dashed line marks the reader closing at 120 ms.' : '')
+  for (const id of ['A','B']) {
+    el('lane'+id).innerHTML = tags + (revealed ?
+      bar(at(id,'start'),at(id,'ready'),'work') +
+      bar(at(id,'connect'),at(id,'show') ?? end,'reader'+(closed?' stopped':'')) :
+      '<span class="hint">?</span>')
+  }
+  el('announce').textContent = ''
+  if (!revealed) return
+  el('times').innerHTML = ['A','B'].map(id => '<tr><th scope="row">'+id+'</th>'+
+    ['start','connect','ready','show'].map(kind => '<td>'+ms(at(id,kind))+'</td>').join('')+'</tr>').join('')
+  const delivered = events.filter(e=>e.kind==='show').map(e=>e.id+' at '+ms(e.at))
+  el('order').textContent = delivered.length ? delivered.join(' → ') : 'No answers reached the reader.'
+  const begins = at('B','start'), ready = at('B','ready'), connect = at('B','connect')
+  el('answer').classList.toggle('closed',closed)
+  el('answer').textContent = closed ?
+    (begins==null ? 'A finishes after the reader closes. B was waiting for a connection, so its lookup never starts.' :
+    'Both jobs finish after the reader closes. B is ready at '+ms(ready)+' and A at '+ms(at('A','ready'))+'. The reader has already left.') :
+    ready < connect ? 'B finishes '+(connect-ready)+' ms before its Branch connects. The saved answer reaches the reader immediately after A, in the same millisecond.' :
+    begins > at('B','report') ? 'B waits '+(begins-at('B','report'))+' ms for its Branch to connect. Only then does the 50 ms lookup begin.' :
+    'Both lookups run together from 100 to 150 ms. B finishes first and reaches the reader while A is still running.'
+  el('announce').textContent = el('order').textContent+' '+el('answer').textContent
+}
+el('controls').addEventListener('change',render)
+el('reveal').addEventListener('click',()=>{revealed=!revealed; render()})
+render()
+</script>
+</body>
+</html>
