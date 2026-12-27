@@ -17,7 +17,7 @@ The lesson and handout include the same 60 links to the original explanations, c
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
-This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md), [AAT-01](lessons/AAT-01.md) and [CF-30](lessons/CF-30.md) are drafts. No video has been recorded.
+This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons, [Lesson 9](lessons/09-theme-based-teaching.md) and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md), [AAT-01](lessons/AAT-01.md) and [CF-30](lessons/CF-30.md) are drafts. No video has been recorded.
 
 ## Part I · The origins of a reactive workflow
 
@@ -33,6 +33,16 @@ This is the opening question of Lesson 1. The [book manuscript](https://github.c
 [Teach this exercise in Lesson 4](lessons/04-first-principles.md#practical-rxjs-operator-naming-scheme) · [Open the interactive teaching tool](https://netxpert.ch/rxjs-operator-renaming/) · [Compare all 114 names](https://netxpert.ch/rxjs-operator-renaming/#test)
 
 Start with `map` and ask the viewer to predict what arrives. Then read `takeLastCount(2)` aloud. Which word tells us where to look? Which word tells us what the 2 counts? Hold back the completion card until the audience has decided when the last two edits can be delivered.
+
+## Lesson 9 · Theme-Based Teaching of RxJS
+
+[Teach the lesson](lessons/09-theme-based-teaching.md) · [21 Main Themes](lessons/09-theme-based-teaching.md#21-main-themes) · [The teaching hierarchy](lessons/09-theme-based-teaching.md#the-teaching-hierarchy) · [Download the offline practice cards](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/09/Theme-Cards.html) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6494a5a65b271b0fe4df7601c8b36eaaa5ad8231/chapters/operator-themes.md)
+
+**Theme → Strategy → Policy → Parameterization → Operator**
+
+The bike station opens with eight bikes. Three come back, two leave and one comes back. At 35 ms the dispatcher sees ten bikes. Why is the accountant still waiting? Pause before closing and change only the policy for releasing the answer.
+
+Open [Theme-Cards.html](labs/09/Theme-Cards.html) locally and reveal one decision at a time. Use the first three cases for State, Concurrency and Projection. The remaining cases cover the other 18 themes. The [21 checks](lessons/09-theme-based-teaching.md#check-the-predictions) run against RxJS 7.8.2.
 
 ## CF-25 · Time, Motion and State in Reactive Computation
 

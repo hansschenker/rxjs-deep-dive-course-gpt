@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme-Based Teaching of RxJS · Lesson 9</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e36;--teal:#00685d;--mid:#45616a;--line:#c7d5d4;--paper:#fffefa;font:17px/1.5 system-ui,sans-serif;color:var(--ink);background:#eef2ee}
+body{margin:0}header,main,footer{width:min(1120px,93%);margin:auto}
+header,footer,.controls,.actions,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0 18px}header strong{letter-spacing:-.04em;font-size:1.24rem}
+.small,dt{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+.brand{display:flex;align-items:center;gap:.7rem}.brand svg{color:var(--teal)}
+button,select{color:inherit;font:inherit;font-weight:600;font-size:.88rem;padding:.62rem .95rem;border:1px solid #9db4b3;background:var(--paper);border-radius:7px;cursor:pointer}
+select{max-width:100%}button:not(:disabled):hover,select:hover{border-color:var(--teal);color:var(--teal)}
+:focus-visible{outline:3px solid #d18019;outline-offset:4px}button:disabled{cursor:default;opacity:.45}
+.progress{display:flex;gap:5px;margin:0 0 20px}.progress i{height:5px;background:#cbd8d3;flex:1;border-radius:4px}
+.progress .here{background:var(--teal)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:46% 54%;box-shadow:0 6px 28px #102d3109}
+.scene{background:#10353e;color:white;display:flex;flex-direction:column;gap:21px;padding:clamp(22px,3.35vw,45px)}
+.top{color:#9aebcf}.top span:last-child{color:white;font:600 .9rem ui-monospace,monospace}
+h1{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.025em;font-size:clamp(1.85rem,3.05vw,2.5rem);margin:0}
+p{margin:0}.scene p{font-size:clamp(1rem,1.5vw,1.15rem);color:#ebf2f0;line-height:1.55}
+.note{margin-top:auto;border-top:1px solid #516b70;padding-top:17px}
+.note b{display:block;color:#ffd486;margin-bottom:6px}.note p{font-size:1rem}
+.steps{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column}
+dl{margin:0 0 22px}dl div{padding:12px 0 14px;border-top:1px solid var(--line);min-height:79px}
+dl div:first-child{border:0;padding-top:0;min-height:63px}
+dt{color:var(--mid);font-size:.73rem}dd{margin:4px 0 0;font-weight:550;line-height:1.35;overflow-wrap:anywhere}
+dl div.wait dd{color:#607477;font-weight:400;font-size:.9rem}
+dl div.current dt,dl div:first-child:not(.wait) dd{color:var(--teal)}
+dl div:last-child:not(.wait) dd{background:#e3f1eb;padding:9px 12px;color:#034d42;font:600 .94rem/1.45 ui-monospace,monospace;border-radius:7px}
+#next{background:var(--teal);color:white;border-color:var(--teal);flex:1}#next:hover{background:#064a43;color:white}.actions{margin-top:auto}
+.controls{margin-top:20px}.controls div{display:flex;gap:9px;flex-wrap:wrap}
+footer{font-size:.77rem;color:var(--mid);margin-top:22px;padding:15px 0 25px;border-top:1px solid var(--line)}
+.keys{font-size:.82rem;color:var(--mid)}
+@media(max-width:780px){article{grid-template-columns:1fr}header{padding:15px 0}.brand strong{font-size:1.07rem}.keys{display:none}.scene{gap:14px}dl div,dl div:first-child{min-height:0;padding:9px 0}.controls{gap:9px}.actions{position:sticky;bottom:0;background:var(--paper);padding:8px 0}.steps{padding-block:12px}.small{font-size:.68rem}.progress{margin-bottom:14px}.actions button{font-size:.84rem;padding:.6rem}.note{padding-top:12px}}
+</style>
+<header>
+<div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path d="M5 24 L17 7 L30 24" stroke="currentColor" stroke-width="2.5" fill="none"/><g fill="currentColor"><circle cx="5" cy="24" r="5"/><circle cx="17" cy="7" r="5"/></g><circle cx="30" cy="24" r="5" fill="#cb6d14"/></svg><strong>RxJS Deep Dive</strong></div>
+<div class="small">Lesson 09 · Theme-Based Teaching</div>
+</header>
+<main>
+<div class="progress" aria-hidden="true"></div>
+<article aria-live="polite" aria-atomic="false">
+<section class="scene">
+<div class="top"><span class="small">Predict the result</span><span id="number"></span></div>
+<h1></h1>
+<p id="prompt"></p>
+<div class="note"><b class="small" id="note-label"></b><p id="result"></p></div>
+</section>
+<section class="steps" aria-label="Teaching hierarchy">
+<dl></dl>
+<div class="actions"><button id="back">Back one step</button><button id="next"></button></div>
+</section>
+</article>
+<nav aria-label="Choose a case" class="controls">
+<div><button id="prevCase">← Previous case</button><button id="nextCase">Next case →</button></div>
+<select aria-label="Jump to a theme" id="menu"><option value="">Choose a theme…</option></select>
+<button id="reset">Hide answers</button>
+</nav>
+</main>
+<footer><span>Hans Schenker · ChatGPT (OpenAI), AI co-author · RxJS 7.8.2</span><span class="keys">← / → Steps &nbsp; · &nbsp; ↑ / ↓ Cases &nbsp; · &nbsp; R Reset</span></footer>
+<script id="cards" type="application/json">[
+["State", "What must we remember?", "The station opens with 8 bikes. Changes of +3, −2 and +1 arrive at 10, 20 and 30 ms. The dispatcher wants an update after each change. What appears before closing?", "Accumulate the changes.", "Show the new state on every arrival.", "Add each change to the stock. Start at 8.", "scan(add, 8)", "11 at 10 ms, 9 at 20 ms and 10 at 30 ms. The seed is internal. For one report at closing, use reduce(add, 8)."],
+["Concurrency", "What if a new request arrives while one is active?", "Ber starts at 0 ms and needs 300 ms. Bern arrives at 100 ms and needs 50 ms. Only the latest search may answer. Which reply reaches the screen?", "Keep only the latest Branch.", "Disconnect the previous lookup when a new query arrives.", "Use lookup to create an on-demand request for each query.", "switchMap(lookup)", "Ber loses its connection at 100 ms. Bern replies at 150 ms. Whether disconnecting also aborts a remote request depends on the adapter."],
+["Projection", "What should each value become?", "A traveller types “ Be ”. The search needs the text without outer spaces. What should the next step receive?", "Transform each value.", "Keep one output for every input.", "Apply the string trim function.", "map(text => text.trim())", "“Be” arrives as one value. A constant or a selected property could be the output of a different projection."],
+["Selection", "Which values do we want?", "Readings arrive in the order 2, 5, 3. Keep every reading below 4. Does the 3 still get through?", "Test each value independently.", "Pass a match and keep listening after a miss.", "Test whether the reading is less than 4.", "filter(x => x \u003c 4)", "2 and 3 pass. The miss at 5 leaves the connection open."],
+["Aggregation", "What single result should arrive at closing?", "A sensor reports 4, 2 and 7. We need to know how many reports arrived. What does the reader see before and after closing?", "Accumulate a total.", "Add one per report and release the answer on normal completion.", "Start at 0 and include every reading.", "count()", "Nothing arrives while the source is open. At closing the reader gets 3. An empty run gives 0."],
+["Deduplication", "Which repetitions should disappear?", "Stations arrive as A, A, B, A. Suppress consecutive repeats. Should the final A appear?", "Compare adjacent choices.", "Pass a value when it differs from the last one shown.", "Compare the station letters using default equality.", "distinctUntilChanged()", "The display shows A, B, A. The return to A after B is a change."],
+["Evaluation", "What yes-or-no question can we answer?", "The next readings would be 3, −1, 5. Are all readings positive? At which reading can the reader decide?", "Test a universal condition.", "Stop as soon as one counterexample settles the question.", "Test whether each reading is greater than zero.", "every(x => x > 0)", "The second reading gives false and the reader completes. It does not need the 5."],
+["Cardinality", "What if there are no values?", "A station search completes without a result. Show “None” only if the search really ended empty. Is silence enough?", "Supply a default for absence.", "Wait for normal completion and check whether any value arrived.", "Use the text “None” as the fallback.", "defaultIfEmpty('None')", "The reader receives “None” at empty completion. A search that stays silent and open has not answered yet."],
+["Boundaries", "When should we stop listening?", "Tickets A, B and C are available. The traveller wants exactly the first two if available. When does the reader close?", "Keep a prefix.", "Complete as soon as the limit is reached.", "Set the limit to 2.", "take(2)", "A and B pass. The reader closes at B, without waiting for C or for the source to finish."],
+["Sequencing", "What should come first?", "The source will report stock levels 11, 9 and 10. We want the opening stock visible immediately when a reader connects. What is the first number?", "Prepend a value.", "Show the initial value before connecting to the source.", "Use an opening value of 8.", "startWith(8)", "The display shows 8, 11, 9, 10. These reports are stock levels, so no addition is required."],
+["Segmentation", "When does each Batch close?", "Tickets A, B and C arrive and the reader completes. Send tickets in non-overlapping pairs. What happens to C?", "Collect by count.", "Release a full Batch at the limit and a partial Batch on normal completion.", "Use a Batch size and stride of 2.", "bufferCount(2)", "The first Batch is [A, B]. The final Batch is [C]. It appears at completion."],
+["Routing", "Which path receives each value?", "Tickets for routes R, S and R arrive. A reader connects to each route as soon as it appears. How many tickets does each reader see?", "Group by key.", "Use one live group per route and send each ticket to its own group.", "Use the route field as the key.", "groupBy(ticket => ticket.route)", "R receives two tickets. S receives one. Connect promptly because these groups are live."],
+["Coordination", "Which input triggers an answer?", "Print is pressed at 1, 3 and 5 ms. Totals arrive as 12 at 2 ms and 15 at 4 ms. Print the latest known total only on a press. Which receipts appear?", "Combine a trigger with the latest available value.", "Only a press can produce a receipt, and a total must already exist.", "Use presses as the source and total$ as the other input.", "withLatestFrom(total$)", "The first press has no total. The next two produce pairs with 12 at 3 ms and 15 at 5 ms."],
+["Timing", "When may the next value pass?", "A arrives at 0 ms and B at 100 ms. We require 200 ms of quiet and the source closes at 400 ms. When does a value arrive?", "Wait for quiet.", "Replace the pending value and restart the wait on each arrival.", "Use a quiet period of 200 ms.", "debounceTime(200)", "B arrives at 300 ms. The arrival of B cancelled the wait for A."],
+["Scheduling", "How should delivery be scheduled?", "The source sends 1 at 0 ms and 2 at 5 ms. Schedule every notification for delivery 10 ms later on the test clock. Which values remain?", "Schedule downstream notifications.", "Keep both values and move each delivery by the same delay.", "Use asyncScheduler with a delay of 10 ms.", "observeOn(asyncScheduler, 10)", "The reader receives 1 at 10 ms and 2 at 15 ms. Scheduling preserves both values."],
+["Sharing", "What does a late reader receive?", "A screen is already connected to an open sensor that last sent 7. A second screen joins. Both need one execution and the newcomer should see the latest reading immediately.", "Share an execution with replay.", "Retain one value and disconnect the active source when the last reader leaves.", "Set bufferSize to 1 and refCount to true.", "shareReplay({ bufferSize: 1, refCount: true })", "The second screen immediately receives 7 without a second sensor connection. Both screens can then see new readings."],
+["Recovery", "What can continue after failure?", "A lookup fails. The screen should display one cached result and finish. Does the lookup have to run again?", "Replace a failed execution.", "On error, switch to a sequence containing the cached result.", "Supply the cached value through of(cached).", "catchError(() => of(cached))", "The reader gets the cached value and completes. The original lookup runs once."],
+["Resubscription", "When should a source run again?", "An on-demand lookup fails every time. Allow two more attempts after the initial failure. How many times does the lookup start?", "Try the same source again.", "Reconnect after an error while the retry budget remains.", "Allow two retries.", "retry(2)", "Three attempts start. The third error reaches the reader. A cancellation alone does not request another attempt."],
+["Recursion", "Can a result describe the next request?", "Page 1 leads to page 2. Page 2 leads to page 3. Page 3 has no successor. How do we use each page number to produce the next one?", "Feed each result back into the same rule.", "Emit the current page and request its successor until none exists.", "Start with of(1). Return EMPTY at page 3.", "expand(n => n \u003c 3 ? of(n + 1) : EMPTY)", "The reader sees 1, 2 and 3, then completion. A real pagination workflow can follow a next-page link."],
+["Observation", "What can we observe when a reader leaves?", "A reader closes its connection before the first reply. We want to record that the connection ended, even without completion or error. Will the record be written?", "Observe teardown.", "Run cleanup once when this subscription ends, however it ends.", "Pass the recordClose function.", "finalize(recordClose)", "The record is written once. Closing the connection does not send a completion notification to this reader."],
+["Notification Protocol", "How can a notification become a value?", "A source delivers A and then fails. A diagnostic display needs to inspect the failure as data. What does the display receive?", "Encode the notifications.", "Represent each source notification as a value and complete after the terminal one.", "Use the built-in notification representation.", "materialize()", "The display receives a Next notification carrying A and an Error notification carrying the failure, then normal completion."]
+]</script>
+<script>
+const el = selector => document.querySelector(selector)
+const cards = JSON.parse(el('#cards').textContent)
+const levels = ['Theme','Strategy','Policy','Parameterization','Operator']
+const pad = n => String(n).padStart(2,'0')
+const limit = n => Math.max(0,Math.min(cards.length-1,n))
+const current = () => limit((Number(location.hash.slice(1)) || 1) - 1 | 0)
+let index = current(), step = 0
+const progress = cards.map((card, i) => {
+  el('#menu').add(new Option(pad(i+1)+' · '+card[0], String(i)))
+  const dot = document.createElement('i')
+  el('.progress').append(dot)
+  return dot
+})
+const rows = levels.map((label,i)=>{
+  const row = document.createElement('div')
+  const name = document.createElement('dt')
+  name.textContent = pad(i+1)+'   '+label
+  row.append(name,document.createElement('dd'))
+  el('dl').append(row)
+  return row
+})
+function render() {
+  const [theme,question,prompt,strategy,policy,params,op,result] = cards[index]
+  const answers = [theme,strategy,policy,params,op]
+  el('#number').textContent = pad(index+1)+' / '+cards.length
+  el('h1').textContent = question
+  el('#prompt').textContent = prompt
+  progress.forEach((dot,i)=>dot.classList.toggle('here',i===index))
+  rows.forEach((row,i)=>{
+    row.className = i>=step ? 'wait' : i===step-1 ? 'current' : ''
+    row.lastChild.textContent = i<step ? answers[i] : i===step ? 'Make a prediction' : '—'
+  })
+  el('#note-label').textContent = step===5 ? 'What happens' : 'Your turn'
+  el('#result').textContent = step===5 ? result : ['Name the main question in one or two words.','Describe the general approach.','Which rule should apply at the next event?','Which values, functions or settings do we need?','Choose an operator. Predict the result before you reveal it.'][step]
+  el('#back').disabled = step===0
+  el('#next').textContent = step<5 ? 'Reveal '+levels[step].toLowerCase() : index===20 ? 'Start again' : 'Next case →'
+  el('#reset').disabled = step===0
+  el('#prevCase').disabled = index===0
+  el('#nextCase').disabled = index===cards.length-1
+  el('#menu').value = ''
+}
+function choose(n) {
+  index = limit(n)
+  step = 0
+  location.hash = String(index+1)
+  render()
+  window.scrollTo(0,0)
+}
+function show(n) { step = Math.max(0,Math.min(5,n)); render() }
+el('#menu').onchange = e => { if(e.target.value!=='') choose(Number(e.target.value)) }
+el('#prevCase').onclick = () => choose(index-1)
+el('#nextCase').onclick = () => choose(index+1)
+el('#back').onclick = () => show(step-1)
+el('#next').onclick = () => step<5 ? show(step+1) : choose((index+1)%cards.length)
+el('#reset').onclick = () => show(0)
+window.onhashchange = () => { if(index!==current()){index=current();show(0)} }
+document.addEventListener('keydown',event=>{
+  if(event.target.tagName==='SELECT'||event.altKey||event.ctrlKey||event.metaKey) return
+  const actions={ArrowLeft:()=>show(step-1), ArrowRight:()=>show(step+1), ArrowUp:()=>choose(index-1), ArrowDown:()=>choose(index+1),r:()=>show(0)}
+  if(Object.hasOwn(actions,event.key)){event.preventDefault();actions[event.key]()}
+})
+render()
+</script>
+</html>
