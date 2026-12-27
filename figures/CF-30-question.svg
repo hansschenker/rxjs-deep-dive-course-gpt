@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810"
+     role="img" aria-labelledby="title desc" lang="en"
+     font-family="Arial, Liberation Sans, sans-serif" fill="#112740">
+  <title id="title">CF-30 · Who sees group message 2 at 72 ms?</title>
+  <desc id="desc">Ayşe and Cem both see group message G1 at 51 ms. Ayşe combines the live feed with a history request. Cem has his own subscription to the shared live feed. At 52 ms Ayşe’s history request fails. Predict who sees G2 at 72 ms if the error reaches the inbox, then if only history retries. The three columns show selected virtual times at unequal intervals.</desc>
+
+  <rect width="1440" height="810" fill="#f1f6fa"/>
+  <rect width="1440" height="9" fill="#007269"/>
+  <text x="64" y="66" font-size="25" font-weight="700" fill="#007269">CF-30  /  PREDICT</text>
+  <text x="1376" y="66" text-anchor="end" font-size="24" font-weight="700" fill="#435c73">RxJS DEEP DIVE  /  100 MESSAGES PER RUN</text>
+  <text x="62" y="139" font-size="53" font-weight="700">Who sees group message 2 at 72 ms?</text>
+  <text x="64" y="192" font-size="30" fill="#435c73">Both readers see G1. One millisecond later, Ayşe’s history request fails.</text>
+
+  <rect x="64" y="232" width="1312" height="386" rx="20" fill="#fff" stroke="#cbd9e3" stroke-width="2"/>
+  <rect x="1110" y="250" width="238" height="349" rx="13" fill="#e7f6f3"/>
+  <g font-size="30" font-weight="700" text-anchor="middle">
+    <text x="100" y="301" text-anchor="start" fill="#435c73" font-size="27">Selected times</text>
+    <text x="580" y="301">51 ms</text>
+    <text x="880" y="301">52 ms</text>
+    <text x="1229" y="301" fill="#00665e">72 ms</text>
+  </g>
+  <path d="M92 326H1348M92 464H1348" fill="none" stroke="#d7e2ea" stroke-width="2"/>
+  <path d="M580 328V599M880 328V599" stroke="#e0e8ee" stroke-width="2" stroke-dasharray="6 6"/>
+  <g font-size="35" font-weight="700">
+    <text x="100" y="388">Ayşe</text>
+    <text x="100" y="523">Cem</text>
+  </g>
+  <g font-size="27" fill="#435c73">
+    <text x="100" y="428">Live feed and history</text>
+    <text x="100" y="563">Own live subscription</text>
+  </g>
+  <path d="M580 396H880M580 531H880" stroke="#9cb2c5" stroke-width="4"/>
+  <path d="M880 396H1229M880 531H1229" stroke="#9cb2c5" stroke-width="4" stroke-dasharray="10 9"/>
+  <g fill="#e1efff" stroke="#7199c2" stroke-width="2">
+    <rect x="528" y="363" width="104" height="66" rx="12"/>
+    <rect x="528" y="498" width="104" height="66" rx="12"/>
+  </g>
+  <g fill="#154e80" font-size="33" text-anchor="middle" font-weight="700">
+    <text x="580" y="407">G1</text>
+    <text x="580" y="542">G1</text>
+  </g>
+  <rect x="757" y="363" width="246" height="66" rx="12" fill="#fce9ee"/>
+  <text x="880" y="406" font-size="30" font-weight="700" text-anchor="middle" fill="#a11643">History fails</text>
+  <circle cx="880" cy="531" r="7" fill="#9cb2c5"/>
+  <g fill="#fff" stroke="#007269" stroke-width="3" stroke-dasharray="8 6">
+    <rect x="1160" y="360" width="138" height="72" rx="12"/>
+    <rect x="1160" y="495" width="138" height="72" rx="12"/>
+  </g>
+  <g font-size="34" fill="#00665e" text-anchor="middle" font-weight="700">
+    <text x="1229" y="408">G2?</text>
+    <text x="1229" y="543">G2?</text>
+  </g>
+
+  <rect x="64" y="646" width="1312" height="124" rx="18" fill="#112740"/>
+  <text x="101" y="717" font-size="26" font-weight="700" fill="#87e4d7">PREDICT</text>
+  <path d="M260 670V746" stroke="#57728a" stroke-width="2"/>
+  <g font-size="29" fill="#fff">
+    <text x="299" y="698">First, let the error reach Ayşe’s inbox.</text>
+    <text x="299" y="739">Then retry only the history request and predict again.</text>
+  </g>
+</svg>

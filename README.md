@@ -17,7 +17,7 @@ The lesson and handout include the same 60 links to the original explanations, c
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
-This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md) and [AAT-01](lessons/AAT-01.md) are drafts. No video has been recorded.
+This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md), [AAT-01](lessons/AAT-01.md) and [CF-30](lessons/CF-30.md) are drafts. No video has been recorded.
 
 ## Part I · The origins of a reactive workflow
 
@@ -102,6 +102,36 @@ Start at 500 ms. Switch from **Queue** to **Pace** and watch ticket C. Next, rev
 
 Ali writes “Take the second one.” His advice reaches Ayşe before either train option. Show the [prediction card](figures/messaging-question.svg) and ask when she can make sense of his reply. Step from 52 to 53 ms, then [reveal both conversations](figures/messaging-reveal.svg). Can a test that checks all 100 message IDs catch the mistake?
 
+## CF-30 · The Structure of Reactive Values
+
+[Open the 12-minute lesson](lessons/CF-30.md) · [Download the offline Inbox Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-30/Inbox-Lab.html) · [Read the Chapter 18 companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/29313218238a5a8ad83c544623699c0a6068f32f/chapters/message-order.md#the-structure-of-reactive-values)
+
+The [AAT-01 lesson](lessons/AAT-01.md) ends by asking what happens if the phone remembers D42. Try that change in **Cache**. Then use [the prediction card](figures/CF-30-question.svg) before the history failure. Follow both readers, [reveal the illustrated timeline](figures/CF-30-timeline.svg) and use [Value, Means and Form](lessons/CF-30.md#value-means-and-form) to explain which changes keep the group responsive.
+
+Open the downloaded [Inbox-Lab.html](labs/CF-30/Inbox-Lab.html) locally. Each WhatsApp-style run sends 60 direct texts and 40 group texts. The clock starts at the reconnect. **Next** advances to the next key time. The slider visits any millisecond. Switch runs at the same instant to see what changed. Expand the event log to compare arrivals with both displays.
+
+| Run | Pause at | Ask the audience |
+| --- | ---: | --- |
+| [First arrival](lessons/CF-30.md#1--first-arrival) | 49 ms | What will the first live reply mean to Ayşe? |
+| [Ordered](lessons/CF-30.md#2--ordered) | 50 ms | Does a missing direct text delay a group text? |
+| [Cache](lessons/CF-30.md#3--cache) | 51 ms | What can the phone show when D41 arrives? |
+| [Unhandled error](lessons/CF-30.md#4--unhandled-error) | 51 ms | If history fails, which reader loses the live feed? |
+| [Retry history](lessons/CF-30.md#5--retry-history) | 72 ms | Has the retry started yet? |
+| [Retry fails](lessons/CF-30.md#6--retry-fails) | 80 ms | How many of the 100 texts can Ayşe still see at the end? |
+
+### Run the CF-30 experiments
+
+For the TypeScript version, use Node.js 22 or later and start in the course repository. The [workflow](labs/CF-30/CF-30.mts), [scenario](labs/CF-30/CF-30.scenario.mts), [demo](labs/CF-30/CF-30.demo.mts) and [14 checks](labs/CF-30/CF-30.test.mts) follow [CF-30](https://github.com/hansschenker/rxjs-cf/blob/39783dcddd016f76ffef7d701bdf76e37bb33079/docs/CF-30.md).
+
+```bash
+cd labs/CF-30
+npm ci --ignore-scripts
+npm run demo
+npm test
+```
+
+Change the retry delay in the browser from 25 ms to 5 ms. Which text moves, D43 or G2? [Check the result](lessons/CF-30.md#check-your-prediction). If you edit the TypeScript, use `npm run sync:lab` and `npm test` to refresh the offline copy and compare its traces with the compiled experiments.
+
 ## Prepare the demonstration once
 
 For **Part I**, use a separate checkout of [the book revision for Part I](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/tree/d0382e9e790d0296c0a4afe044f485b137c82a83). In its root directory, run the following commands with Node.js 22 or later.
@@ -142,6 +172,6 @@ Use [Lesson 4](lessons/04-first-principles.md#a-three-level-teaching-model) with
 
 Begin with one question that can be answered by looking at the screen. Pause before the decisive event. Give the audience enough information to predict it. Show the trace and only then reveal the source. Close with one changed assumption that the audience can test.
 
-When a chapter changes, rerun its examples and review the corresponding lesson. Update the revision links together after checking the times and the wording. Part I runs from the book. The companion lessons include local teaching copies of the [CF-25](https://github.com/hansschenker/rxjs-cf/blob/32b7f453f8ced451132fada86c927b946433e770/examples/CF-25.mts) and [CF-26](https://github.com/hansschenker/rxjs-cf/blob/bdac564c3356bd0aeef59228be26dce0e2092fc3/examples/CF-26.mts) workflows so presenters can run the demonstrations from one checkout. Each lab opens at a prediction. The [book plan](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/journey.md) guides the later modules.
+When a chapter changes, rerun its examples and review the corresponding lesson. Update the revision links together after checking the times and the wording. Part I runs from the book. The companion lessons include local teaching copies of the [CF-25](https://github.com/hansschenker/rxjs-cf/blob/32b7f453f8ced451132fada86c927b946433e770/examples/CF-25.mts), [CF-26](https://github.com/hansschenker/rxjs-cf/blob/bdac564c3356bd0aeef59228be26dce0e2092fc3/examples/CF-26.mts) and [CF-30](https://github.com/hansschenker/rxjs-cf/blob/39783dcddd016f76ffef7d701bdf76e37bb33079/examples/CF-30.mts) workflows so presenters can run the demonstrations from one checkout. Each lab opens at a prediction. The [book plan](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/journey.md) guides the later modules.
 
 The AI co-author contributed research, drafting, screen demonstrations and verification. The earlier companion text *From folds to RxJS* credits **GPT-6.3 Astra** as AI co-author. See the [screen credits and spoken opening](credits.md) for the series attribution.

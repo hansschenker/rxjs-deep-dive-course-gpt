@@ -1,0 +1,25 @@
+{
+  "name": "rxjs-course-cf30",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/CF-30.test.mjs && node sync-lab.mjs",
+    "test:cf30": "npm test",
+    "demo": "npm run build && node dist/CF-30.demo.mjs",
+    "demo:cf30": "npm run demo",
+    "sync:lab": "npm run build && node sync-lab.mjs --write"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "fast-check": "4.3.0",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
