@@ -31,7 +31,7 @@ Use the same question at three stages. In the **lecture**, introduce a concept a
 | [Worksheet](lessons/earthquakes.md#worksheet--four-observations) | Compare when the lookup starts, when the reader connects, when the answer is ready and when it appears. |
 | [Assignment](lessons/earthquakes.md#assignment-for-a-third-report) | A third report arrives. Predict the order and choose a policy that limits concurrent work. |
 
-[How the two Scala repositories inform this model](lessons/earthquakes.md#two-scala-repositories) · [Martin Odersky’s three-level teaching model](lessons/CF-30-odersky.md#the-three-level-teaching-model)
+[Open the Earthquakes Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/) · [How the two Scala repositories inform this model](lessons/earthquakes.md#two-scala-repositories) · [Martin Odersky’s three-level teaching model](lessons/CF-30-odersky.md#the-three-level-teaching-model)
 
 ## Level 1 · Functional Programming
 

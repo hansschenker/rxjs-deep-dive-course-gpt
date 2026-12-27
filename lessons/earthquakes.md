@@ -1,6 +1,6 @@
 # Earthquakes · Can a lookup finish before we connect?
 
-[Course outline](../course-outline.md#level-2--reactive-programming) · [The two Scala repositories](#two-scala-repositories) · [Download the worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/earthquakes/Earthquakes-Lab.html) · [Assignment](#assignment-for-a-third-report) · [Book experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c30777970a43089aaf6d8325fe1a00767cdd02d5/chapters/04-first-principles.md#can-b-finish-before-we-connect-to-it)
+[Course outline](../course-outline.md#level-2--reactive-programming) · [The two Scala repositories](#two-scala-repositories) · [Open the Earthquakes Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/) · [Download the worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/earthquakes/Earthquakes-Lab.html) · [Assignment](#assignment-for-a-third-report) · [Book experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c30777970a43089aaf6d8325fe1a00767cdd02d5/chapters/04-first-principles.md#can-b-finish-before-we-connect-to-it)
 
 **Opening shot** · Show two reports with coordinates. A arrives at 0 ms. B arrives at 100 ms. The first country lookup takes 300 ms and the second takes 50 ms. The display must show A before B.
 
@@ -18,7 +18,7 @@ This is our teaching model for the [eight-part course](../course-outline.md). It
 | **Worksheets** · Specification | Hold the reports fixed. Change one rule at a time. Name the observations that distinguish the rules. | A table with separate times for starting, connecting, finishing and showing. |
 | **Assignments** · Verification | Apply the rule to a new situation. Write down the expected trace before running the implementation. | Predictions and checks for a third report, including the order of answers at equal times. |
 
-**Recording plan** · Allow about three minutes for the lecture and five for the worksheet. Leave the assignment for independent work. Open [Earthquakes-Lab.html](../labs/earthquakes/Earthquakes-Lab.html) locally. It contains eight measured RxJS 7.8.2 traces and runs offline. The [TypeScript lab](../labs/earthquakes/scenario.mts) regenerates the observations.
+**Recording plan** · Allow about three minutes for the lecture and five for the worksheet. Leave the assignment for independent work. Open the [browser lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/) or save [Earthquakes-Lab.html](../labs/earthquakes/Earthquakes-Lab.html) for offline use. Both contain the same eight measured RxJS 7.8.2 traces. The [TypeScript lab](../labs/earthquakes/scenario.mts) regenerates the observations.
 
 ## Lecture · One report and a sequence of reports
 
@@ -39,6 +39,19 @@ The Scala [nested interval example](https://github.com/headinthebox/CourseraCode
 
 Our two reports, locations and durations are fictional. A virtual scheduler supplies the clock. No external data or web service is needed. Each experiment has a fresh source and one reader. A job that starts belongs to the simulated service. Its answer remains available through one `AsyncSubject` for that job.
 
+### Eight browser experiments
+
+Choose any experiment below. Predict when B will be ready, then press **Reveal**. Follow **Next experiment** to change just one choice at a time. The first four keep the reader connected. The next four repeat those settings in reverse order with the reader closing at 120 ms.
+
+| Start each lookup | Connect with | Stay connected | Close at 120 ms |
+| --- | --- | --- | --- |
+| On report arrival | `concatAll` | [Experiment 1](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#arrival-concat) | [Experiment 8](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#arrival-concat-close) |
+| On Branch connection | `concatAll` | [Experiment 2](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#connection-concat) | [Experiment 7](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#connection-concat-close) |
+| On Branch connection | `mergeAll` | [Experiment 3](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#connection-merge) | [Experiment 6](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#connection-merge-close) |
+| On report arrival | `mergeAll` | [Experiment 4](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#arrival-merge) | [Experiment 5](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/#arrival-merge-close) |
+
+### What to record
+
 | Observation | What to record |
 | --- | --- |
 | Start | The service begins work. |
@@ -46,11 +59,11 @@ Our two reports, locations and durations are fictional. A virtual scheduler supp
 | Ready | The service finishes and stores the answer. |
 | Shown | The reader receives the report and country together. |
 
-**Run 1** · Select **On report arrival** and **concatAll**. Leave **Close at 120 ms** unchecked. Write down B’s four times. Press **Reveal**. Compare the work line with the connection line.
+**Comparison 1** · Select **On report arrival** and **concatAll**. Leave **Close at 120 ms** unchecked. Write down B’s four times. Press **Reveal**. Compare the work line with the connection line.
 
-**Run 2** · Choose **Predict again**. Change only the start rule to **On Branch connection**. A and B must still appear in that order. Which column for B stays the same?
+**Comparison 2** · Choose **Predict again**. Change only the start rule to **On Branch connection**. A and B must still appear in that order. Which column for B stays the same?
 
-**Run 3** · Change only the flattening operator to **mergeAll**. Compare both start rules. If the results agree, explain why this particular input hides the difference.
+**Comparison 3** · Change only the flattening operator to **mergeAll**. Compare both start rules. If the results agree, explain why this particular input hides the difference.
 
 <details>
 <summary>Reveal the four completed runs</summary>
@@ -66,7 +79,7 @@ With concatenation, B connects at 300 ms in both runs. In the first it has alrea
 
 </details>
 
-**Run 4** · Select **Close at 120 ms**. Try all four combinations. Write two lists, one for jobs that finish and one for answers that reach the reader.
+**Comparison 4** · Select **Close at 120 ms**. Try all four combinations. Write two lists, one for jobs that finish and one for answers that reach the reader.
 
 <details>
 <summary>Reveal the four early closes</summary>

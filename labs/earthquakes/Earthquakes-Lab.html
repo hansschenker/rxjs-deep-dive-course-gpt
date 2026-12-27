@@ -14,6 +14,8 @@ header b,.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;c
 h1{font-size:clamp(29px,4vw,42px);line-height:1.13;letter-spacing:-.04em;margin:6px 0 10px}
 h2{font-size:19px;letter-spacing:-.02em}
 header p,footer,details,.caption{color:var(--muted)}
+a{color:var(--teal);font-size:14px;font-weight:650;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #e08724;outline-offset:3px}
 form{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:20px 0}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px}
@@ -30,6 +32,8 @@ input:focus-visible+span,button:focus-visible,summary:focus-visible,input:focus-
 .question{background:var(--ink);color:white;padding:16px 20px;display:flex;align-items:center;gap:16px;border-radius:14px;justify-content:space-between}
 .question p{font-size:17px;font-weight:600}
 .question .eyebrow{color:#a8e8da;margin-bottom:4px}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;flex-shrink:0;max-width:100%}
+.actions a{color:#d4faef;line-height:44px}
 button{background:#aeefda;border-color:transparent;min-width:118px;flex-shrink:0}
 section{border:1px solid var(--line);background:white;border-radius:15px;margin-top:14px;padding:18px 22px}
 .top,.legend,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -76,7 +80,7 @@ footer{font-size:12px;border-top:1px solid var(--line);padding-top:12px}
 <body>
 <main>
 <header>
-  <b>RxJS Deep Dive &nbsp; / &nbsp; Earthquakes</b>
+  <div class="top"><b>RxJS Deep Dive &nbsp; / &nbsp; Earthquakes</b><a href="https://netxpert.ch/rxjs-deep-dive-course-gpt/">Motion Lab</a></div>
   <h1>Can a lookup finish before we connect?</h1>
   <p>Two earthquake reports need country names. A arrives at 0 ms and takes 300 ms to look up. B arrives at 100 ms and takes just 50 ms.</p>
 </header>
@@ -96,8 +100,11 @@ footer{font-size:12px;border-top:1px solid var(--line);padding-top:12px}
   <label class="close"><input type="checkbox" name="early">Close at 120 ms</label>
 </form>
 <div class="question">
-  <div><div class="eyebrow">Your prediction</div><p id="question"></p></div>
-  <button type="button" id="reveal" aria-controls="observed" aria-expanded="false">Reveal</button>
+  <div><div class="eyebrow"><span id="progress"></span> · Your prediction</div><p id="question"></p></div>
+  <div class="actions">
+    <button type="button" id="reveal" aria-controls="observed" aria-expanded="false">Reveal</button>
+    <a id="next" href="#connection-concat">Next experiment →</a>
+  </div>
 </div>
 <section aria-label="Lookup and delivery times">
   <div class="top">
@@ -122,9 +129,10 @@ footer{font-size:12px;border-top:1px solid var(--line);padding-top:12px}
 </section>
 <details>
   <summary>How to compare the runs</summary>
+  <p>Use <b>Next experiment</b> to change one choice at a time. Each experiment opens with its answer hidden. Bookmark the address to return to that combination.</p>
   <p>Choose <b>concatAll</b>. Switch between the two start rules. Compare the time B becomes ready with the time the reader connects. Keep the start rule and switch to <b>mergeAll</b>. Does the order change? Choose <b>Predict again</b> to hide the observations.</p>
   <p>A Branch carries one lookup result. In this model a completed lookup retains its answer for a later connection. Each run has one reader and an independent virtual clock. Closing the reader disconnects the Branches. Jobs already started still finish, but no further answers reach the reader.</p>
-  <p>This offline worksheet displays measured RxJS 7.8.2 traces for two simulated reports. The times are teaching choices. No earthquake feed or location service is contacted.</p>
+  <p>This worksheet displays measured RxJS 7.8.2 traces for two simulated reports. The times are teaching choices. No earthquake feed or location service is contacted.</p>
 </details>
 <footer><span>Hans Schenker, author · ChatGPT (OpenAI), AI co-author</span><span>RxJS 7.8.2 &nbsp; / &nbsp; Virtual time</span></footer>
 </main>
@@ -138,12 +146,29 @@ const percent = t => t / 350 * 100 + '%'
 const ticks = Array.from({length:8}, (_,i) => 50*i)
 el('axis').innerHTML = ticks.map(t => '<span style="left:'+percent(t)+'">'+t+'</span>').join('')
 el('cut').style.left = percent(120)
+// Reverse the second pass so each step changes just one choice, even at the turn.
+const fullRuns = ['arrival-concat','connection-concat','connection-merge','arrival-merge']
+const runs = [...fullRuns, ...fullRuns.slice().reverse().map(key => key+'-close')]
+const controls = el('controls').elements
+let current
 let revealed = false
+function openExperiment() {
+  const hash = location.hash.slice(1)
+  current = runs.includes(hash) ? hash : runs[0]
+  const [start,flatten,close] = current.split('-')
+  controls.start.value = start
+  controls.flatten.value = flatten
+  controls.early.checked = close === 'close'
+  revealed = false
+  render()
+}
 function render() {
-  const values = new FormData(el('controls'))
-  const closed = values.has('early')
-  const key = values.get('start')+'-'+values.get('flatten')+(closed ? '-close' : '')
-  const events = traces[key] || []
+  const index = runs.indexOf(current)
+  const closed = controls.early.checked
+  const events = traces[current]
+  el('progress').textContent = 'Experiment '+(index+1)+' of '+runs.length
+  el('next').href = '#'+runs[(index+1)%runs.length]
+  el('next').textContent = index === runs.length-1 ? 'Start again ↻' : 'Next experiment →'
   const at = (id,kind) => events.find(e => e.id===id && e.kind===kind)?.at
   const ms = t => t==null ? '—' : t+' ms'
   const tags = ticks.map(t => '<i class="tick" style="left:'+percent(t)+'"></i>').join('')
@@ -180,9 +205,14 @@ function render() {
     'Both lookups run together from 100 to 150 ms. B finishes first and reaches the reader while A is still running.'
   el('announce').textContent = el('order').textContent+' '+el('answer').textContent
 }
-el('controls').addEventListener('change',render)
+el('controls').addEventListener('change',()=>{
+  current = controls.start.value+'-'+controls.flatten.value+(controls.early.checked ? '-close' : '')
+  history.pushState(null,'','#'+current)
+  render()
+})
+window.addEventListener('hashchange',openExperiment)
 el('reveal').addEventListener('click',()=>{revealed=!revealed; render()})
-render()
+openExperiment()
 </script>
 </body>
 </html>

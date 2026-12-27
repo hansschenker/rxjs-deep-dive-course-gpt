@@ -36,7 +36,7 @@ This is the opening question of Lesson 1. The [book manuscript](https://github.c
 
 ## Earthquakes · When does the work begin?
 
-[Compare both Scala repositories](lessons/earthquakes.md#two-scala-repositories) · [Teach the lesson](lessons/earthquakes.md) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/earthquakes/Earthquakes-Lab.html) · [Try the assignment](lessons/earthquakes.md#assignment-for-a-third-report)
+[Open the Earthquakes Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/) · [Choose one of eight experiments](lessons/earthquakes.md#eight-browser-experiments) · [Compare both Scala repositories](lessons/earthquakes.md#two-scala-repositories) · [Teach the lesson](lessons/earthquakes.md) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/earthquakes/Earthquakes-Lab.html) · [Try the assignment](lessons/earthquakes.md#assignment-for-a-third-report)
 
 A arrives first. B takes only 50 ms to look up. Can B finish before we even connect to its answer? Change when each lookup starts, then change how the Branches are combined. Close the reader at 120 ms and check which jobs finish without it.
 
