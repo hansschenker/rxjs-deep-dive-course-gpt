@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 readers, one failure · RxJS Deep Dive</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#142c42;background:#f2f6fa;--ink:#142c42;--muted:#475f74;--teal:#006d62;--line:#ccdae4}
+*{box-sizing:border-box}
+body{margin:0;border-top:5px solid var(--teal)}
+main{width:min(1100px,94%);margin:26px auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.18;letter-spacing:-.044em;margin:7px 0 12px}
+h2{font-size:21px;letter-spacing:-.025em}
+header p,small,footer{color:var(--muted)}
+small{font-size:14px}
+header b,.label{font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+.question{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 15px;padding:16px 19px;background:var(--ink);color:white;border-radius:13px}
+.question p{max-width:680px;font-size:17px;font-weight:550}
+.controls,.buttons,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.controls{justify-content:space-between;margin:0 0 14px}
+.buttons{gap:5px}
+strong{font-weight:700}
+button{border:1px solid #b7cbd9;font:inherit;font-size:15px;font-weight:650;color:var(--ink);background:white;border-radius:8px;min-width:46px;padding:9px 15px;cursor:pointer}
+button:hover{background:#ddf3f0}
+button:focus-visible,summary:focus-visible{outline:3px solid #e08724;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+#toggle{background:#aeefda;border-color:#aeefda}
+#toggle:hover{background:white}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;--bar:#376493}
+article+article{--bar:var(--teal)}
+.label{color:var(--bar)}
+article p{font-size:14px;color:var(--muted)}
+.chart{margin:16px 0 11px}
+.chart-heading{display:flex;justify-content:space-between;gap:5px;font-size:12px;color:var(--muted)}
+.plot{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;height:161px;border-bottom:1px solid #91a8ba;background:repeating-linear-gradient(to bottom,#d9e3ea 0 1px,transparent 1px 40px);margin:24px 0 0;position:relative}
+.bar{display:flex;align-items:end;justify-content:center;position:relative}
+.bar i{height:var(--h);width:78%;position:relative;background:var(--bar);border-radius:4px 4px 0 0}
+.bar b{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);font:700 13px system-ui;color:var(--bar)}
+.ticks{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;text-align:center;color:var(--muted);font-size:12px;margin-top:5px}
+.stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.stats b{display:block;font-size:clamp(21px,2.35vw,26px);letter-spacing:-.04em;color:var(--ink)}
+.mask{display:grid;place-content:center;height:100%;min-height:250px;text-align:center;gap:8px;padding:20px}
+.mask b{font-size:46px;line-height:1;color:var(--teal)}
+#takeaway{padding:14px 17px;background:#ddf3eb;color:#0d554f;border-left:4px solid var(--teal);margin:15px 0;border-radius:0 9px 9px 0}
+details{margin:16px 0;color:var(--muted);font-size:14px}
+summary{font-weight:650;cursor:pointer;color:var(--ink)}
+details p{margin-top:8px;max-width:92ch}
+footer{border-top:1px solid var(--line);justify-content:space-between;font-size:12px;padding-top:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.compare{grid-template-columns:1fr}article{padding:15px}.mask{min-height:130px}.question{padding:15px}.question p{font-size:16px}button{padding:9px 13px}.plot{height:121px;background-size:auto 30px}.stats{font-size:12px}.controls{gap:12px}.chart-heading{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <b>RxJS Deep Dive &nbsp; / &nbsp; CF-30 &nbsp; / &nbsp; Retry Lab</b>
+  <h1>100 readers, one failure</h1>
+  <p>History fails for everyone at 52 ms. Each inbox keeps its live feed open and tries history once more.</p>
+</header>
+<section class="question" aria-label="Prediction">
+  <p>Can we reduce the busiest millisecond without making anyone wait longer for the live group message?</p>
+  <button id="toggle" aria-controls="result takeaway" aria-expanded="false">Reveal comparison</button>
+</section>
+<div class="controls">
+  <div class="buttons" role="group" aria-label="Number of delay groups">
+    <strong>Delay groups &nbsp;</strong>
+    <button aria-pressed="false" data-groups="1">1</button>
+    <button aria-pressed="false" data-groups="2">2</button>
+    <button aria-pressed="false" data-groups="5">5</button>
+    <button aria-pressed="true" data-groups="10">10</button>
+  </div>
+  <small id="plan"></small>
+</div>
+<section class="compare" aria-label="Retry schedules">
+  <article id="baseline"></article>
+  <article id="result" aria-live="polite"></article>
+</section>
+<p id="takeaway" aria-live="polite" hidden></p>
+<details><summary>How to read these times</summary>
+  <p><strong>G2</strong> is the second live group message. <strong>D43</strong> is a direct reply waiting for the two missing train options. Each column counts new retry attempts in one virtual millisecond. Both charts use the same scale. The last D43 and G2 times are the latest displays across all 100 readers.</p>
+  <p>Each schedule combines 100 independent RxJS 7.8.2 recovery runs on aligned virtual clocks. The first history read starts at 49 ms. The second supplies D41 after 3 ms and D42 after 4 ms. As soon as D42 arrives, the inbox can release D43. The lab shows recorded outputs from the course tests. A real server could slow down under load. This exercise measures demand and holds service time fixed.</p>
+</details>
+<footer><span>Hans Schenker, author &nbsp; · &nbsp; ChatGPT (OpenAI), AI co-author</span><span>RxJS 7.8.2 &nbsp; / &nbsp; Virtual time</span></footer>
+</main>
+<script id="observations" type="application/json">
+{
+  "1": {
+    "total": 100,
+    "peak": 100,
+    "firstRetry": 77,
+    "lastRetry": 77,
+    "lastD43": 81,
+    "lastG2": 72,
+    "starts": {
+      "77": 100
+    }
+  },
+  "2": {
+    "total": 100,
+    "peak": 50,
+    "firstRetry": 77,
+    "lastRetry": 78,
+    "lastD43": 82,
+    "lastG2": 72,
+    "starts": {
+      "77": 50,
+      "78": 50
+    }
+  },
+  "5": {
+    "total": 100,
+    "peak": 20,
+    "firstRetry": 77,
+    "lastRetry": 81,
+    "lastD43": 85,
+    "lastG2": 72,
+    "starts": {
+      "77": 20,
+      "78": 20,
+      "79": 20,
+      "80": 20,
+      "81": 20
+    }
+  },
+  "10": {
+    "total": 100,
+    "peak": 10,
+    "firstRetry": 77,
+    "lastRetry": 86,
+    "lastD43": 90,
+    "lastG2": 72,
+    "starts": {
+      "77": 10,
+      "78": 10,
+      "79": 10,
+      "80": 10,
+      "81": 10,
+      "82": 10,
+      "83": 10,
+      "84": 10,
+      "85": 10,
+      "86": 10
+    }
+  }
+}
+</script>
+<script>
+const data = JSON.parse(document.getElementById('observations').textContent)
+const element = id => document.getElementById(id)
+const times = Array.from({length:10}, (_,i) => 77+i)
+let groups = 10
+let visible = false
+const chart = (title,n) => {
+  const row = data[n]
+  const label = n === 1 ? 'Everyone waits 25 ms' : 'Delays from 25 to ' + (24+n) + ' ms'
+  const bars = times.map(t => {
+    const count = row.starts[t] || 0
+    return '<div class="bar"><i style="--h:'+count+'%">'+(count?'<b>'+count+'</b>':'')+'</i></div>'
+  }).join('')
+  const summary = times.map(t => t+' ms, '+(row.starts[t] || 0)+' starts').join('. ')
+  return '<span class="label">'+title+'</span><h2>'+label+'</h2>'+
+    '<div class="chart" role="img" aria-label="Retry starts. '+summary+'">'+
+    '<div class="chart-heading"><span>Retry starts per ms</span><span>Time in ms</span></div>'+
+    '<div class="plot">'+bars+'</div><div class="ticks">'+times.map(t => '<span>'+t+'</span>').join('')+'</div></div>'+
+    '<div class="stats"><div>Peak starts / ms<b>'+row.peak+'</b></div><div>Last D43<b>'+row.lastD43+' ms</b></div><div>Last G2<b>'+row.lastG2+' ms</b></div></div>'
+}
+element('baseline').innerHTML = chart('Reference · 1 group',1)
+const render = () => {
+  const row = data[groups]
+  const extra = row.lastD43 - data[1].lastD43
+  const title = groups === 1 ? '1 group' : groups+' groups'
+  element('plan').textContent = (100/groups)+' readers per group · '+(groups===1?'25 ms delay':'25–'+(24+groups)+' ms delays')
+  for (const button of document.querySelectorAll('[data-groups]')) {
+    button.setAttribute('aria-pressed',Number(button.dataset.groups)===groups)
+  }
+  element('toggle').setAttribute('aria-expanded', visible)
+  element('toggle').textContent = visible ? 'Hide comparison' : 'Reveal comparison'
+  element('result').innerHTML = visible ? chart('Your schedule · '+title,groups) :
+    '<div class="mask"><b>?</b><h2>Predict the peak for '+title+'</h2><p>Will D43 or G2 arrive later?</p></div>'
+  element('takeaway').hidden = !visible
+  element('takeaway').textContent = groups===1 ? 'The schedules match. Try two, five or ten groups to spread out the retries.' :
+    'The same '+row.total+' retries peak at '+row.peak+' starts per millisecond. The last reader waits '+extra+' ms longer for D43. Everyone still receives G2 at '+row.lastG2+' ms.'
+}
+element('toggle').onclick = () => { visible = !visible; render() }
+for (const button of document.querySelectorAll('[data-groups]')) {
+  button.onclick = () => { groups = Number(button.dataset.groups); render() }
+}
+render()
+</script>
+</body>
+</html>

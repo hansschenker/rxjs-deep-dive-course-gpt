@@ -50,3 +50,20 @@ if (process.argv.includes('--write')) {
   assert.ok(html === updated, 'Run npm run sync:lab after changing the workflows.')
   console.log('All six offline runs match the compiled RxJS workflows at both retry delays.')
 }
+
+// The comparison displays measured results from the same workflows as the terminal.
+const { delayGroups, runReaders, spread, summarize } = await import('./dist/CF-30.readers.mjs')
+const labFile = 'Retry-Lab.html'
+const lab = read(labFile)
+const observations = Object.fromEntries(delayGroups.map(n => [n, summarize(runReaders(spread(n)))]))
+const dataBlock = /<script id="observations" type="application\/json">[\s\S]*?<\/script>/g
+assert.equal(lab.match(dataBlock)?.length, 1)
+assert.doesNotMatch(lab, /<script[^>]+\bsrc=/i)
+const synced = lab.replace(dataBlock, '<script id="observations" type="application/json">\n'
+  + JSON.stringify(observations, null, 2) + '\n</script>')
+if (process.argv.includes('--write')) {
+  writeFileSync(new URL(labFile, import.meta.url), synced + '\n')
+} else {
+  assert.equal(synced, lab, 'Run npm run sync:lab to refresh the 100-reader comparison.')
+  console.log('The offline Retry Lab matches all four 100-reader schedules.')
+}

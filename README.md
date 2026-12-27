@@ -5,6 +5,12 @@
 
 [Start with Our RxJS Journey](lessons/00-our-rxjs-journey.md) · [Series credits](credits.md) · [The book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) · [Part I reading edition](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/editions/RxJS-Deep-Dive-Part-I.pdf)
 
+## Principles of Reactive Programming in RxJS
+
+[Follow the eight-part course outline](course-outline.md) · [See the three-level teaching model](lessons/CF-30-odersky.md#the-three-level-teaching-model)
+
+Start with a rule that counts one button press. Follow a single ticket reading, then a sequence of readings. End with a hundred inboxes recovering from the same failure. This study path draws on Martin Odersky, Erik Meijer and Roland Kuhn’s Scala course. It connects existing lessons and identifies the remaining work on actors, supervision and distribution.
+
 ## Introduction · Our RxJS Journey
 
 The snake is moving right. You press **Up**, then **Left**, before the clock ticks. Write down the next move. Keep your prediction until the lesson returns to the two keys.
@@ -114,7 +120,7 @@ Ali writes “Take the second one.” His advice reaches Ayşe before either tra
 
 ## CF-30 · The Structure of Reactive Values
 
-[Open the 12-minute lesson](lessons/CF-30.md) · [Download the offline Inbox Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-30/Inbox-Lab.html) · [Read the Chapter 18 companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/29313218238a5a8ad83c544623699c0a6068f32f/chapters/message-order.md#the-structure-of-reactive-values)
+[Open the 12-minute lesson](lessons/CF-30.md) · [Download the offline Inbox Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-30/Inbox-Lab.html) · [Read the Chapter 18 companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/acccc5d4a754cb98e5227812c4a87117b9b9a4cc/chapters/message-order.md#the-structure-of-reactive-values)
 
 The [AAT-01 lesson](lessons/AAT-01.md) ends by asking what happens if the phone remembers D42. Try that change in **Cache**. Then use [the prediction card](figures/CF-30-question.svg) before the history failure. Follow both readers, [reveal the illustrated timeline](figures/CF-30-timeline.svg) and use [Value, Means and Form](lessons/CF-30.md#value-means-and-form) to explain which changes keep the group responsive.
 
@@ -141,6 +147,12 @@ npm test
 ```
 
 Change the retry delay in the browser from 25 ms to 5 ms. Which text moves, D43 or G2? [Check the result](lessons/CF-30.md#check-your-prediction). If you edit the TypeScript, use `npm run sync:lab` and `npm test` to refresh the offline copy and compare its traces with the compiled experiments.
+
+### Martin Odersky and the Reactive Manifesto
+
+[Teach the companion lesson](lessons/CF-30-odersky.md) · [First-class events and handlers](lessons/CF-30-odersky.md#composable-event-abstractions) · [Download the offline Retry Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-30/Retry-Lab.html) · [Read the book experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/acccc5d4a754cb98e5227812c4a87117b9b9a4cc/chapters/message-order.md#what-if-100-readers-retry-together)
+
+History fails at 52 ms for 100 readers. Each reader retries once. Can spreading the retries over ten milliseconds change when a live group message appears? Open [Retry-Lab.html](labs/CF-30/Retry-Lab.html) locally, predict the peak, then reveal the comparison. In `labs/CF-30`, run `npm run demo:readers` after the setup above. The same `npm test` runs the 14 original checks and [eight companion checks](labs/CF-30/CF-30.readers.test.mts).
 
 ## Prepare the demonstration once
 
