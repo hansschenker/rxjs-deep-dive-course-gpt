@@ -33,7 +33,7 @@ The lesson and handout include the same 60 links to the original explanations, c
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
-This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons, [Lesson 9](lessons/09-theme-based-teaching.md) and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md), [AAT-01](lessons/AAT-01.md) and [CF-30](lessons/CF-30.md) are drafts. The opening video is a condensed adaptation of [Lesson 00](lessons/00-our-rxjs-journey.md).
+This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons, [Lesson 9](lessons/09-theme-based-teaching.md) and the companion lessons for [CF-25](lessons/CF-25.md), [Pict and RxJS](lessons/pict-and-rxjs.md), [CF-26](lessons/CF-26.md), [AAT-01](lessons/AAT-01.md) and [CF-30](lessons/CF-30.md) are drafts. The opening video is a condensed adaptation of [Lesson 00](lessons/00-our-rxjs-journey.md).
 
 ## Part I · The origins of a reactive workflow
 
@@ -70,7 +70,7 @@ Open [Theme-Cards.html](labs/09/Theme-Cards.html) locally and reveal one decisio
 
 ## CF-25 · Time, Motion and State in Reactive Computation
 
-[Run the Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/motion/) · [Open the lesson](lessons/CF-25.md) · [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-25/Motion-Lab.html) · [Book companion to Chapter 10](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/5a06aec76a4f2f7533c1b9f59cad96301755abd9/chapters/motion.md)
+[Run the Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/motion/) · [Open the lesson](lessons/CF-25.md) · [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-25/Motion-Lab.html) · [Book companion to Chapter 10](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/motion.md)
 
 At 400 ms two train symbols are at 40. At 450 ms the destination changes to 20. How can one train jump all the way to 100 when both have cancelled the old movement? Use the [prediction card](figures/motion-question.svg) before uncovering [the four observations](figures/motion-reveal.svg).
 
@@ -94,6 +94,14 @@ npm run demo:cf25
 ```
 
 To show just one run after building, use `node dist/redirect.mjs`, `node dist/coast.mjs` or `node dist/monitor.mjs` from that directory. Each script starts with one adjustable parameter. Run `npm run build` after editing a script. The offline HTML has its own copy of the compiled workflow and controls for changing parameters.
+
+## Pict and RxJS as functional DSLs
+
+[Open the lesson and worksheet](lessons/pict-and-rxjs.md) · [Run the Animation Lab](https://netxpert.ch/rxjs-animations/) · [Illustrated book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/pict-and-rxjs.md) · [Playback assignment](lessons/pict-and-rxjs.md#assignment--change-only-the-playback-speed)
+
+Two fish face left at exactly one second. Which one is turning faster? Ask for a second observation, then follow one moment from the RxJS clock to both pictures. This companion to CF-25 uses the browser lab directly. No installation is needed.
+
+**Choose an experiment** · [Replacement](https://netxpert.ch/rxjs-animations/#replacement) · [Reversal](https://netxpert.ch/rxjs-animations/#reversal) · [Magic Move](https://netxpert.ch/rxjs-animations/#magic-move) · [Recursion](https://netxpert.ch/rxjs-animations/#recursion) · [Evaluation](https://netxpert.ch/rxjs-animations/#evaluation)
 
 ## CF-26 · Concurrency, Backpressure and Distribution in Reactive Computation
 

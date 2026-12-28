@@ -45,6 +45,8 @@ A click is an occurrence. An increment is a rule. Give the same rule to a button
 
 **Try it** · In [Lesson 2](lessons/02-linq.md), predict the result of choosing two items before or after filtering. In [the counter](labs/CF-30/CF-30.counter.mts), find the function that could count either kind of event. Check that an input count of 2 gives 3 without changing any external variable.
 
+**Picture experiment** · [Pict and RxJS as functional DSLs](lessons/pict-and-rxjs.md) takes the same idea into the Animation Lab. Can a rule that surrounds one fish with a tank also surround a school? [Try the five predictions](lessons/pict-and-rxjs.md#worksheet--five-experiments), then separate the picture from the clock that drives it.
+
 ### 2 Compose a function that returns a sequence
 
 A station name can give us a string, or it can start a lookup that yields several results. In the first case, projecting gives us the values we want. In the second, projecting alone gives us a sequence of Branches. How should their answers reach one reader?
