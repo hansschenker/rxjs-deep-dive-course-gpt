@@ -5,25 +5,28 @@
 **Priority 1 · In progress**  
 **Target** · Tuesday 29 December 2026 through Sunday 17 January 2027, Zürich time. One module per session, one session every calendar day. Weekends and New Year’s Day are included. There are no spare days.
 
-**Video storage** · Keep MP4s and video bundles in the private local course folder under `videos/01/` through `videos/20/`. Store the scripts, player, captions, TypeScript and tests on GitHub. The first lesson still depends on its original MP4. [Move it without breaking playback](#browser-delivery).
+**Video storage** · Keep MP4s and video bundles in the private local course folder under `videos/Module-01/` through `videos/Module-20/`. Store the scripts, player, captions, TypeScript and tests on GitHub. The first lesson still depends on its original MP4. [Move it without breaking playback](#browser-delivery).
 
 ## Where to resume
 
-**Next up · 01.2, How did Berlin get back on the screen?** Run the [three Module 01 samples](video-course-outline.md#run-module-01) and use the first station trace for the animation. Then make **01.3, Can the final screen hide a mistake?** Keep the [published introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) as 01.1, with its original Lesson 00 files and URL.
+**Local production complete for Module 01.** The offline edition includes three videos, three runnable samples and English subtitles. [YouTube testing](#browser-delivery) is pending. The [original public introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) keeps its Lesson 00 address.
+
+**Next production session** · [Module 02, How LINQ made queries composable](video-course-outline.md#module-02--how-linq-made-queries-composable). Start with 02.1 and the four search cards. Keep the original calendar dates as targets and record actual publication separately.
 
 | Progress at 28 December 2026 | Ready | Remaining |
 | --- | ---: | ---: |
+| Videos ready locally with English captions | 3 of 60 | 57 |
 | Published videos with English captions | 1 of 60 | 59 |
 | Tested TypeScript samples for this series | 3 of 60 | 57 |
 | Modules with all three pairs reviewed and published | 0 of 20 | 20 |
 
-**First production session**
+**Module 01 · What to check in the local edition**
 
-1. **01.1 · Intuition.** Link [Reserve a turn](labs/video-course/01/01-1-snake.mts) from the first lesson. Check that the first legal turn survives until the tick. Preserve the existing eight chapter links.
+1. **01.1 · Intuition.** Run [Reserve a turn](labs/video-course/01/01-1-snake.mts) from the first lesson. Check that the first legal turn survives until the tick. Preserve the existing eight chapter links.
 2. **01.2 · Specification.** Keep Bern in the search box. Show Bern arriving at 380 ms and Berlin replacing it at 430 ms. Pause before the second reply. Ask which answer belongs on screen. [Run both lookups](labs/video-course/01/01-2-stations.mts).
 3. **01.3 · Verification.** Change only the old lookup’s delay. Berlin now appears at 300 ms. Bern hides it at 380 ms. [Check each reply against the latest edit](labs/video-course/01/01-3-freshness.mts). Save the cancellation fix for [Module 15](video-course-outline.md#module-15--cancelling-a-search-on-the-right-edit).
 
-Save and test the [local copy](#local-course-folder) first. Before publishing 01.2, complete the [browser delivery check](#browser-delivery). Finish by watching all three lessons in order, running their samples and recording the first unfinished pair below.
+Keep the [offline edition](#local-course-folder) separate from the [public playback check](#browser-delivery).
 
 ## Production calendar
 
@@ -33,7 +36,7 @@ Open a module title for its three video titles, three code samples and expected 
 
 | Target | Module | What the learner should see or check | Pairs available |
 | --- | --- | --- | :---: |
-| Tue 29 Dec | [01 · Two keys and a station search](video-course-outline.md#module-01--two-keys-and-a-station-search) | Compare two runs. A stale Berlin reply at 300 ms gets corrected. At 430 ms it stays on screen. | 1/3 |
+| Tue 29 Dec | [01 · Two keys and a station search](video-course-outline.md#module-01--two-keys-and-a-station-search) | Compare two runs. A stale Berlin reply at 300 ms gets corrected. At 430 ms it stays on screen. | 3/3 local · 1/3 public |
 | Wed 30 Dec | [02 · How LINQ made queries composable](video-course-outline.md#module-02--how-linq-made-queries-composable) | Move the two-card limit before and after the filter. Explain why the same inputs give one or two matches. | 0/3 |
 | Thu 31 Dec | [03 · From pull to push at Microsoft](video-course-outline.md#module-03--from-pull-to-push-at-microsoft) | Compare pulling a card with receiving it. Show how two jobs can deliver B first yet report the pair in A, B order. | 0/3 |
 | Fri 1 Jan | [04 · How Rx reached JavaScript](video-course-outline.md#module-04--how-rx-reached-javascript) | Recreate the drag and dictionary examples. Trace which edits survive 100 ms of quiet. | 0/3 |
@@ -86,7 +89,7 @@ Open a module title for its three video titles, three code samples and expected 
 
 ## Can we finish in 20 days?
 
-The opening video runs 2 minutes 49.5 seconds. At that length a full session produces about **8½ minutes of finished video**, including three narrations, three sets of captions and three examples. The remaining 59 videos would total about 2 hours 47 minutes of viewing. Production time is still unknown.
+The original web introduction runs 2 minutes 49.5 seconds. The offline edition adds a six-second closing credit. At the original length a full session produces about **8½ minutes of finished video**, including three narrations, three sets of captions and three examples. The remaining 57 videos at that length would total about 2 hours 41 minutes of viewing. The time needed for three new pairs in a single session is still unknown.
 
 **Test the pace on 30 December.** Module 02 is the first session that needs three new videos and three new samples. Record time spent on code, scripts, recording and rendering, review and publication. Six published pairs by the end of that session, with all checks passing, would support keeping 17 January as our target. Recheck the pace at each part review.
 
@@ -105,22 +108,26 @@ Use **Intuition → Specification → Verification** across the three videos. Gi
 
 ## Local course folder
 
-The master copy lives in the local course directory. Create a numbered folder for each module as it is produced. Keep each video beside its subtitle files and offline player. For example, the first video keeps the name **Our RxJS Journey** inside `videos/01/`, even though its original web address uses Lesson 00.
+Store the private master copy in the local course directory. Create a numbered folder for each module as it is produced. Keep each video beside its subtitle files and offline player. For example, the first video keeps the name **Our RxJS Journey** inside `videos/Module-01/`, even though its original web address uses Lesson 00.
 
 | Local path within the course | Purpose |
 | --- | --- |
-| `videos/01/Our-RxJS-Journey.html` | Open in the browser after extracting the bundle. Play the video, jump to any of the eight chapters and view the Snake sample offline. |
-| `videos/01/Our-RxJS-Journey.mp4` | Original video. Keep it next to the player when moving the folder. |
-| `videos/01/Our-RxJS-Journey.en.srt` and `.en.vtt` | Edit or translate a copy, then choose **Load SRT or VTT** in the local player. **Restore English** returns to the original captions. |
-| `videos/01/Our-RxJS-Journey.pdf` | Illustrated reading companion. |
+| `videos/Module-01/index.html` | Play the three videos, choose a chapter or transcript line and open the matching sample. |
+| `videos/Module-01/Our-RxJS-Journey.mp4` | Local edition with the closing credit. Keep all three videos next to the player. |
+| `videos/Module-01/Our-RxJS-Journey.en.srt` and `.en.vtt` | Edit or translate a copy, then choose **Load SRT or VTT** in the local player. **Restore English** returns to the original captions. |
+| `videos/Module-01/Our-RxJS-Journey.pdf` | Illustrated reading companion. |
+| `videos/Module-01/01-2-stations.mp4` | Follow the two replies at 380 and 430 ms. |
+| `videos/Module-01/01-3-freshness.mp4` | Find the 80 ms error that the final screen hides. |
+| `videos/Module-01/samples/index.html` | Run the three examples offline. |
+| `videos/Module-01/YouTube/` | Titles, descriptions and chapter timestamps for the three test uploads. |
 
-Extract each module bundle into the **course root** so the included `videos/` folder lands in the right place. Keep personal paths private. Record **ready locally** and **published** separately. The local player works without a server. Other viewers still need a hosted copy.
+Extract each module ZIP directly into **videos**. Each archive has one top-level folder, from `Module-01` through `Module-20`. Keep personal paths private. Record **ready locally** and **published** separately. The local player works without a server. Other viewers still need a hosted copy.
 
 ## Browser delivery
 
 **Keep the player at [netxpert.ch](https://netxpert.ch/rxjs-deep-dive-course-gpt/).** Use a separate, approved host for playable video. Keep scripts, editable scene definitions, captions, the lesson index, sample code and tests in the repository. Store only public playback links here. Keep account details, private links and temporary access tokens out of the index.
 
-1. **Before releasing 01.2**, choose the video host and test one lesson on a phone and a desktop. Confirm that a viewer can play, pause, seek, turn English captions on and off and reach the sample. Keep the MP4 download available where supported. If hosting is pending, continue production privately and count those videos as awaiting publication.
+1. **YouTube testing.** Hans will test the local editions on YouTube. Check one lesson on a phone and a desktop. Confirm that a viewer can play, pause, seek, turn English captions on and off and reach the sample. Keep the MP4 download available where supported. If hosting is pending, continue production privately and count those videos as awaiting publication.
 2. **Move 01.1 safely.** The [current build](https://github.com/hansschenker/hansschenker.github.io/blob/529c7b13aa45ac0310e5bb74078203413edf33e7/.github/workflows/pages.yml#L164-L183) copies the MP4 from `videos/00/`. The [opening check](videos/check-journey.mjs) also reads that file. Test the external copy, then update the player, download links, verification and site build together. Keep all eight chapter starts and 51 caption cues working. Check the public page before removing the old tracked file.
 3. **Keep later releases small.** The [ignore rules](.gitignore) cover common local video exports. They do not remove an already tracked file or erase earlier revisions. Review the files staged for every release. Keep video binaries out of commits, release attachments and site builds.
 
@@ -129,6 +136,7 @@ Extract each module bundle into the **course root** so the included `videos/` fo
 | Date | Work and evidence | Time and forecast | Resume |
 | --- | --- | --- | --- |
 | 28 Dec 2026 | Setup. [01.1 published](https://netxpert.ch/rxjs-deep-dive-course-gpt/). [Opening video check](videos/check-journey.mjs) passed for the original MP4, 51 matching cues and eight chapter starts. All four [sample tests](labs/video-course/01/module.test.mts) passed. Offline bundle tested with all eight chapters, English captions and SRT and WebVTT import. | Baseline only. First full pace check on 30 Dec. | 01.2, then 01.3. |
+| 28 Dec 2026 | Module 01 ready locally. Three 1080p videos with closing credits, 22 chapters and 121 matching English cues. The offline player, interactive [TypeScript examples](labs/video-course/01/) and [four tests](labs/video-course/01/module.test.mts) passed. | 8 min 6 s of viewing. Production started ahead of schedule. Publication of the new editions is pending. | YouTube testing for 01.1–01.3. Next production is 02.1. |
 
 Add one row per session with the date, pairs published, links to playback and test evidence, time spent, any blocker, the current forecast and the next unfinished pair.
 
