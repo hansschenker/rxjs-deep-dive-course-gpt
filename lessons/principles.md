@@ -49,6 +49,8 @@ Keep the update and change the delivery policy. [`scan`](https://github.com/Reac
 
 **Assignment** · [Find the largest drop in bicycle stock](https://github.com/hansschenker/rxjs-algebra-of-programming/blob/fe5064da70fcf994f58aaa9022e2815978f887a1/chapters/ALG-09.md#deriving-the-minimum-segment-sum) for `+3, −4, +2, −5, +6`. Keep the smallest sum ending at the current change and the smallest seen so far. Allow an empty segment with sum zero. Check the result by listing the contiguous segments. Which three consecutive changes give −7?
 
+**From state to transformation** · [Three FizzBuzz experiments](06-functional-reactive-programming.md#worksheet--three-fizzbuzz-experiments) ask which part of a display we can calculate from one number. Can a new subscription start fresh while an old result keeps changing?
+
 ## 2 Transformation
 
 **Lecture · What does each report become?** A projection gives a reading a new form. Selection decides whether it continues. Ask for a yes or no on every arrival, then ask for just the qualifying reports.

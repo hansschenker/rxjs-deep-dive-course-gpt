@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a saved answer change? · FizzBuzz Lab · RxJS Deep Dive</title>
+<style>
+:root {
+  --ink:#192843; --muted:#526077; --rule:#d8dcd9; --paper:#fcfbf7;
+  --berry:#a42d59; --pink:#ffe8ed; --teal:#136557; --mint:#ddf3e9;
+  font: 16px/1.45 system-ui, sans-serif; color:var(--ink); background:var(--paper);
+}
+* { box-sizing:border-box }
+body { max-width:1040px; margin:auto; padding:22px 32px }
+h1,h2,p,ul { margin:0 }
+header, footer, .bar, .predict, .controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header, footer { justify-content:space-between; color:var(--muted); font-size:.82rem }
+header { padding-bottom:14px; border-bottom:1px solid var(--rule) }
+.brand, .kicker { font-size:.75rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase }
+.brand { color:var(--ink) }
+.brand span { color:var(--berry); margin-left:1em }
+h1 { font: 500 clamp(2.35rem,5vw,3.25rem)/1.1 Georgia,serif; letter-spacing:-.035em; margin:22px 0 8px }
+.intro { color:var(--muted); text-wrap:pretty }
+button, select { font:inherit; color:inherit; background:white; font-weight:600; font-size:.91rem; cursor:pointer;
+  border:1px solid #bdc5cf; border-radius:7px; padding:9px 14px; min-height:42px }
+button:enabled:hover, select:hover { border-color:var(--ink); box-shadow:0 1px 3px #19284322 }
+button:disabled { cursor:default; opacity:.45 }
+:focus-visible { outline:3px solid #016f97; outline-offset:3px }
+.choices { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:22px }
+.choices button { display:flex; align-items:center; gap:12px; text-align:left; line-height:1.4; padding:12px 14px }
+.choices b { color:var(--berry); font:600 .9rem ui-monospace,monospace }
+button[aria-pressed=true], #next { color:white; background:var(--ink); border-color:var(--ink) }
+button[aria-pressed=true] b { color:#ffb5cb }
+#method { margin:10px 0 16px; color:var(--muted); font-size:.94rem }
+code, #saved, td, #step { font-family:ui-monospace,'Courier New',monospace }
+code { font-weight:600; color:var(--ink) }
+.predict { gap:10px; margin-bottom:12px; font-size:.93rem }
+.predict label { font-weight:600 }
+select { min-height:38px; padding:5px 10px }
+#verdict { font-weight:600; color:var(--teal) }
+.sheet { border:1px solid var(--rule); border-radius:13px; background:white; overflow:hidden }
+.panes { display:grid; grid-template-columns:1fr 1fr }
+.panes section { padding:20px 22px }
+h2 { font-size:1.04rem; font-weight:670; letter-spacing:-.015em }
+small { font-size:.825rem; color:var(--muted) }
+table { width:100%; margin-top:10px; text-align:center; font-size:.92rem; border-collapse:collapse; table-layout:fixed }
+th:first-child { text-align:left; width:23% }
+th { font-weight:600; padding:4px }
+thead th { font-size:.85rem; line-height:1.25 }
+thead span { display:block; color:var(--muted); font:400 .81rem/1.4 ui-monospace,monospace }
+td { font-weight:bold; padding:7px 0; font-size:1.02rem }
+tbody tr { border-top:1px solid #e3e5e4 }
+td.empty { color:#9da4af; font-weight:400 }
+td.current { background:var(--pink); color:#90224c; box-shadow:inset 0 -3px var(--berry) }
+.memory { background:#f4f6f5; border-left:1px solid var(--rule) }
+.memory .bar { justify-content:space-between; margin:17px 0 10px; gap:6px; font-size:.9rem }
+.memory strong { font-size:1.2rem; margin-left:5px; font-variant-numeric:tabular-nums }
+#saved { display:flex; list-style:none; padding:0; gap:6px; flex-wrap:wrap; font-size:.86rem; font-weight:bold }
+#saved li { background:white; border:1px solid #cdd4d2; padding:5px 9px; border-radius:6px }
+#saved li:first-child { background:var(--ink); border-color:var(--ink); color:white }
+#saved:empty::before { content:"Waiting for the first delivery"; font:italic 1rem Georgia,serif; color:var(--muted) }
+.controls { padding:14px 22px; border-top:1px solid var(--rule); gap:8px }
+#step { font-size:.88rem; font-weight:bold; margin-right:4px }
+#progress { display:flex; gap:4px; flex:1; margin-right:12px; max-width:250px }
+#progress span { flex:1; height:5px; background:#e5e8eb; border-radius:4px }
+#progress .done { background:var(--berry) }
+#progress span:nth-child(3) { margin-right:6px }
+#back { margin-left:auto }
+#reset { border-color:transparent; color:var(--muted) }
+#observation { margin:12px 0 16px; min-height:1.45em; color:var(--ink); font-size:.95rem }
+.checks { display:grid; grid-template-columns:1fr 1fr; gap:22px }
+.checks p { font-size:.88rem; color:var(--muted) }
+.checks strong { color:var(--ink); margin-right:5px }
+.checks span { display:inline-block; font-size:.78rem; padding:1px 7px; border-radius:5px; background:#ecece8; font-weight:650; margin-bottom:5px }
+span.pass { color:var(--teal); background:var(--mint) }
+span.fail { color:#8c2648; background:var(--pink) }
+footer { border-top:1px solid var(--rule); margin-top:22px; padding-top:12px; font-size:.77rem }
+@media(max-width:810px) {
+  body { padding:15px 18px }
+  .choices button { padding:10px; gap:6px; font-size:.85rem }
+  .panes section,.controls { padding:15px }
+  .panes { grid-template-columns:1.1fr 1fr }
+  #progress { display:none }
+}
+@media(max-width:680px) {
+  header,footer { gap:5px }
+  .choices { grid-template-columns:1fr; gap:5px; margin-top:14px }
+  .choices button { padding:7px 12px; gap:13px }
+  .panes, .checks { grid-template-columns:1fr }
+  .checks { gap:12px }
+  .memory { border-left:0; border-top:1px solid var(--rule) }
+  .memory .bar { margin:8px 0 }
+  h1 { margin-top:15px }
+  .controls { display:grid; grid-template-columns:1fr 1fr }
+  .controls button { margin:0; padding:8px }
+  #back { margin:0 }
+  #step { grid-column:1/-1 }
+  .predict { gap:6px }
+  .brand span { margin-left:6px }
+}
+@media(max-width:375px) {
+  body { padding:14px 12px }
+  .panes section,.controls { padding:12px }
+  th { padding:3px 1px }
+  th:last-child { width:31% }
+  thead span { font-size:.76rem }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">RxJS Deep Dive <span>FizzBuzz Lab</span></div>
+  <span>Measured replay · RxJS 7.8.2</span>
+</header>
+<main>
+  <h1>Can a saved answer change?</h1>
+  <p class="intro">Anna plays 3, 5 and 15. She keeps the array from her first turn. Ben then plays the same three numbers on a new subscription. Inspect Anna’s saved array after each delivery.</p>
+  <div class="choices" role="group" aria-label="Choose an experiment">
+    <button id="both" aria-pressed="true"><b>01</b> One array for both readers</button>
+    <button id="perReader" aria-pressed="false"><b>02</b> One array per reader</button>
+    <button id="snapshots" aria-pressed="false"><b>03</b> A new array each turn</button>
+  </div>
+  <p id="method"></p>
+  <div class="predict">
+    <label for="prediction">How many answers will Anna’s first array hold after Ben finishes?</label>
+    <select id="prediction">
+      <option value="">Predict…</option>
+      <option>1</option><option>2</option><option>3</option>
+      <option>4</option><option>5</option><option>6</option>
+    </select>
+    <span id="verdict" role="status"></span>
+  </div>
+  <div class="sheet">
+    <div class="panes">
+      <section>
+        <h2 id="deliveries">At delivery</h2>
+        <small>Number of answers when each array arrived</small>
+        <table aria-labelledby="deliveries">
+          <thead><tr><th scope="col">Reader</th><th scope="col">3<span>Fizz</span></th><th scope="col">5<span>Buzz</span></th><th scope="col">15<span>FizzBuzz</span></th></tr></thead>
+          <tbody>
+            <tr id="anna"><th scope="row">Anna</th><td></td><td></td><td></td></tr>
+            <tr id="ben"><th scope="row">Ben</th><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="memory">
+        <h2>Anna’s first array</h2>
+        <small>Look inside the same saved result again.</small>
+        <div class="bar">
+          <span>On arrival <strong id="initial">–</strong></span>
+          <span>Now <strong id="size">–</strong></span>
+        </div>
+        <ul id="saved" aria-label="Answers in Anna’s first array"></ul>
+      </section>
+    </div>
+    <div class="controls">
+      <span id="step"></span>
+      <div id="progress" aria-hidden="true"></div>
+      <button id="back">Back</button>
+      <button id="next">Next delivery</button>
+      <button id="finish">Run to end</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+  <p id="observation" role="status"></p>
+  <div class="checks">
+    <p><strong>Fresh start</strong> <span id="fresh"></span><br>Does each reader receive just one answer on their first turn?</p>
+    <p><strong>Stable past</strong> <span id="stable"></span><br>Does Anna’s first array still contain only her first Fizz?</p>
+  </div>
+</main>
+<footer>
+  <span>Hans Schenker · ChatGPT (OpenAI), AI co-author</span>
+  <span>Offline worksheet · Three experiments</span>
+</footer>
+<script id="observations" type="application/json">
+[{"id":"both","steps":[{"reader":"Anna","input":3,"answer":"Fizz","length":1,"first":["Fizz"]},{"reader":"Anna","input":5,"answer":"Buzz","length":2,"first":["Fizz","Buzz"]},{"reader":"Anna","input":15,"answer":"FizzBuzz","length":3,"first":["Fizz","Buzz","FizzBuzz"]},{"reader":"Ben","input":3,"answer":"Fizz","length":4,"first":["Fizz","Buzz","FizzBuzz","Fizz"]},{"reader":"Ben","input":5,"answer":"Buzz","length":5,"first":["Fizz","Buzz","FizzBuzz","Fizz","Buzz"]},{"reader":"Ben","input":15,"answer":"FizzBuzz","length":6,"first":["Fizz","Buzz","FizzBuzz","Fizz","Buzz","FizzBuzz"]}]},{"id":"perReader","steps":[{"reader":"Anna","input":3,"answer":"Fizz","length":1,"first":["Fizz"]},{"reader":"Anna","input":5,"answer":"Buzz","length":2,"first":["Fizz","Buzz"]},{"reader":"Anna","input":15,"answer":"FizzBuzz","length":3,"first":["Fizz","Buzz","FizzBuzz"]},{"reader":"Ben","input":3,"answer":"Fizz","length":1,"first":["Fizz","Buzz","FizzBuzz"]},{"reader":"Ben","input":5,"answer":"Buzz","length":2,"first":["Fizz","Buzz","FizzBuzz"]},{"reader":"Ben","input":15,"answer":"FizzBuzz","length":3,"first":["Fizz","Buzz","FizzBuzz"]}]},{"id":"snapshots","steps":[{"reader":"Anna","input":3,"answer":"Fizz","length":1,"first":["Fizz"]},{"reader":"Anna","input":5,"answer":"Buzz","length":2,"first":["Fizz"]},{"reader":"Anna","input":15,"answer":"FizzBuzz","length":3,"first":["Fizz"]},{"reader":"Ben","input":3,"answer":"Fizz","length":1,"first":["Fizz"]},{"reader":"Ben","input":5,"answer":"Buzz","length":2,"first":["Fizz"]},{"reader":"Ben","input":15,"answer":"FizzBuzz","length":3,"first":["Fizz"]}]}]
+</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const runs = JSON.parse(byId('observations').textContent)
+const methods = {
+  both: 'We give <code>scan</code> one starting array. Each turn uses <code>push</code> and returns that same array.',
+  perReader: 'With <code>defer</code>, each reader gets a fresh starting array. Each turn still uses <code>push</code>.',
+  snapshots: 'Each update returns <code>[...previous, answer]</code>. Earlier arrays stay intact.'
+}
+const cells = [...document.querySelectorAll('tbody td')]
+const experiments = [...document.querySelectorAll('.choices button')]
+let run = runs[0]
+let position = 0
+
+function check(id, outcome) {
+  const target = byId(id)
+  target.textContent = outcome === null ? 'Pending' : outcome ? 'Pass' : 'Fail'
+  target.className = outcome === null ? '' : outcome ? 'pass' : 'fail'
+}
+
+function show(positionToDisplay) {
+  const { steps, id } = run
+  position = Math.max(0, Math.min(steps.length, positionToDisplay))
+  const current = steps[position - 1]
+  const first = current?.first ?? []
+  const ended = position === steps.length
+  const prediction = byId('prediction')
+  experiments.forEach(button => button.setAttribute('aria-pressed', String(button.id === id)))
+  byId('method').innerHTML = methods[id]
+  byId('step').textContent = 'Delivery ' + position + ' / ' + steps.length
+  byId('progress').replaceChildren(...steps.map((step, index) => {
+    const mark = document.createElement('span')
+    if (index < position) mark.className = 'done'
+    return mark
+  }))
+  cells.forEach((cell, i) => {
+    cell.textContent = i < position ? steps[i].length : '–'
+    cell.className = i >= position ? 'empty' : i === position - 1 ? 'current' : ''
+  })
+  byId('initial').textContent = current ? steps[0].length : '–'
+  byId('size').textContent = current ? first.length : '–'
+  byId('saved').replaceChildren(...first.map(answer => {
+    const item = document.createElement('li')
+    item.textContent = answer
+    return item
+  }))
+  byId('back').disabled = position === 0
+  byId('next').disabled = ended
+  byId('finish').disabled = ended
+  prediction.disabled = position > 0
+  byId('verdict').textContent = ended && prediction.value
+    ? (Number(prediction.value) === first.length ? 'Correct.' : 'Observed ' + first.length + '.') : ''
+  const benFirst = steps.findIndex(step => step.reader === 'Ben')
+  check('fresh', position <= benFirst ? null : steps[0].length === 1 && steps[benFirst].length === 1)
+  check('stable', first.length > 1 ? false : ended ? first[0] === steps[0].answer : null)
+  const statement = !current ? 'Start with Anna. Watch the length she receives and the array she keeps.'
+    : position === 1 ? 'Anna receives Fizz and saves the array. Keep an eye on it when 5 arrives.'
+    : ended ? {
+      both: 'Ben started at four. Both games wrote to the same array, even though the source ran twice.',
+      perReader: 'Ben started at one. Anna’s first array still grew during her own game. A fresh start solves only half the problem.',
+      snapshots: 'Each reader started at one. Anna’s first result still holds just Fizz after both games.'
+    }[id]
+    : current.reader + ' plays ' + current.input + ' and gets ' + current.answer + '. ' +
+      (first.length > steps[position - 2].first.length
+        ? 'Anna’s first array grew to ' + first.length + ' answers.'
+        : 'Anna’s first array stayed the same.')
+  byId('observation').textContent = statement
+}
+
+function reset() {
+  byId('prediction').value = ''
+  show(0)
+}
+experiments.forEach(button => button.onclick = () => {
+  run = runs.find(item => item.id === button.id)
+  reset()
+})
+byId('next').onclick = () => show(position + 1)
+byId('back').onclick = () => show(position - 1)
+byId('finish').onclick = () => show(run.steps.length)
+byId('reset').onclick = reset
+reset()
+</script>
+</body>
+</html>

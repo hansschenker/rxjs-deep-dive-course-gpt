@@ -23,6 +23,12 @@ Start with a rule that counts one button press. Follow a single ticket reading, 
 
 Can one update rule serve a live display and a closing report? Begin with `reduce` and derive four reports. Follow **State → Transformation → Concurrency → Communication → Lifecycle** through the Earthquakes Lab and the two displays. Finish by choosing a retry schedule for 100 readers with a deadline of 85 ms and a limit of 20 retry starts per millisecond.
 
+### 10 Rules for Functional Reactive Programming
+
+[Read the ten rules](lessons/06-functional-reactive-programming.md) · [Try three FizzBuzz experiments](lessons/06-functional-reactive-programming.md#worksheet--three-fizzbuzz-experiments) · [Download the offline lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/fizz-buzz/FizzBuzz-Lab.html) · [Run the TypeScript](labs/fizz-buzz/README.md)
+
+Anna saves the first answer in her game. Ben plays three rounds. Can his game change what Anna saved? Compare one array for both readers, one array per reader and one snapshot per update. Then let Anna leave after Fizz.
+
 ### RxJS as a DSL for composing reactive computations
 
 [Explore the two levels of composition](lessons/rxjs-as-a-dsl.md) · [Write a business scenario](lessons/rxjs-as-a-dsl.md#from-rxjs-to-the-language-of-a-business) · [Run the TypeScript lab](labs/dsl/README.md)

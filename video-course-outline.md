@@ -108,6 +108,8 @@ Read a workflow from left to right. Find a change that preserves the answer and 
 
 [Identity and composition](https://github.com/hansschenker/rxjs-algebra-of-programming/blob/main/chapters/ALG-01.md) · [Transformation worksheet](lessons/principles.md#2-transformation) · [Two levels of composition](lessons/rxjs-as-a-dsl.md#specification--two-levels-of-composition)
 
+**Companion worksheet** · [10 Rules for Functional Reactive Programming](lessons/06-functional-reactive-programming.md) connects composition to state. Before Module 07, [play three rounds of FizzBuzz twice](labs/fizz-buzz/README.md) and check whether the first result can change.
+
 ### Module 07 · One rule for a display and a receipt
 
 The packing station receives crates of two and three apples. Decide when the total should become visible.
