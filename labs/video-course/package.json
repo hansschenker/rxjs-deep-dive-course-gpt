@@ -1,0 +1,21 @@
+{
+  "name": "rxjs-deep-dive-video-samples",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"dist/**/*.test.mjs\"",
+    "demo:01": "npm run build && node dist/01/demo.mjs"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

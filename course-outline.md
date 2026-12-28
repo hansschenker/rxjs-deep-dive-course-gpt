@@ -1,6 +1,6 @@
 # Principles of Reactive Programming in RxJS
 
-[RxJS Deep Dive](README.md) · [Odersky’s opening lecture](https://www.youtube.com/watch?v=fy_QYnoq9XQ&t=563s) · [From a button to 100 readers](lessons/CF-30-odersky.md) · [Series credits](credits.md)
+[RxJS Deep Dive](README.md) · [20-module video outline](video-course-outline.md) · [Odersky’s opening lecture](https://www.youtube.com/watch?v=fy_QYnoq9XQ&t=563s) · [From a button to 100 readers](lessons/CF-30-odersky.md) · [Series credits](credits.md)
 
 **Course question** · A reader presses a button to recover missing messages. What should happen if the reader presses again, the connection changes, or a hundred other readers need help at the same instant?
 

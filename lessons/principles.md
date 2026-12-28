@@ -1,6 +1,6 @@
 # Principles of Reactive Programming in RxJS
 
-[Course home](../README.md) · [Eight-part outline](../course-outline.md) · [Final assignment](../assignments/100-readers.md) · [Run the checks](#run-the-checks)
+[Course home](../README.md) · [20-module video outline](../video-course-outline.md) · [Eight-part outline](../course-outline.md) · [Final assignment](../assignments/100-readers.md) · [Run the checks](#run-the-checks)
 
 *Five-chapter curriculum · RxJS 7.8.2 · Hans Schenker, author and teaching direction · ChatGPT (OpenAI), AI co-author*
 
