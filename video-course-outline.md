@@ -1,6 +1,6 @@
 # RxJS Deep Dive · Video course outline
 
-[Watch Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Run Module 01](#run-module-01) · [Plan a session](#one-module-per-session) · [Captions and translations](#captions-and-translations) · [Course home](README.md)
+[Watch Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Run Module 01](#run-module-01) · [20-day workplan](video-workplan.md) · [Plan a session](#one-module-per-session) · [Captions and translations](#captions-and-translations) · [Course home](README.md)
 
 **Hans Schenker** · Author and teaching direction  
 **ChatGPT (OpenAI)** · AI co-author  
@@ -10,7 +10,7 @@
 
 **Start here.** The snake is moving right. You press Up and then Left before it moves. Should it keep the first turn or the last? Carry your answer into the station finder, where the newest letter can change which reply belongs on screen.
 
-**Where to resume** · [01.1](https://netxpert.ch/rxjs-deep-dive-course-gpt/) is the published **Lesson 00**. Its eight chapters count as one video. The three [Module 01 samples](labs/video-course/01/) are ready. Produce **01.2** next, followed by **01.3**. Videos 01.2 through 20.3 are planned. Later sample descriptions specify the experiment to build or adapt in that session. Linked labs and source files are available for preparation.
+**[Where to resume](video-workplan.md#where-to-resume)** · [01.1](https://netxpert.ch/rxjs-deep-dive-course-gpt/) is the published **Lesson 00**. Its eight chapters count as one video. The [production calendar](video-workplan.md#production-calendar) tracks which pairs are available. The descriptions below specify what each example should demonstrate. Use the linked lessons and labs to prepare it.
 
 The video numbers give a viewing order. Existing lesson numbers, the [eight-part study path](course-outline.md) and the [five-chapter principles curriculum](lessons/principles.md) keep their original meanings.
 
@@ -329,7 +329,7 @@ Before marking a pair complete, run its TypeScript sample and test, compare the 
 
 ## Captions and translations
 
-Use the [published MP4](videos/00/Our-RxJS-Journey.mp4), [English SRT](videos/00/Our-RxJS-Journey.en.srt) and [English WebVTT](videos/00/Our-RxJS-Journey.en.vtt) as the model. For future videos, retain the script, editable scene labels and animation source alongside the finished files. Keep one filename stem per video, for example `01-2-stations`. Deliver `.mp4`, `.en.srt` and `.en.vtt` together with the matching TypeScript sample.
+Use the [published MP4](videos/00/Our-RxJS-Journey.mp4), [English SRT](videos/00/Our-RxJS-Journey.en.srt) and [English WebVTT](videos/00/Our-RxJS-Journey.en.vtt) as the model. For future videos, keep the script, editable scene labels and animation source in the repository. [Store video files outside GitHub](video-workplan.md#browser-delivery) and link the player to the approved host. Keep one filename stem per video, for example `01-2-stations`. Deliver `.mp4`, `.en.srt` and `.en.vtt` together with the matching TypeScript sample.
 
 | If you want to change… | What to edit |
 | --- | --- |

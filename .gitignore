@@ -1,0 +1,12 @@
+# Keep local video masters and exports outside source control.
+# Store captions, scripts, player code and sample links here.
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[wW][eE][bB][mM]
+*.[mM][oO][vV]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[mM][pP][eE][gG]
+*.[mM][pP][gG]
+*.[oO][gG][vV]
+*.[mM]4[sS]

@@ -1,0 +1,122 @@
+# RxJS Deep Dive · 20-day video workplan
+
+[Course outline](video-course-outline.md) · [Production calendar](#production-calendar) · [Session checklist](#session-checklist) · [Review log](#review-log) · [RxJS workplan](https://github.com/hansschenker/rxjs-gpt-workplan#where-to-resume)
+
+**Priority 1 · In progress**  
+**Target** · Tuesday 29 December 2026 through Sunday 17 January 2027, Zürich time. One module per session, one session every calendar day. Weekends and New Year’s Day are included. There are no spare days.
+
+**Video storage** · Keep all video files outside GitHub. Store the scripts, player, captions, TypeScript and tests here. The first lesson still depends on its original MP4. [Move it without breaking playback](#browser-delivery).
+
+## Where to resume
+
+**Next up · 01.2, How did Berlin get back on the screen?** Run the [three Module 01 samples](video-course-outline.md#run-module-01) and use the first station trace for the animation. Then make **01.3, Can the final screen hide a mistake?** Keep the [published introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) as 01.1, with its original Lesson 00 files and URL.
+
+| Progress at 28 December 2026 | Ready | Remaining |
+| --- | ---: | ---: |
+| Published videos with English captions | 1 of 60 | 59 |
+| Tested TypeScript samples for this series | 3 of 60 | 57 |
+| Modules with all three pairs reviewed and published | 0 of 20 | 20 |
+
+**First production session**
+
+1. **01.1 · Intuition.** Link [Reserve a turn](labs/video-course/01/01-1-snake.mts) from the first lesson. Check that the first legal turn survives until the tick. Preserve the existing eight chapter links.
+2. **01.2 · Specification.** Keep Bern in the search box. Show Bern arriving at 380 ms and Berlin replacing it at 430 ms. Pause before the second reply. Ask which answer belongs on screen. [Run both lookups](labs/video-course/01/01-2-stations.mts).
+3. **01.3 · Verification.** Change only the old lookup’s delay. Berlin now appears at 300 ms. Bern hides it at 380 ms. [Check each reply against the latest edit](labs/video-course/01/01-3-freshness.mts). Save the cancellation fix for [Module 15](video-course-outline.md#module-15--cancelling-a-search-on-the-right-edit).
+
+Before publishing 01.2, complete the [browser delivery check](#browser-delivery). Finish by watching all three lessons in order, running their samples and recording the first unfinished pair below.
+
+## Production calendar
+
+Open a module title for its three video titles, three code samples and expected results. The dates are targets. Record actual progress in the last column and link the supporting evidence in the [review log](#review-log). A pair is available once a published video and its tested sample are linked in the outline. The module review also checks the learner’s route through the browser player.
+
+### 1 · RxJS History and Evolution
+
+| Target | Module | What the learner should see or check | Pairs available |
+| --- | --- | --- | :---: |
+| Tue 29 Dec | [01 · Two keys and a station search](video-course-outline.md#module-01--two-keys-and-a-station-search) | Compare two runs. A stale Berlin reply at 300 ms gets corrected. At 430 ms it stays on screen. | 1/3 |
+| Wed 30 Dec | [02 · How LINQ made queries composable](video-course-outline.md#module-02--how-linq-made-queries-composable) | Move the two-card limit before and after the filter. Explain why the same inputs give one or two matches. | 0/3 |
+| Thu 31 Dec | [03 · From pull to push at Microsoft](video-course-outline.md#module-03--from-pull-to-push-at-microsoft) | Compare pulling a card with receiving it. Show how two jobs can deliver B first yet report the pair in A, B order. | 0/3 |
+| Fri 1 Jan | [04 · How Rx reached JavaScript](video-course-outline.md#module-04--how-rx-reached-javascript) | Recreate the drag and dictionary examples. Trace which edits survive 100 ms of quiet. | 0/3 |
+
+**Part 1 review** · Aim for 12 published pairs across 4 modules by Fri 1 Jan. Review production time and check the first twelve playback links.
+
+### 2 · Functional Programming (FP)
+
+| Target | Module | What the learner should see or check | Pairs available |
+| --- | --- | --- | :---: |
+| Sat 2 Jan | [05 · Functions as rules](video-course-outline.md#module-05--functions-as-rules) | Change basket capacity from two to four. The same three clicks should now add three apples. | 0/3 |
+| Sun 3 Jan | [06 · Composition and algebra](video-course-outline.md#module-06--composition-and-algebra) | Test two ways to compose the same maps. Reverse their order to expose the difference. | 0/3 |
+| Mon 4 Jan | [07 · One rule for a display and a receipt](video-course-outline.md#module-07--one-rule-for-a-display-and-a-receipt) | Show the live counts 0, 2, 5. Keep the printer silent until closing. | 0/3 |
+| Tue 5 Jan | [08 · Deriving four closing reports](video-course-outline.md#module-08--deriving-four-closing-reports) | Derive four reports from reduction. Check the empty input for each. | 0/3 |
+
+**Part 2 review** · Aim for 24 published pairs across 8 modules by Tue 5 Jan. Recheck the empty-input tests against the narration.
+
+### 3 · Functional Reactive Programming (FRP)
+
+| Target | Module | What the learner should see or check | Pairs available |
+| --- | --- | --- | :---: |
+| Wed 6 Jan | [09 · Values, events and behaviors](video-course-outline.md#module-09--values-events-and-behaviors) | Move, click and move again. A late viewer should still see the selected position. | 0/3 |
+| Thu 7 Jan | [10 · Time and motion](video-course-outline.md#module-10--time-and-motion) | Redirect a moving train. Compare its last displayed position with a fresh calculation. | 0/3 |
+| Fri 8 Jan | [11 · The reactive engine and its world](video-course-outline.md#module-11--the-reactive-engine-and-its-world) | Use the same Snake rules for keyboard input and recorded actions. Count one move per tick across two views. | 0/3 |
+| Sat 9 Jan | [12 · Pictures that change over time](video-course-outline.md#module-12--pictures-that-change-over-time) | Change an aquarium picture and replay the fish at half speed. Check two frames against the clock. | 0/3 |
+
+**Part 3 review** · Aim for 36 published pairs across 12 modules by Sat 9 Jan. Match the recorded animation frames with the interactive labs.
+
+### 4 · RxJS
+
+| Target | Module | What the learner should see or check | Pairs available |
+| --- | --- | --- | :---: |
+| Sun 10 Jan | [13 · Description, connection and lifetime](video-course-outline.md#module-13--description-connection-and-lifetime) | Record the start and end of each connection. Move Finish across the reduction and compare the receipts. | 0/3 |
+| Mon 11 Jan | [14 · Four choices when work overlaps](video-course-outline.md#module-14--four-choices-when-work-overlaps) | Use one arrival pattern to compare overlap, queue, replace and ignore. Show which jobs actually start. | 0/3 |
+| Tue 12 Jan | [15 · Cancelling a search on the right edit](video-course-outline.md#module-15--cancelling-a-search-on-the-right-edit) | Return to Berlin. Verify cancellation at the 230 ms edit, before the 330 ms lookup. | 0/3 |
+| Wed 13 Jan | [16 · One search, two displays](video-course-outline.md#module-16--one-search-two-displays) | Share three pages between two views. Check which disconnect releases the last request. | 0/3 |
+
+**Part 4 review** · Aim for 48 published pairs across 16 modules by Wed 13 Jan. Compare the two search runs from Modules 01 and 15.
+
+### 5 · Our RxJS Endeavour
+
+| Target | Module | What the learner should see or check | Pairs available |
+| --- | --- | --- | :---: |
+| Thu 14 Jan | [17 · From our experiments to a vocabulary](video-course-outline.md#module-17--from-our-experiments-to-a-vocabulary) | Match a teaching card to its machine record. Predict the overlapping batches and final partial batch. | 0/3 |
+| Fri 15 Jan | [18 · From an intention to a verified workflow](video-course-outline.md#module-18--from-an-intention-to-a-verified-workflow) | Check an intention against two implementations. Both return five results. Count how many inputs each reads. | 0/3 |
+| Sat 16 Jan | [19 · One hundred messages in the right order](video-course-outline.md#module-19--one-hundred-messages-in-the-right-order) | Keep each chat in order during recovery. Confirm that G2 appears while the direct chat waits. | 0/3 |
+| Sun 17 Jan | [20 · One hundred readers recover together](video-course-outline.md#module-20--one-hundred-readers-recover-together) | Try four retry schedules. Only five groups meet both limits. Review playback and sample links across all five parts. | 0/3 |
+
+**Part 5 review** · Aim for 60 published pairs across 20 modules by Sun 17 Jan. Verify the full index, all 60 pairs and the 100-reader assignment.
+
+## Can we finish in 20 days?
+
+The opening video runs 2 minutes 49.5 seconds. At that length a full session produces about **8½ minutes of finished video**, including three narrations, three sets of captions and three examples. The remaining 59 videos would total about 2 hours 47 minutes of viewing. Production time is still unknown.
+
+**Test the pace on 30 December.** Module 02 is the first session that needs three new videos and three new samples. Record time spent on code, scripts, recording and rendering, review and publication. Six published pairs by the end of that session, with all checks passing, would support keeping 17 January as our target. Recheck the pace at each part review.
+
+If work carries over, finish the first incomplete pair before advancing. Keep the original dates visible. Add a revised finish date to the log using the number of sessions actually needed per module. For example, one extra session moves the finish to 18 January. Reuse tested labs and the same player and drawing templates to save time. Keep the caption, code and playback checks.
+
+## Session checklist
+
+Use **Intuition → Specification → Verification** across the three videos. Give each video one question, a prediction to pause on and a sample the learner can run immediately afterwards. Aim for about three minutes per video.
+
+- [ ] Write the expected result first. Run the three TypeScript samples against RxJS 7.8.2. Check timing, cancellation and sharing where they affect the result.
+- [ ] Prepare short scripts and editable scenes from the tested traces. Check the words, figures and credits against the [lesson sources](video-course-outline.md#the-five-parts).
+- [ ] Save each MP4 outside GitHub with matching `.en.srt` and `.en.vtt` files. Keep the narration script and editable scene text for [future translations](video-course-outline.md#captions-and-translations).
+- [ ] Compare the narration, captions and animation with the test output. Check that code is legible on a phone and captions leave important labels visible.
+- [ ] Publish the three pairs. From the [course entry page](https://netxpert.ch/rxjs-deep-dive-course-gpt/), test playback, seeking, captions on and off, downloads, the three sample links and the next lesson.
+- [ ] Update the counts, calendar row and [review log](#review-log). Mark a module complete after all three pairs pass. Update the [main workplan](https://github.com/hansschenker/rxjs-gpt-workplan#where-to-resume) with the next step. After Module 20, check all 60 entries and return to the queued research.
+
+## Browser delivery
+
+**Keep the player at [netxpert.ch](https://netxpert.ch/rxjs-deep-dive-course-gpt/).** Save master files privately outside GitHub. Use a separate, approved host for playable video. Keep scripts, editable scene definitions, captions, the lesson index, sample code and tests in the repository. Store only public playback links here. Keep account details, private links and temporary access tokens out of the index.
+
+1. **Before releasing 01.2**, choose the video host and test one lesson on a phone and a desktop. Confirm that a viewer can play, pause, seek, turn English captions on and off and reach the sample. Keep the MP4 download available where supported. If hosting is pending, continue production privately and count those videos as awaiting publication.
+2. **Move 01.1 safely.** The [current build](https://github.com/hansschenker/hansschenker.github.io/blob/529c7b13aa45ac0310e5bb74078203413edf33e7/.github/workflows/pages.yml#L164-L183) copies the MP4 from `videos/00/`. The [opening check](videos/check-journey.mjs) also reads that file. Test the external copy, then update the player, download links, verification and site build together. Keep all eight chapter starts and 51 caption cues working. Check the public page before removing the old tracked file.
+3. **Keep later releases small.** The [ignore rules](.gitignore) cover common local video exports. They do not remove an already tracked file or erase earlier revisions. Review the files staged for every release. Keep video binaries out of commits, release attachments and site builds.
+
+## Review log
+
+| Date | Work and evidence | Time and forecast | Resume |
+| --- | --- | --- | --- |
+| 28 Dec 2026 | Setup. [01.1 published](https://netxpert.ch/rxjs-deep-dive-course-gpt/). [Opening video check](videos/check-journey.mjs) passed for the original MP4, 51 matching cues and eight chapter starts. All four [sample tests](labs/video-course/01/module.test.mts) passed. | Baseline only. First full pace check on 30 Dec. | 01.2, then 01.3. |
+
+Add one row per session with the date, pairs published, links to playback and test evidence, time spent, any blocker, the current forecast and the next unfinished pair.
+
+[Back to the next session](#where-to-resume) · [Course home](README.md)

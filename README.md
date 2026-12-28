@@ -9,7 +9,7 @@
 
 Work through one module per session. The plan pairs **60 videos** with **60 TypeScript samples**, each with a prediction to check. Start with RxJS history and evolution, then explore functional programming, functional reactive programming, RxJS and our RxJS Endeavour.
 
-[Explore the five parts](video-course-outline.md#the-five-parts) · [Run the three Module 01 samples](video-course-outline.md#run-module-01) · [Captions and translations](video-course-outline.md#captions-and-translations)
+[Priority 1 · 20-day production plan](video-workplan.md) · [Explore the five parts](video-course-outline.md#the-five-parts) · [Run the three Module 01 samples](video-course-outline.md#run-module-01) · [Captions and translations](video-course-outline.md#captions-and-translations)
 
 ## Principles of Reactive Programming in RxJS
 
