@@ -109,11 +109,17 @@ To show just one run after building, use `node dist/redirect.mjs`, `node dist/co
 
 ## Pict and RxJS as functional DSLs
 
-[Open the lesson and worksheet](lessons/pict-and-rxjs.md) · [Run the Animation Lab](https://netxpert.ch/rxjs-animations/) · [Illustrated book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/pict-and-rxjs.md) · [Playback assignment](lessons/pict-and-rxjs.md#assignment--change-only-the-playback-speed)
+**[Follow the lesson in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/)** · [Interactive worksheet](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#worksheet) · [Teaching notes](lessons/pict-and-rxjs.md) · [Run the Animation Lab](https://netxpert.ch/rxjs-animations/) · [Illustrated book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/pict-and-rxjs.md) · [Playback assignment](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#assignment)
 
-Two fish face left at exactly one second. Which one is turning faster? Ask for a second observation, then follow one moment from the RxJS clock to both pictures. This companion to CF-25 uses the browser lab directly. No installation is needed.
+Two fish face left at exactly one second. Which one is turning faster? Ask for a second observation, then follow one moment from the RxJS clock to both pictures. Play each experiment alongside its prediction and explanation. [Inside RxJS](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#rxjs) shows both angles for the same clock reading. To study offline, save [Pict-and-RxJS.html](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/pict-and-rxjs/Pict-and-RxJS.html) and open it in a browser.
 
-**Choose an experiment** · [Replacement](https://netxpert.ch/rxjs-animations/#replacement) · [Reversal](https://netxpert.ch/rxjs-animations/#reversal) · [Magic Move](https://netxpert.ch/rxjs-animations/#magic-move) · [Recursion](https://netxpert.ch/rxjs-animations/#recursion) · [Evaluation](https://netxpert.ch/rxjs-animations/#evaluation)
+| Interactive worksheet | Make a prediction | Standalone lab |
+| --- | --- | --- |
+| [Replacement](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#replacement) | Why do the spines stick out? | [Play Replacement](https://netxpert.ch/rxjs-animations/#replacement) |
+| [Reversal](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#reversal) | Can a turn be played backwards? | [Play Reversal](https://netxpert.ch/rxjs-animations/#reversal) |
+| [Magic Move](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#magic-move) | What keeps the leaders connected? | [Play Magic Move](https://netxpert.ch/rxjs-animations/#magic-move) |
+| [Recursion](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#recursion) | How many fish will there be? | [Play Recursion](https://netxpert.ch/rxjs-animations/#recursion) |
+| [Evaluation](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#evaluation) | Which operation remains? | [Play Evaluation](https://netxpert.ch/rxjs-animations/#evaluation) |
 
 ## CF-26 · Concurrency, Backpressure and Distribution in Reactive Computation
 

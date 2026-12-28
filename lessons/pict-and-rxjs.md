@@ -2,6 +2,8 @@
 
 [Course](../README.md) · [Functional programming](../course-outline.md#level-1--functional-programming) · [CF-25](CF-25.md) · [Illustrated book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/pict-and-rxjs.md) · [Animation Lab](https://netxpert.ch/rxjs-animations/)
 
+**[Follow the lesson in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/)** · [Predict and play all five experiments](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#worksheet) · [Follow a live cue](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#rxjs) · [Test the playback speed](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#assignment) · [Offline copy](../labs/pict-and-rxjs/Pict-and-RxJS.html)
+
 **Learning goal** · Given a change on screen, explain which part belongs to the picture, which part belongs to playback and which observation would distinguish the two.
 
 **Recording plan** · Start with the two fish. Let the audience predict each change before showing code. Use the five experiments as a worksheet, then give learners the speed change as an independent assignment. The examples use RxJS 7.8.2.
@@ -28,7 +30,7 @@ The picture carries its **time box**. In this example each step, or *epoch*, las
 
 ## Worksheet · Five experiments
 
-Use a fresh link for each experiment. Write the prediction down first. **Step** runs one epoch. **Play** runs the remaining epochs. At the end the button reads **Replay**. The slider lets you revisit an instant without waiting for the animation.
+In the [interactive worksheet](https://netxpert.ch/rxjs-deep-dive-course-gpt/pict-and-rxjs/#worksheet), each experiment starts at zero. Choose an answer to receive a hint or an explanation. Your answers stay in this tab when browser storage is available. The links below open the original standalone lab for recording. Use a fresh link for each experiment. Write the prediction down first. **Step** runs one epoch. **Play** runs the remaining epochs. At the end the button reads **Replay**. The slider lets you revisit an instant without waiting for the animation.
 
 | Open the experiment | Set up the observation | Ask before revealing |
 | --- | --- | --- |

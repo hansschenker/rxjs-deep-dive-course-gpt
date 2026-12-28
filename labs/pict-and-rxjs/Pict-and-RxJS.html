@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3044">
+  <title>Pict and RxJS as functional DSLs · RxJS Deep Dive</title>
+  <meta name="description" content="Two fish face left. Which turns faster? Follow one clock through five experiments with pictures, RxJS 7.8.2 and an interactive worksheet.">
+  <style>* { box-sizing: border-box }
+:root {
+  --ink: #112740; --sea: #006d64; --line: #cfdcda; --muted: #455e6c;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font: 16px/1.55 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: #f9faf6; color: var(--ink)
+}
+body,h1,h2,h3,p,fieldset,legend,blockquote,pre { margin: 0; padding: 0 }
+.wrap { width: min(1190px,90%); margin: auto }
+a,summary,.link { color: var(--sea); font-weight: 600; text-decoration: none; text-underline-offset: .22em }
+a:hover,summary:hover,.link:hover { text-decoration: underline }
+button,select,summary,input { cursor: pointer; font: inherit }
+button,select { color: inherit; font-weight: 600; border: 0; background: transparent; padding: 0 }
+button,select,a { touch-action: manipulation }
+:focus-visible { outline: 3px solid #bd541b; outline-offset: 3px }
+header { border-bottom: 1px solid var(--line) }
+header nav,.brand,#sections,#choices,.monitor,.seek,.buttons,.buttons button,.moments,footer { display: flex; align-items: center }
+header nav,.monitor { justify-content: space-between }
+header nav { height: 70px }
+.brand { gap: 13px; font-size: 1.29rem; color: var(--ink); font-weight: 750; letter-spacing: -.04em }
+.brand:hover { text-decoration: none }
+.back { font-size: .93rem }
+.intro { margin: 31px 0 14px }
+.label,legend,.monitor,#progress,.seek { font: 600 .79rem/1.5 var(--mono); font-variant-numeric: tabular-nums }
+.label,legend { color: var(--sea); letter-spacing: .096em; text-transform: uppercase }
+.label span { color: #82969c; margin: 0 5px }
+h1,h2,h3 { line-height: 1.12; text-wrap: balance }
+h1 { font-size: clamp(2.25rem,4vw,3.48rem); letter-spacing: -.054em; margin: .14em 0 }
+.intro p:last-child { font-size: 1.14rem; color: var(--muted) }
+#sections { border-bottom: 1px solid var(--line); gap: clamp(22px,3.2vw,48px); margin-bottom: 25px; scroll-margin: 5px }
+#sections a { padding: 11px 1px 13px; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; line-height: 1.5 }
+#sections a:hover,#sections a[aria-current] { text-decoration: none; color: var(--sea); border-color: var(--sea) }
+#progress { padding: 2px 6px; background: #dceee8; color: #176457; border-radius: 5px; margin-left: 3px }
+#workspace { display: flex; flex-direction: column; gap: 30px }
+#workbench { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(335px,1fr); gap: clamp(30px,4vw,60px); align-items: start }
+.player { background: #08273b; border-radius: 15px; color: #f5ffff; overflow: hidden; box-shadow: 0 4px 10px #14344214 }
+.display { position: relative }
+.monitor { position: absolute; top: 0; width: 100%; padding: 13px 21px; color: #e2f9f7; pointer-events: none; background: linear-gradient(#112b3d99, transparent); font-weight: 500 }
+#name { font: 600 .93rem 'Segoe UI',Arial,sans-serif; display: flex; gap: 9px; align-items: center }
+#name::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #75ebd1 }
+#stage { display: block; width: 100%; height: auto }
+#stage text { font-family: 'Segoe UI', Arial, sans-serif }
+.seek { gap: 18px; padding: 0 21px; white-space: nowrap; color: #dbf5f5; font-weight: 500 }
+#scrub { flex: 1; width: 100%; min-width: 0; appearance: none; -webkit-appearance: none; margin: 0; height: 32px; background: linear-gradient(to right,#65e2c1 var(--pos),#426477 var(--pos)) left center/100% 4px no-repeat }
+#scrub::-webkit-slider-thumb { -webkit-appearance: none; background: #8ff2d9; width: 15px; height: 15px; border-radius: 50% }
+#scrub::-moz-range-thumb { background: #8ff2d9; border: 0; width: 15px; height: 15px; border-radius: 50% }
+.buttons { gap: 15px; padding: 8px 20px 19px; font-size: .95rem }
+.buttons button { padding: 0 10px; height: 42px; border-radius: 7px; gap: 8px; justify-content: center }
+.buttons button:hover { background: #25485a }
+.buttons svg { width: 17px; height: 17px }
+#play { background: #80efd0; color: #093545; min-width: 107px }
+#play:hover { background: #a3f9e0 }
+.buttons label { font-size: .87rem; color: #c8dbde; margin-left: auto }
+#speed { border: 1px solid #678291; padding: 5px; border-radius: 6px; height: 38px; color: #0b3144; background: #e3f2ee }
+#prompt:focus { outline: none }
+#prompt { padding-top: clamp(4px,1vw,17px) }
+#prompt h2 { font-size: clamp(1.86rem,2.55vw,2.45rem); letter-spacing: -.045em; margin: 8px 0 13px }
+#prompt p:not(.label),#reading p,#resources p { color: #354d60; line-height: 1.56; font-size: 1.045rem; text-wrap: pretty }
+fieldset { border: 0; min-width: 0; margin-top: 19px }
+legend { color: var(--muted); letter-spacing: .06em; font-size: .75rem; margin-bottom: 9px }
+.moments { gap: 9px; margin: 0 0 18px }
+p + .moments { margin-top: 19px }
+.moments button,.option { font-size: .96rem; padding: 9px 15px; border-radius: 7px; border: 1px solid #b6cbc9; background: #fff; min-height: 44px }
+.moments button[aria-pressed=true],.moments button:hover,.option:hover,.option:has(:checked) { border-color: var(--sea); color: #005e55; background: #ddf3ec }
+.moments button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--sea) }
+.moments button { font-variant-numeric: tabular-nums }
+details { margin: 17px 0 }
+summary { padding: 5px 0; line-height: 1.45; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::before { content: '+'; display: inline-block; font: bold 1.15rem var(--mono); margin-right: .52em }
+details[open] summary::before { content: '−' }
+details p { margin-top: 9px }
+.next { display: inline-block; color: white; background: #006e65; padding: 11px 20px; border-radius: 7px; font-size: 1rem }
+.next:hover { text-decoration: none; background: #075450 }
+#experiments h2 { font-size: 1.4rem; margin-bottom: 14px; letter-spacing: -.032em }
+#choices { gap: 12px }
+#choices a { flex: 1; border: 1px solid var(--line); background: #fff; padding: 11px 13px; line-height: 1.15; display: flex; align-items: center; border-radius: 9px; color: var(--ink); gap: 12px; font-size: .97rem }
+#choices a:hover,#choices a[aria-current] { border-color: var(--sea); background: #e1f2ed; text-decoration: none }
+#choices a[aria-current] { box-shadow: inset 0 0 0 1px var(--sea) }
+#choices svg { width: 42px; flex-shrink: 0 }
+#choices a.done::after { content: '✓'; margin-left: auto; font-weight: bold; color: var(--sea) }
+.working #experiments { order: -1 }
+.working #choose { display: none }
+.working #prompt { padding-top: 0 }
+.working #prompt h2 { font-size: clamp(1.63rem,2.2vw,2rem) }
+.option { cursor: pointer; margin-bottom: 7px; display: flex; align-items: center; gap: 10px; line-height: 1.25; font-weight: 500 }
+input[type=radio] { accent-color: var(--sea); width: 17px; height: 17px; flex-shrink: 0; margin: 0 }
+#feedback:not(:empty) { padding: 11px 14px; border-left: 3px solid; font-size: .96rem; margin-top: 5px }
+.retry { background: #ffeedc; color: #873d14 }
+.right { color: #085849; background: #dff3eb }
+#feedback + .next,.readout + p + .next,.link { margin-top: 14px }
+#reading { border-block: 1px solid var(--line); margin: 34px 0 0; padding: 30px 0 }
+#reading h2 { font-size: clamp(1.65rem,2.5vw,2.12rem); letter-spacing: -.04em; margin-bottom: 18px }
+h3 { font-size: 1.19rem; letter-spacing: -.026em; margin-bottom: 9px }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; margin: 23px 0 }
+#reading p,#resources p { max-width: 79ch; margin-bottom: 12px }
+#reading > :last-child { margin-bottom: 0 }
+#resources { margin: 12px 0 }
+code { font: .94em/1.65 var(--mono); overflow-wrap: anywhere }
+.readout,pre { color: #c6f7ea; padding: 14px 19px; margin: 18px 0; border-radius: 8px; background: #0d3449; white-space: pre-wrap; overflow-wrap: anywhere }
+.readout code { display: block }
+blockquote { color: #174b4d; font-size: 1.34rem; letter-spacing: -.02em; border-left: 4px solid #00766d; padding-left: 20px; margin: 24px 0; max-width: 62ch }
+footer { gap: 7px 24px; padding: 19px 0 27px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); flex-wrap: wrap }
+footer span:last-child { margin-left: auto }
+@media(max-width:1060px) {
+  .wrap { width: 92% }
+  #choices { gap: 7px }
+  #choices a { padding: 10px 8px; font-size: .88rem; gap: 5px }
+  #choices svg { width: 30px }
+  .buttons { gap: 6px }
+  .buttons label { font-size: 0 }
+  .buttons button { padding: 0 6px }
+  #play { min-width: 90px }
+}
+@media(min-width:571px) and (max-width:1060px) {
+  .working .monitor { position: static; padding: 9px 15px 2px; background: #15495b }
+}
+@media(max-width:840px) {
+  .wrap { width: min(92%,680px) }
+  #workbench,.columns { grid-template-columns: minmax(0,1fr); gap: 21px }
+  #prompt { padding-top: 0 }
+  #choices { display: grid; grid-template-columns: repeat(3,1fr) }
+  #choices a { gap: 8px }
+  footer span:last-child { margin-left: 0 }
+}
+@media(max-width:570px) {
+  header nav { height: 55px }
+  .brand { gap: 8px; font-size: 1.04rem }
+  .brand svg { width: 30px }
+  .back { font-size: .8rem }
+  .intro { margin: 19px 0 10px }
+  h1 { font-size: 2rem; margin: .21em 0 }
+  .intro p:last-child { font-size: .96rem }
+  .label { font-size: .7rem }
+  #sections { justify-content: space-between; gap: 4px; margin-bottom: 16px }
+  #sections a { font-size: clamp(.72rem,3.45vw,.9rem); padding: 10px 0 }
+  #progress { font-size: .71rem; padding: 2px; margin-left: 1px }
+  #workspace { gap: 21px }
+  #choices { display: flex; flex-wrap: wrap; gap: 6px }
+  #choices a { flex: 1 0 auto; padding: 9px 6px; gap: 5px; font-size: .81rem; justify-content: center }
+  #choices svg { width: 24px }
+  #choices a.done::after { margin: 0 }
+  #stage text { font-size: 25px }
+  .player { border-radius: 10px }
+  .monitor { position: static; padding: 10px 13px 5px; background: #15495b; font-size: .7rem }
+  #name { font-size: .83rem }
+  .buttons { padding: 2px 9px 10px; gap: 3px; font-size: .85rem }
+  .buttons button { gap: 4px }
+  .buttons svg { width: 13px; height: 13px }
+  #play { min-width: 78px }
+  .seek { gap: 9px; font-size: .71rem; padding: 0 11px }
+  #speed { font-size: .8rem; padding: 1px }
+  #prompt h2 { font-size: 1.7rem }
+  #prompt p:not(.label),#reading p,#resources p { font-size: .99rem }
+  .moments button { flex: 1; padding: 8px; font-size: .89rem }
+  #reading { margin-top: 24px; padding: 24px 0 }
+  pre { font-size: .85rem; padding: 13px }
+}
+@media(max-width:359px) {
+  #progress,#step svg,#reset svg { display: none }
+  .buttons button { font-size: .76rem }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Course">
+    <a class="brand" href="https://netxpert.ch/rxjs-deep-dive-course-gpt/">
+      <svg width="40" height="32" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+        <path d="M4 8h32M4 24h32" stroke="#00766d" stroke-width="3"/>
+        <path d="M4 24C20 24 19 8 36 8" stroke="#e4583f" stroke-width="3"/>
+        <g fill="#112740"><circle cx="4" cy="8" r="4"/><circle cx="36" cy="8" r="4"/><circle cx="4" cy="24" r="4"/><circle cx="36" cy="24" r="4"/></g>
+      </svg>
+      RxJS Deep Dive
+    </a>
+    <a class="back" href="https://netxpert.ch/rxjs-deep-dive-course-gpt/">← Course home</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <p class="label">Functional programming <span> / </span> CF-25</p>
+    <h1>Pict and RxJS as functional DSLs</h1>
+    <p>Compose a picture, then let a sequence of moments bring it to life.</p>
+  </div>
+  <nav id="sections" aria-label="Lesson sections">
+    <a href="#lesson">Lesson</a>
+    <a href="#worksheet">Worksheet <span id="progress" aria-label="Correct predictions">0/5</span></a>
+    <a href="#rxjs">Inside RxJS</a>
+    <a href="#assignment">Assignment</a>
+  </nav>
+  <noscript>Enable JavaScript to play the experiments or <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/lessons/pict-and-rxjs.md">read the lesson and worksheet</a>.</noscript>
+  <div id="workspace">
+    <div id="workbench">
+      <section class="player" aria-label="Animation player">
+        <div class="display">
+          <div class="monitor"><span id="name">Reversal</span><span id="epoch">Epoch 1 / 2</span></div>
+          <svg id="stage" viewBox="-410 -210 820 420" role="img" aria-labelledby="description">
+            <title id="description">Orange and green fish in separate tanks</title>
+            <defs>
+              <linearGradient id="sea" x2="0%" y2="100%">
+                <stop stop-color="#15495b"/><stop offset=".52" stop-color="#105064"/><stop offset="1" stop-color="#092b43"/>
+              </linearGradient>
+              <radialGradient id="glow" cy="-10%" r="95%">
+                <stop stop-color="#47dfce" stop-opacity=".39"/><stop offset="1" stop-color="#40b4bd" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="light" x2="0%" y2="100%">
+                <stop stop-color="#86fff2" stop-opacity=".105"/><stop offset="1" stop-color="#96eaea" stop-opacity="0"/>
+              </linearGradient>
+              <g id="weed">
+                <path d="M0 6Q-30 -36 -45 -121Q-5 -110 0 6M2 6Q-17 -80 22 -169Q39 -120 2 6M6 6Q32 -93 63 -89Q54 -31 6 6"/>
+              </g>
+              <g id="bubbles" stroke-width="1.7" stroke="#b5f9ee" fill="none">
+                <circle r="10"/><circle cx="16" cy="-41" r="5"/><circle cx="-10" cy="-66" r="3"/>
+                <path d="M-6 0a6 6 0 0 1 5 -6" stroke-linecap="round"/>
+              </g>
+            </defs>
+            <rect x="-410" y="-210" width="820" height="420" fill="url(#sea)"/>
+            <rect x="-410" y="-210" width="820" height="420" fill="url(#glow)"/>
+            <path d="M-265 -210h56l-180 400h-100zM-192 -210h14l-144 393h-70zM-145 -210h106l-52 385h-180zM68 -210h45l89 379h-96zM165 -210h15l163 384h-65zM196 -210h39l253 383H349z" fill="url(#light)"/>
+            <path d="M-410 105C-250 65 -231 267 54 157S286 161 410 94V210H-410Z" fill="#0e4055" opacity=".64"/>
+            <g fill="#216476"><use href="#weed" transform="translate(-400 202) rotate(-11) scale(1.13)"/><use href="#weed" transform="translate(393 205) rotate(13) scale(-1.15 1.24)"/></g>
+            <path d="M-410 144C-230 90 -50 272 185 172Q329 119 410 151V210H-410Z" fill="#0b3046"/>
+            <g fill="#0e6b70"><use href="#weed" transform="translate(-367 216) rotate(9) scale(.77)"/><use href="#weed" transform="translate(378 218) rotate(-12) scale(-.76 .92)"/></g>
+            <path d="M-410 164C-280 140 -151 230 28 192S273 203 410 162V210H-410Z" fill="#08273b"/>
+            <g fill="#18525c"><use href="#weed" transform="translate(311 213) rotate(-24) scale(-.44 .47)"/><use href="#weed" transform="translate(-309 212) rotate(18) scale(.51)"/></g>
+            <g opacity=".32"><use href="#bubbles" transform="translate(-349 16)"/><use href="#bubbles" transform="translate(326 -42) scale(-.83 .83)"/><use href="#bubbles" transform="translate(363 24) scale(.43)"/><use href="#bubbles" transform="translate(-310 -71) scale(.48)"/></g>
+            <g id="drawing"></g>
+          </svg>
+          <div class="seek">
+            <input type="range" min="0" max="10000" step="1" value="2500" id="scrub" aria-label="Animation time">
+            <span id="time"></span>
+          </div>
+        </div>
+        <div class="buttons">
+          <button id="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M4 2L16 9 4 16Z"/></svg><span id="playText">Play</span></button>
+          <button id="step" title="Play one epoch"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M2 2L12 9 2 16ZM13 2h2v14h-2Z"/></svg>Step</button>
+          <button id="reset" title="Return to the beginning"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6a7 7 0 1 1-.5 7M3 2v5h5"/></svg>Reset</button>
+          <label for="speed">Speed</label>
+          <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </div>
+      </section>
+      <section id="prompt" tabindex="-1" aria-labelledby="question"></section>
+    </div>
+    <section id="experiments" aria-labelledby="choose">
+      <h2 id="choose">Five experiments</h2>
+      <nav id="choices" aria-label="Choose an experiment">
+        <a href="#replacement">Replacement</a>
+        <a href="#reversal">Reversal</a>
+        <a href="#magic-move">Magic Move</a>
+        <a href="#recursion">Recursion</a>
+        <a href="#evaluation">Evaluation</a>
+      </nav>
+    </section>
+  </div>
+  <section id="reading"></section>
+  <details id="resources">
+    <summary>References and lesson materials</summary>
+    <p>A school of fish is itself a picture. Can a group of operators become an operator? <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/lessons/rxjs-as-a-dsl.md">Continue the comparison at the ticket desk ↗</a></p>
+    <p>Oliver Flatt’s <a href="https://www.youtube.com/watch?v=TyJv8ewUVvM&amp;t=301s">talk on composing pictures</a> and the <a href="https://doi.org/10.1145/3828692">ICFP paper by Oliver Flatt, Robert Bruce Findler and Matthew Flatt</a> explain the design of <a href="https://docs.racket-lang.org/rhombus-pict/index.html">Rhombus Pict</a>.</p>
+    <p>The lab adapts selected Pict ideas to TypeScript. The <a href="https://github.com/oflatt/pict-demo/blob/bb7c15631f0e71a3001b8ce44354669fb09f90d5/magic_move.rhm">paper example</a> finds shared pictures. Our moving connector follows explicit keys, as in the <a href="https://github.com/oflatt/codemetaltalk2026/blob/ad9903e09cce2f588d1f9606d3688909c9afbb50/slidehelpers/magicmove.rhm">Code Metal presentation</a>.</p>
+    <p><a href="https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/pict-and-rxjs.md">Illustrated book chapter</a> · <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/lessons/pict-and-rxjs.md">Teaching notes</a> · <a href="https://github.com/hansschenker/rxjs-animations/tree/a12b86d8b08d2a7234e986f52e2e301e206b9f1f">Animation Lab source and tests</a> · <a href="https://netxpert.ch/rxjs-cse-glossary/statements.html#statement-228">Statement 228</a></p>
+  </details>
+</main>
+<footer class="wrap">
+  <span>Hans Schenker · Author and teaching direction</span>
+  <span>ChatGPT (OpenAI) · AI co-author</span>
+  <span>RxJS 7.8.2</span>
+</footer>
+<script>(()=>{var ut=function(e,t){return ut=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(r,o){r.__proto__=o}||function(r,o){for(var n in o)Object.prototype.hasOwnProperty.call(o,n)&&(r[n]=o[n])},ut(e,t)};function j(e,t){if(typeof t!="function"&&t!==null)throw new TypeError("Class extends value "+String(t)+" is not a constructor or null");ut(e,t);function r(){this.constructor=e}e.prototype=t===null?Object.create(t):(r.prototype=t.prototype,new r)}function Dt(e,t,r,o){function n(i){return i instanceof r?i:new r(function(a){a(i)})}return new(r||(r=Promise))(function(i,a){function s(f){try{u(o.next(f))}catch(d){a(d)}}function c(f){try{u(o.throw(f))}catch(d){a(d)}}function u(f){f.done?i(f.value):n(f.value).then(s,c)}u((o=o.apply(e,t||[])).next())})}function Le(e,t){var r={label:0,sent:function(){if(i[0]&1)throw i[1];return i[1]},trys:[],ops:[]},o,n,i,a=Object.create((typeof Iterator=="function"?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),typeof Symbol=="function"&&(a[Symbol.iterator]=function(){return this}),a;function s(u){return function(f){return c([u,f])}}function c(u){if(o)throw new TypeError("Generator is already executing.");for(;a&&(a=0,u[0]&&(r=0)),r;)try{if(o=1,n&&(i=u[0]&2?n.return:u[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,u[1])).done)return i;switch(n=0,i&&(u=[u[0]&2,i.value]),u[0]){case 0:case 1:i=u;break;case 4:return r.label++,{value:u[1],done:!1};case 5:r.label++,n=u[1],u=[0];continue;case 7:u=r.ops.pop(),r.trys.pop();continue;default:if(i=r.trys,!(i=i.length>0&&i[i.length-1])&&(u[0]===6||u[0]===2)){r=0;continue}if(u[0]===3&&(!i||u[1]>i[0]&&u[1]<i[3])){r.label=u[1];break}if(u[0]===6&&r.label<i[1]){r.label=i[1],i=u;break}if(i&&r.label<i[2]){r.label=i[2],r.ops.push(u);break}i[2]&&r.ops.pop(),r.trys.pop();continue}u=t.call(e,r)}catch(f){u=[6,f],n=0}finally{o=i=0}if(u[0]&5)throw u[1];return{value:u[0]?u[1]:void 0,done:!0}}}function N(e){var t=typeof Symbol=="function"&&Symbol.iterator,r=t&&e[t],o=0;if(r)return r.call(e);if(e&&typeof e.length=="number")return{next:function(){return e&&o>=e.length&&(e=void 0),{value:e&&e[o++],done:!e}}};throw new TypeError(t?"Object is not iterable.":"Symbol.iterator is not defined.")}function E(e,t){var r=typeof Symbol=="function"&&e[Symbol.iterator];if(!r)return e;var o=r.call(e),n,i=[],a;try{for(;(t===void 0||t-- >0)&&!(n=o.next()).done;)i.push(n.value)}catch(s){a={error:s}}finally{try{n&&!n.done&&(r=o.return)&&r.call(o)}finally{if(a)throw a.error}}return i}function P(e,t,r){if(r||arguments.length===2)for(var o=0,n=t.length,i;o<n;o++)(i||!(o in t))&&(i||(i=Array.prototype.slice.call(t,0,o)),i[o]=t[o]);return e.concat(i||Array.prototype.slice.call(t))}function G(e){return this instanceof G?(this.v=e,this):new G(e)}function qt(e,t,r){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var o=r.apply(e,t||[]),n,i=[];return n=Object.create((typeof AsyncIterator=="function"?AsyncIterator:Object).prototype),s("next"),s("throw"),s("return",a),n[Symbol.asyncIterator]=function(){return this},n;function a(p){return function(m){return Promise.resolve(m).then(p,d)}}function s(p,m){o[p]&&(n[p]=function(h){return new Promise(function($,C){i.push([p,h,$,C])>1||c(p,h)})},m&&(n[p]=m(n[p])))}function c(p,m){try{u(o[p](m))}catch(h){b(i[0][3],h)}}function u(p){p.value instanceof G?Promise.resolve(p.value.v).then(f,d):b(i[0][2],p)}function f(p){c("next",p)}function d(p){c("throw",p)}function b(p,m){p(m),i.shift(),i.length&&c(i[0][0],i[0][1])}}function Ut(e){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var t=e[Symbol.asyncIterator],r;return t?t.call(e):(e=typeof N=="function"?N(e):e[Symbol.iterator](),r={},o("next"),o("throw"),o("return"),r[Symbol.asyncIterator]=function(){return this},r);function o(i){r[i]=e[i]&&function(a){return new Promise(function(s,c){a=e[i](a),n(s,c,a.done,a.value)})}}function n(i,a,s,c){Promise.resolve(c).then(function(u){i({value:u,done:s})},a)}}function l(e){return typeof e=="function"}function We(e){var t=function(o){Error.call(o),o.stack=new Error().stack},r=e(t);return r.prototype=Object.create(Error.prototype),r.prototype.constructor=r,r}var De=We(function(e){return function(r){e(this),this.message=r?r.length+` errors occurred during unsubscription:
+`+r.map(function(o,n){return n+1+") "+o.toString()}).join(`
+  `):"",this.name="UnsubscriptionError",this.errors=r}});function Se(e,t){if(e){var r=e.indexOf(t);0<=r&&e.splice(r,1)}}var Q=function(){function e(t){this.initialTeardown=t,this.closed=!1,this._parentage=null,this._finalizers=null}return e.prototype.unsubscribe=function(){var t,r,o,n,i;if(!this.closed){this.closed=!0;var a=this._parentage;if(a)if(this._parentage=null,Array.isArray(a))try{for(var s=N(a),c=s.next();!c.done;c=s.next()){var u=c.value;u.remove(this)}}catch(h){t={error:h}}finally{try{c&&!c.done&&(r=s.return)&&r.call(s)}finally{if(t)throw t.error}}else a.remove(this);var f=this.initialTeardown;if(l(f))try{f()}catch(h){i=h instanceof De?h.errors:[h]}var d=this._finalizers;if(d){this._finalizers=null;try{for(var b=N(d),p=b.next();!p.done;p=b.next()){var m=p.value;try{Nt(m)}catch(h){i=i??[],h instanceof De?i=P(P([],E(i)),E(h.errors)):i.push(h)}}}catch(h){o={error:h}}finally{try{p&&!p.done&&(n=b.return)&&n.call(b)}finally{if(o)throw o.error}}}if(i)throw new De(i)}},e.prototype.add=function(t){var r;if(t&&t!==this)if(this.closed)Nt(t);else{if(t instanceof e){if(t.closed||t._hasParent(this))return;t._addParent(this)}(this._finalizers=(r=this._finalizers)!==null&&r!==void 0?r:[]).push(t)}},e.prototype._hasParent=function(t){var r=this._parentage;return r===t||Array.isArray(r)&&r.includes(t)},e.prototype._addParent=function(t){var r=this._parentage;this._parentage=Array.isArray(r)?(r.push(t),r):r?[r,t]:t},e.prototype._removeParent=function(t){var r=this._parentage;r===t?this._parentage=null:Array.isArray(r)&&Se(r,t)},e.prototype.remove=function(t){var r=this._finalizers;r&&Se(r,t),t instanceof e&&t._removeParent(this)},e.EMPTY=function(){var t=new e;return t.closed=!0,t}(),e}();var ft=Q.EMPTY;function qe(e){return e instanceof Q||e&&"closed"in e&&l(e.remove)&&l(e.add)&&l(e.unsubscribe)}function Nt(e){l(e)?e():e.unsubscribe()}var I={onUnhandledError:null,onStoppedNotification:null,Promise:void 0,useDeprecatedSynchronousErrorHandling:!1,useDeprecatedNextContext:!1};var se={setTimeout:function(e,t){for(var r=[],o=2;o<arguments.length;o++)r[o-2]=arguments[o];var n=se.delegate;return n?.setTimeout?n.setTimeout.apply(n,P([e,t],E(r))):setTimeout.apply(void 0,P([e,t],E(r)))},clearTimeout:function(e){var t=se.delegate;return(t?.clearTimeout||clearTimeout)(e)},delegate:void 0};function Ue(e){se.setTimeout(function(){var t=I.onUnhandledError;if(t)t(e);else throw e})}function pt(){}var Ht=function(){return lt("C",void 0,void 0)}();function Bt(e){return lt("E",void 0,e)}function Jt(e){return lt("N",e,void 0)}function lt(e,t,r){return{kind:e,value:t,error:r}}var V=null;function ce(e){if(I.useDeprecatedSynchronousErrorHandling){var t=!V;if(t&&(V={errorThrown:!1,error:null}),e(),t){var r=V,o=r.errorThrown,n=r.error;if(V=null,o)throw n}}else e()}function Qt(e){I.useDeprecatedSynchronousErrorHandling&&V&&(V.errorThrown=!0,V.error=e)}var Ee=function(e){j(t,e);function t(r){var o=e.call(this)||this;return o.isStopped=!1,r?(o.destination=r,qe(r)&&r.add(o)):o.destination=Dr,o}return t.create=function(r,o,n){return new K(r,o,n)},t.prototype.next=function(r){this.isStopped?ht(Jt(r),this):this._next(r)},t.prototype.error=function(r){this.isStopped?ht(Bt(r),this):(this.isStopped=!0,this._error(r))},t.prototype.complete=function(){this.isStopped?ht(Ht,this):(this.isStopped=!0,this._complete())},t.prototype.unsubscribe=function(){this.closed||(this.isStopped=!0,e.prototype.unsubscribe.call(this),this.destination=null)},t.prototype._next=function(r){this.destination.next(r)},t.prototype._error=function(r){try{this.destination.error(r)}finally{this.unsubscribe()}},t.prototype._complete=function(){try{this.destination.complete()}finally{this.unsubscribe()}},t}(Q);var jr=Function.prototype.bind;function mt(e,t){return jr.call(e,t)}var Lr=function(){function e(t){this.partialObserver=t}return e.prototype.next=function(t){var r=this.partialObserver;if(r.next)try{r.next(t)}catch(o){Ne(o)}},e.prototype.error=function(t){var r=this.partialObserver;if(r.error)try{r.error(t)}catch(o){Ne(o)}else Ne(t)},e.prototype.complete=function(){var t=this.partialObserver;if(t.complete)try{t.complete()}catch(r){Ne(r)}},e}(),K=function(e){j(t,e);function t(r,o,n){var i=e.call(this)||this,a;if(l(r)||!r)a={next:r??void 0,error:o??void 0,complete:n??void 0};else{var s;i&&I.useDeprecatedNextContext?(s=Object.create(r),s.unsubscribe=function(){return i.unsubscribe()},a={next:r.next&&mt(r.next,s),error:r.error&&mt(r.error,s),complete:r.complete&&mt(r.complete,s)}):a=r}return i.destination=new Lr(a),i}return t}(Ee);function Ne(e){I.useDeprecatedSynchronousErrorHandling?Qt(e):Ue(e)}function Wr(e){throw e}function ht(e,t){var r=I.onStoppedNotification;r&&se.setTimeout(function(){return r(e,t)})}var Dr={closed:!0,next:pt,error:Wr,complete:pt};var ue=function(){return typeof Symbol=="function"&&Symbol.observable||"@@observable"}();function fe(e){return e}function Yt(e){return e.length===0?fe:e.length===1?e[0]:function(r){return e.reduce(function(o,n){return n(o)},r)}}var y=function(){function e(t){t&&(this._subscribe=t)}return e.prototype.lift=function(t){var r=new e;return r.source=this,r.operator=t,r},e.prototype.subscribe=function(t,r,o){var n=this,i=Ur(t)?t:new K(t,r,o);return ce(function(){var a=n,s=a.operator,c=a.source;i.add(s?s.call(i,c):c?n._subscribe(i):n._trySubscribe(i))}),i},e.prototype._trySubscribe=function(t){try{return this._subscribe(t)}catch(r){t.error(r)}},e.prototype.forEach=function(t,r){var o=this;return r=Zt(r),new r(function(n,i){var a=new K({next:function(s){try{t(s)}catch(c){i(c),a.unsubscribe()}},error:i,complete:n});o.subscribe(a)})},e.prototype._subscribe=function(t){var r;return(r=this.source)===null||r===void 0?void 0:r.subscribe(t)},e.prototype[ue]=function(){return this},e.prototype.pipe=function(){for(var t=[],r=0;r<arguments.length;r++)t[r]=arguments[r];return Yt(t)(this)},e.prototype.toPromise=function(t){var r=this;return t=Zt(t),new t(function(o,n){var i;r.subscribe(function(a){return i=a},function(a){return n(a)},function(){return o(i)})})},e.create=function(t){return new e(t)},e}();function Zt(e){var t;return(t=e??I.Promise)!==null&&t!==void 0?t:Promise}function qr(e){return e&&l(e.next)&&l(e.error)&&l(e.complete)}function Ur(e){return e&&e instanceof Ee||qr(e)&&qe(e)}function Nr(e){return l(e?.lift)}function w(e){return function(t){if(Nr(t))return t.lift(function(r){try{return e(r,this)}catch(o){this.error(o)}});throw new TypeError("Unable to lift unknown Observable type")}}function k(e,t,r,o,n){return new Hr(e,t,r,o,n)}var Hr=function(e){j(t,e);function t(r,o,n,i,a,s){var c=e.call(this,r)||this;return c.onFinalize=a,c.shouldUnsubscribe=s,c._next=o?function(u){try{o(u)}catch(f){r.error(f)}}:e.prototype._next,c._error=i?function(u){try{i(u)}catch(f){r.error(f)}finally{this.unsubscribe()}}:e.prototype._error,c._complete=n?function(){try{n()}catch(u){r.error(u)}finally{this.unsubscribe()}}:e.prototype._complete,c}return t.prototype.unsubscribe=function(){var r;if(!this.shouldUnsubscribe||this.shouldUnsubscribe()){var o=this.closed;e.prototype.unsubscribe.call(this),!o&&((r=this.onFinalize)===null||r===void 0||r.call(this))}},t}(Ee);var dt={now:function(){return(dt.delegate||performance).now()},delegate:void 0};var pe={schedule:function(e){var t=requestAnimationFrame,r=cancelAnimationFrame,o=pe.delegate;o&&(t=o.requestAnimationFrame,r=o.cancelAnimationFrame);var n=t(function(i){r=void 0,e(i)});return new Q(function(){return r?.(n)})},requestAnimationFrame:function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];var r=pe.delegate;return(r?.requestAnimationFrame||requestAnimationFrame).apply(void 0,P([],E(e)))},cancelAnimationFrame:function(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];var r=pe.delegate;return(r?.cancelAnimationFrame||cancelAnimationFrame).apply(void 0,P([],E(e)))},delegate:void 0};function bt(e){return e?zt(e):Br}function zt(e){return new y(function(t){var r=e||dt,o=r.now(),n=0,i=function(){t.closed||(n=pe.requestAnimationFrame(function(a){n=0;var s=r.now();t.next({timestamp:e?s:a,elapsed:s-o}),i()}))};return i(),function(){n&&pe.cancelAnimationFrame(n)}})}var Br=zt();var Gt=We(function(e){return function(){e(this),this.name="ObjectUnsubscribedError",this.message="object unsubscribed"}});var Y=function(e){j(t,e);function t(){var r=e.call(this)||this;return r.closed=!1,r.currentObservers=null,r.observers=[],r.isStopped=!1,r.hasError=!1,r.thrownError=null,r}return t.prototype.lift=function(r){var o=new Vt(this,this);return o.operator=r,o},t.prototype._throwIfClosed=function(){if(this.closed)throw new Gt},t.prototype.next=function(r){var o=this;ce(function(){var n,i;if(o._throwIfClosed(),!o.isStopped){o.currentObservers||(o.currentObservers=Array.from(o.observers));try{for(var a=N(o.currentObservers),s=a.next();!s.done;s=a.next()){var c=s.value;c.next(r)}}catch(u){n={error:u}}finally{try{s&&!s.done&&(i=a.return)&&i.call(a)}finally{if(n)throw n.error}}}})},t.prototype.error=function(r){var o=this;ce(function(){if(o._throwIfClosed(),!o.isStopped){o.hasError=o.isStopped=!0,o.thrownError=r;for(var n=o.observers;n.length;)n.shift().error(r)}})},t.prototype.complete=function(){var r=this;ce(function(){if(r._throwIfClosed(),!r.isStopped){r.isStopped=!0;for(var o=r.observers;o.length;)o.shift().complete()}})},t.prototype.unsubscribe=function(){this.isStopped=this.closed=!0,this.observers=this.currentObservers=null},Object.defineProperty(t.prototype,"observed",{get:function(){var r;return((r=this.observers)===null||r===void 0?void 0:r.length)>0},enumerable:!1,configurable:!0}),t.prototype._trySubscribe=function(r){return this._throwIfClosed(),e.prototype._trySubscribe.call(this,r)},t.prototype._subscribe=function(r){return this._throwIfClosed(),this._checkFinalizedStatuses(r),this._innerSubscribe(r)},t.prototype._innerSubscribe=function(r){var o=this,n=this,i=n.hasError,a=n.isStopped,s=n.observers;return i||a?ft:(this.currentObservers=null,s.push(r),new Q(function(){o.currentObservers=null,Se(s,r)}))},t.prototype._checkFinalizedStatuses=function(r){var o=this,n=o.hasError,i=o.thrownError,a=o.isStopped;n?r.error(i):a&&r.complete()},t.prototype.asObservable=function(){var r=new y;return r.source=this,r},t.create=function(r,o){return new Vt(r,o)},t}(y);var Vt=function(e){j(t,e);function t(r,o){var n=e.call(this)||this;return n.destination=r,n.source=o,n}return t.prototype.next=function(r){var o,n;(n=(o=this.destination)===null||o===void 0?void 0:o.next)===null||n===void 0||n.call(o,r)},t.prototype.error=function(r){var o,n;(n=(o=this.destination)===null||o===void 0?void 0:o.error)===null||n===void 0||n.call(o,r)},t.prototype.complete=function(){var r,o;(o=(r=this.destination)===null||r===void 0?void 0:r.complete)===null||o===void 0||o.call(r)},t.prototype._subscribe=function(r){var o,n;return(n=(o=this.source)===null||o===void 0?void 0:o.subscribe(r))!==null&&n!==void 0?n:ft},t}(Y);var vt={now:function(){return(vt.delegate||Date).now()},delegate:void 0};var Kt=function(e){j(t,e);function t(r,o,n){r===void 0&&(r=1/0),o===void 0&&(o=1/0),n===void 0&&(n=vt);var i=e.call(this)||this;return i._bufferSize=r,i._windowTime=o,i._timestampProvider=n,i._buffer=[],i._infiniteTimeWindow=!0,i._infiniteTimeWindow=o===1/0,i._bufferSize=Math.max(1,r),i._windowTime=Math.max(1,o),i}return t.prototype.next=function(r){var o=this,n=o.isStopped,i=o._buffer,a=o._infiniteTimeWindow,s=o._timestampProvider,c=o._windowTime;n||(i.push(r),!a&&i.push(s.now()+c)),this._trimBuffer(),e.prototype.next.call(this,r)},t.prototype._subscribe=function(r){this._throwIfClosed(),this._trimBuffer();for(var o=this._innerSubscribe(r),n=this,i=n._infiniteTimeWindow,a=n._buffer,s=a.slice(),c=0;c<s.length&&!r.closed;c+=i?1:2)r.next(s[c]);return this._checkFinalizedStatuses(r),o},t.prototype._trimBuffer=function(){var r=this,o=r._bufferSize,n=r._timestampProvider,i=r._buffer,a=r._infiniteTimeWindow,s=(a?1:2)*o;if(o<1/0&&s<i.length&&i.splice(0,i.length-s),!a){for(var c=n.now(),u=0,f=1;f<i.length&&i[f]<=c;f+=2)u=f;u&&i.splice(0,u+1)}},t}(Y);var Xt=new y(function(e){return e.complete()});function er(e){return e&&l(e.schedule)}function tr(e){return e[e.length-1]}function Z(e){return er(tr(e))?e.pop():void 0}function rr(e,t){return typeof tr(e)=="number"?e.pop():t}var le=function(e){return e&&typeof e.length=="number"&&typeof e!="function"};function He(e){return l(e?.then)}function Be(e){return l(e[ue])}function Je(e){return Symbol.asyncIterator&&l(e?.[Symbol.asyncIterator])}function Qe(e){return new TypeError("You provided "+(e!==null&&typeof e=="object"?"an invalid object":"'"+e+"'")+" where a stream was expected. You can provide an Observable, Promise, ReadableStream, Array, AsyncIterable, or Iterable.")}function Jr(){return typeof Symbol!="function"||!Symbol.iterator?"@@iterator":Symbol.iterator}var Ye=Jr();function Ze(e){return l(e?.[Ye])}function ze(e){return qt(this,arguments,function(){var r,o,n,i;return Le(this,function(a){switch(a.label){case 0:r=e.getReader(),a.label=1;case 1:a.trys.push([1,,9,10]),a.label=2;case 2:return[4,G(r.read())];case 3:return o=a.sent(),n=o.value,i=o.done,i?[4,G(void 0)]:[3,5];case 4:return[2,a.sent()];case 5:return[4,G(n)];case 6:return[4,a.sent()];case 7:return a.sent(),[3,2];case 8:return[3,10];case 9:return r.releaseLock(),[7];case 10:return[2]}})})}function Ge(e){return l(e?.getReader)}function x(e){if(e instanceof y)return e;if(e!=null){if(Be(e))return Qr(e);if(le(e))return Yr(e);if(He(e))return Zr(e);if(Je(e))return or(e);if(Ze(e))return zr(e);if(Ge(e))return Gr(e)}throw Qe(e)}function Qr(e){return new y(function(t){var r=e[ue]();if(l(r.subscribe))return r.subscribe(t);throw new TypeError("Provided object does not correctly implement Symbol.observable")})}function Yr(e){return new y(function(t){for(var r=0;r<e.length&&!t.closed;r++)t.next(e[r]);t.complete()})}function Zr(e){return new y(function(t){e.then(function(r){t.closed||(t.next(r),t.complete())},function(r){return t.error(r)}).then(null,Ue)})}function zr(e){return new y(function(t){var r,o;try{for(var n=N(e),i=n.next();!i.done;i=n.next()){var a=i.value;if(t.next(a),t.closed)return}}catch(s){r={error:s}}finally{try{i&&!i.done&&(o=n.return)&&o.call(n)}finally{if(r)throw r.error}}t.complete()})}function or(e){return new y(function(t){Vr(e,t).catch(function(r){return t.error(r)})})}function Gr(e){return or(ze(e))}function Vr(e,t){var r,o,n,i;return Dt(this,void 0,void 0,function(){var a,s;return Le(this,function(c){switch(c.label){case 0:c.trys.push([0,5,6,11]),r=Ut(e),c.label=1;case 1:return[4,r.next()];case 2:if(o=c.sent(),!!o.done)return[3,4];if(a=o.value,t.next(a),t.closed)return[2];c.label=3;case 3:return[3,1];case 4:return[3,11];case 5:return s=c.sent(),n={error:s},[3,11];case 6:return c.trys.push([6,,9,10]),o&&!o.done&&(i=r.return)?[4,i.call(r)]:[3,8];case 7:c.sent(),c.label=8;case 8:return[3,10];case 9:if(n)throw n.error;return[7];case 10:return[7];case 11:return t.complete(),[2]}})})}function A(e,t,r,o,n){o===void 0&&(o=0),n===void 0&&(n=!1);var i=t.schedule(function(){r(),n?e.add(this.schedule(null,o)):this.unsubscribe()},o);if(e.add(i),!n)return i}function Ve(e,t){return t===void 0&&(t=0),w(function(r,o){r.subscribe(k(o,function(n){return A(o,e,function(){return o.next(n)},t)},function(){return A(o,e,function(){return o.complete()},t)},function(n){return A(o,e,function(){return o.error(n)},t)}))})}function Ke(e,t){return t===void 0&&(t=0),w(function(r,o){o.add(e.schedule(function(){return r.subscribe(o)},t))})}function nr(e,t){return x(e).pipe(Ke(t),Ve(t))}function ir(e,t){return x(e).pipe(Ke(t),Ve(t))}function ar(e,t){return new y(function(r){var o=0;return t.schedule(function(){o===e.length?r.complete():(r.next(e[o++]),r.closed||this.schedule())})})}function sr(e,t){return new y(function(r){var o;return A(r,t,function(){o=e[Ye](),A(r,t,function(){var n,i,a;try{n=o.next(),i=n.value,a=n.done}catch(s){r.error(s);return}a?r.complete():r.next(i)},0,!0)}),function(){return l(o?.return)&&o.return()}})}function Xe(e,t){if(!e)throw new Error("Iterable cannot be null");return new y(function(r){A(r,t,function(){var o=e[Symbol.asyncIterator]();A(r,t,function(){o.next().then(function(n){n.done?r.complete():r.next(n.value)})},0,!0)})})}function cr(e,t){return Xe(ze(e),t)}function ur(e,t){if(e!=null){if(Be(e))return nr(e,t);if(le(e))return ar(e,t);if(He(e))return ir(e,t);if(Je(e))return Xe(e,t);if(Ze(e))return sr(e,t);if(Ge(e))return cr(e,t)}throw Qe(e)}function me(e,t){return t?ur(e,t):x(e)}function yt(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];var r=Z(e);return me(e,r)}function S(e,t){return w(function(r,o){var n=0;r.subscribe(k(o,function(i){o.next(e.call(t,i,n++))}))})}var Kr=Array.isArray;function Xr(e,t){return Kr(t)?e.apply(void 0,P([],E(t))):e(t)}function fr(e){return S(function(t){return Xr(e,t)})}function pr(e,t,r,o,n,i,a,s){var c=[],u=0,f=0,d=!1,b=function(){d&&!c.length&&!u&&t.complete()},p=function(h){return u<o?m(h):c.push(h)},m=function(h){i&&t.next(h),u++;var $=!1;x(r(h,f++)).subscribe(k(t,function(C){n?.(C),i?p(C):t.next(C)},function(){$=!0},void 0,function(){if($)try{u--;for(var C=function(){var ae=c.shift();a?A(t,a,function(){return m(ae)}):m(ae)};c.length&&u<o;)C();b()}catch(ae){t.error(ae)}}))};return e.subscribe(k(t,p,function(){d=!0,b()})),function(){s?.()}}function _e(e,t,r){return r===void 0&&(r=1/0),l(t)?_e(function(o,n){return S(function(i,a){return t(o,i,n,a)})(x(e(o,n)))},r):(typeof t=="number"&&(r=t),w(function(o,n){return pr(o,n,e,r)}))}function et(e){return e===void 0&&(e=1/0),_e(fe,e)}function lr(){return et(1)}function xt(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];return lr()(me(e,Z(e)))}function gt(e){return new y(function(t){x(e()).subscribe(t)})}var eo=["addListener","removeListener"],to=["addEventListener","removeEventListener"],ro=["on","off"];function M(e,t,r,o){if(l(r)&&(o=r,r=void 0),o)return M(e,t,r).pipe(fr(o));var n=E(io(e)?to.map(function(s){return function(c){return e[s](t,c,r)}}):oo(e)?eo.map(mr(e,t)):no(e)?ro.map(mr(e,t)):[],2),i=n[0],a=n[1];if(!i&&le(e))return _e(function(s){return M(s,t,r)})(x(e));if(!i)throw new TypeError("Invalid event target");return new y(function(s){var c=function(){for(var u=[],f=0;f<arguments.length;f++)u[f]=arguments[f];return s.next(1<u.length?u:u[0])};return i(c),function(){return a(c)}})}function mr(e,t){return function(r){return function(o){return e[r](t,o)}}}function oo(e){return l(e.addListener)&&l(e.removeListener)}function no(e){return l(e.on)&&l(e.off)}function io(e){return l(e.addEventListener)&&l(e.removeEventListener)}function wt(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];var r=Z(e),o=rr(e,1/0),n=e;return n.length?n.length===1?x(n[0]):et(o)(me(n,r)):Xt}function St(e,t){return t===void 0&&(t=fe),e=e??ao,w(function(r,o){var n,i=!0;r.subscribe(k(o,function(a){var s=t(a);(i||!e(n,s))&&(i=!1,n=s,o.next(a))}))})}function ao(e,t){return e===t}function hr(e){e===void 0&&(e={});var t=e.connector,r=t===void 0?function(){return new Y}:t,o=e.resetOnError,n=o===void 0?!0:o,i=e.resetOnComplete,a=i===void 0?!0:i,s=e.resetOnRefCountZero,c=s===void 0?!0:s;return function(u){var f,d,b,p=0,m=!1,h=!1,$=function(){d?.unsubscribe(),d=void 0},C=function(){$(),f=b=void 0,m=h=!1},ae=function(){var we=f;C(),we?.unsubscribe()};return w(function(we,Wt){p++,!h&&!m&&$();var Re=b=b??r();Wt.add(function(){p--,p===0&&!h&&!m&&(d=Et(ae,c))}),Re.subscribe(Wt),!f&&p>0&&(f=new K({next:function(je){return Re.next(je)},error:function(je){h=!0,$(),d=Et(C,n,je),Re.error(je)},complete:function(){m=!0,$(),d=Et(C,a),Re.complete()}}),x(we).subscribe(f))})(u)}}function Et(e,t){for(var r=[],o=2;o<arguments.length;o++)r[o-2]=arguments[o];if(t===!0){e();return}if(t!==!1){var n=new K({next:function(){n.unsubscribe(),e()}});return x(t.apply(void 0,P([],E(r)))).subscribe(n)}}function _t(e,t,r){var o,n,i,a,s=!1;return e&&typeof e=="object"?(o=e.bufferSize,a=o===void 0?1/0:o,n=e.windowTime,t=n===void 0?1/0:n,i=e.refCount,s=i===void 0?!1:i,r=e.scheduler):a=e??1/0,hr({connector:function(){return new Kt(a,t,r)},resetOnError:!0,resetOnComplete:!1,resetOnRefCountZero:s})}function kt(){for(var e=[],t=0;t<arguments.length;t++)e[t]=arguments[t];var r=Z(e);return w(function(o,n){(r?xt(e,o,r):xt(e,o)).subscribe(n)})}function Tt(e,t){return w(function(r,o){var n=null,i=0,a=!1,s=function(){return a&&!n&&o.complete()};r.subscribe(k(o,function(c){n?.unsubscribe();var u=0,f=i++;x(e(c,f)).subscribe(n=k(o,function(d){return o.next(t?t(c,d,f,u++):d)},function(){n=null,s()}))},function(){a=!0,s()}))})}function Pt(e,t){return t===void 0&&(t=!1),w(function(r,o){var n=0;r.subscribe(k(o,function(i){var a=e(i,n++);(a||t)&&o.next(i),!a&&o.complete()}))})}var tt=({cue:e,extents:t,speed:r,mode:o},n)=>{if(o==="stop")return{epoch:e.epoch,n:e.n,running:!1};let i=o==="step"?e.epoch:t.length-1,a=e.n*t[e.epoch]+n*r;for(let s=e.epoch;s<=i;s++){let c=t[s];if(a<c)return{epoch:s,n:a/c,running:!0};a-=c}return{epoch:i,n:1,running:!1}},so=()=>bt().pipe(S(({elapsed:e})=>e)),dr=(e,t=so)=>e.pipe(Tt(r=>{let o=tt(r,0);return o.running?gt(t).pipe(S(n=>tt(r,n)),kt(o),St((n,i)=>n.epoch===i.epoch&&n.n===i.n&&n.running===i.running),Pt(n=>n.running,!0)):yt(o)}),_t({bufferSize:1,refCount:!0}));var g={epoch:0,n:0},rt=e=>({epoch:e.extents.length-1,n:1}),co=e=>Math.min(1,Math.max(0,e)),L=(e,t,r)=>e+r*(t-e),he=e=>e*e*(3-2*e);function X(e,t,r){if(!t.length||t.some(i=>i<0||!Number.isFinite(i)))throw new RangeError("Expected at least one finite, nonnegative extent");let o=i=>{if(!Number.isInteger(i.epoch)||i.epoch<0||i.epoch>=t.length||!Number.isFinite(i.n)||i.n<0||i.n>1)throw new RangeError("Invalid cue");return r(i)},n={name:e,extents:[...t],at:o,deps:[],rebuild:()=>n};return n}var uo=(e,t)=>X(e,[0],()=>t),F=(e,t,r,o)=>uo(e,{w:t,h:r,parts:[{svg:o,x:0,y:0,scale:1,angle:0,opacity:1}]}),ee=(e,t)=>X("animate",[e],({n:r})=>t(r));function W(e,t,r){let o=[...t],{extents:n,at:i}=r(o);return{name:e,extents:n,at:i,deps:o,rebuild:a=>W(e,a,r)}}function H(e,t,r){let o=new Map([[t,r]]),n=i=>{let a=o.get(i);if(a)return a;let s=i.deps.map(n),c=s.some((u,f)=>u!==i.deps[f])?i.rebuild(s):i;return o.set(i,c),c};return n(e)}function T(e,t,r){if(!t.length)throw new RangeError("A layout needs a picture");return W(e,t,o=>{let n=Math.max(...o.map(a=>a.extents.length)),i=Array.from({length:n},(a,s)=>Math.max(...o.map(c=>c.extents[s]??0)));return X(e,i,({epoch:a,n:s})=>r(o.map(c=>{if(a>=c.extents.length)return c.at(rt(c));let u=i[a],f=c.extents[a],d=f===0?1:co((u*s-(u-f)/2)/f);return c.at({epoch:a,n:d})})))})}var ke=(e,t,r)=>e.parts.map(o=>({...o,x:o.x+t,y:o.y+r}));function br(e,t,r){let o=e.reduce((s,c)=>s+c[r],0)+(e.length-1)*t,n=Math.max(...e.map(s=>r==="w"?s.h:s.w)),i=-o/2,a=e.flatMap(s=>{let c=i+s[r]/2;return i+=s[r]+t,r==="w"?ke(s,c,0):ke(s,0,c)});return r==="w"?{w:o,h:n,parts:a}:{w:n,h:o,parts:a}}var D=(e,...t)=>T("beside",t,r=>br(r,e,"w")),Te=(e,...t)=>T("stack",t,r=>br(r,e,"h")),ot=(...e)=>T("overlay",e,t=>({w:Math.max(...t.map(r=>r.w)),h:Math.max(...t.map(r=>r.h)),parts:t.flatMap(r=>r.parts)}));function At(e,t){let r=t*Math.PI/180,o=Math.cos(r),n=Math.sin(r);return{w:Math.abs(o)*e.w+Math.abs(n)*e.h,h:Math.abs(n)*e.w+Math.abs(o)*e.h,parts:e.parts.map(i=>({...i,x:o*i.x-n*i.y,y:n*i.x+o*i.y,angle:i.angle+t}))}}var Mt=(e,t)=>T("rotate",[e],([r])=>At(r,t)),Pe=(e,t)=>({w:e.w*t,h:e.h*t,parts:e.parts.map(r=>({...r,x:r.x*t,y:r.y*t,scale:r.scale*t}))}),vr=(e,t)=>T("scale",[e],([r])=>Pe(r,t)),Oe=(...e)=>W("sequence",e,t=>X("sequence",t.flatMap(r=>r.extents),({epoch:r,n:o})=>{for(let n of t){if(r<n.extents.length)return n.at({epoch:r,n:o});r-=n.extents.length}throw new RangeError("Invalid epoch")})),fo=e=>W("reverse",[e],([t])=>X("reverse",[...t.extents].reverse(),({epoch:r,n:o})=>t.at({epoch:t.extents.length-1-r,n:1-o}))),de=e=>Oe(e,fo(e)),te=e=>e.parts.map(t=>`<g opacity="${t.opacity}" transform="translate(${t.x} ${t.y}) rotate(${t.angle}) scale(${t.scale})">${t.svg}</g>`).join(""),Ae=(e,t)=>T("keyed",[t],([r])=>({w:r.w,h:r.h,parts:[{key:e,svg:te(r),x:0,y:0,angle:0,scale:1,opacity:1}]}));function Ot(e){let t=new Map;for(let r of e.parts){if(!r.key||t.has(r.key))throw new Error("Magic Move needs a unique key per group");t.set(r.key,r)}return t}var Ft=(e,t)=>Ot(e).get(t);function $t(e,t,r){return W("magicMove",[e,t],([o,n])=>{let i=o.at(rt(o)),a=n.at(g),s=Ot(i),c=Ot(a),u=[...new Set([...s.keys(),...c.keys()])];return ee(r,f=>{if(f===0)return i;if(f===1)return a;let d=u.flatMap(b=>{let p=s.get(b),m=c.get(b);if(!p&&m)return[{...m,opacity:m.opacity*f}];if(!m&&p)return[{...p,opacity:p.opacity*(1-f)}];if(!p||!m)throw new Error("Missing key");let h={key:b,x:L(p.x,m.x,f),y:L(p.y,m.y,f),scale:L(p.scale,m.scale,f),angle:L(p.angle,m.angle,f),opacity:L(p.opacity,m.opacity,f)},$=p.svg===m.svg?p.svg:`<g opacity="${1-f}">${p.svg}</g><g opacity="${f}">${m.svg}</g>`;return[{...h,svg:$}]});return{w:L(i.w,a.w,f),h:L(i.h,a.h,f),parts:d}})})}var B="#ff865f",re="#51d9b6",Ct="#ffd568",xr="#6cc7ff";function q(e=B){let t=F("tail",144,64,`<path fill="${e}" d="M-72 -31 Q-42 -18 -28 0 Q-42 18 -72 31 L-62 0Z"/>`),r=F("body",144,72,`<ellipse cx="15" rx="57" ry="36" fill="${e}"/>
+     <path d="M-8 -33Q-29 0 -8 33M10 -35Q-10 0 10 35" fill="none" stroke="#062e42" stroke-opacity=".23" stroke-width="9"/>
+     <path d="M-22 -17Q-4 -35 25 -29" fill="none" stroke="white" stroke-opacity=".36" stroke-width="4" stroke-linecap="round"/>
+     <path d="M10 3Q-2 3 -15 20 Q8 25 16 10Z" fill="#103b4b" opacity=".34"/>`),o=F("face",144,72,`<circle cx="46" cy="-8" r="10" fill="#fffaf0"/><circle cx="49" cy="-8" r="5.8" fill="#102e41"/>
+     <path d="M49 12 Q56 18 61 11" stroke="#102e41" stroke-linecap="round" stroke-width="3" fill="none"/>`);return ot(t,r,o)}function It(){let e=Array.from({length:32},(o,n)=>`<path fill="${n%2?"#fcaa68":"#ff8463"}" transform="rotate(${n*11.25})"
+      d="M-8 -40 L-1 ${n%2?-82:-96} Q0 ${n%2?-86:-100} 1 ${n%2?-82:-96} L8 -40Z"/>`).join(""),t=Array.from({length:18},(o,n)=>`<circle transform="rotate(${20*n})" cy="-45" r="3" fill="#ffbc83"/>`).join(""),r=o=>`<circle cx="${o}" cy="-6" r="10" fill="#fffaec"/>
+     <circle cx="${o+2}" cy="-7" r="5.5" fill="#0d3449"/>`;return F("urchin",196,196,`${e}<circle r="55" fill="#fa715b"/>${t}
+      ${r(-16)}${r(16)}<path d="M-9 14 Q0 25 9 14" stroke-width="4" fill="none"
+      stroke-linecap="round" stroke="#10364a"/>`)}function po(e,t){let r=-e/2,o=-t/2;return F("glass",e,t,`<rect x="${r}" y="${o}" width="${e}" height="${t}" rx="15" fill="#59d6de" fill-opacity=".15" stroke="#99f0e2" stroke-width="2.4"/>
+    <path d="M${r+2} ${o+20} q${e/4} -7 ${e/2} 0 t${e/2-4} 0 V${t/2-14} q0 12 -12 12 H${r+14} q-12 0 -12 -12Z" fill="#47dad4" fill-opacity=".15"/>
+    <path d="M${r+11} ${o+38}v-18q0 -9 9 -9h13" stroke="white" stroke-opacity=".68" stroke-width="4" stroke-linecap="round" fill="none"/>`).at(g)}var yr=20,gr=(e,t=e)=>{let r=po(t.w+2*yr,t.h+2*yr);return{...r,parts:[...r.parts,...e.parts]}};function lo(e){let t=e.at(g);return T("tankOnce",[e],([r])=>gr(r,t))}var oe=e=>T("tank",[e],([t])=>gr(t));function be(e,t){return W("spin",[e],([r])=>ee(t,o=>At(r.at(g),360*o)))}function nt(e,t,r){return r===0?e:r===1?t:{w:L(e.w,t.w,r),h:L(e.h,t.h,r),parts:[...e.parts.map(o=>({...o,opacity:o.opacity*(1-r)})),...t.parts.map(o=>({...o,opacity:o.opacity*r}))]}}function wr(){let e=q(),t=lo(e),r=oe(e),o=It(),n=W("change occupant",[e,o],([i,a])=>ee(2400,s=>{let c=he(Math.min(1,s*3)),u=.42+.58*he(Math.min(1,Math.max(0,(s-.22)/.68)));return nt(i.at(g),Pe(a.at(g),u),c)}));return{original:e,newAnimal:o,fixed:t,adaptive:r,left:H(t,e,n),right:H(r,e,n)}}var _=(e,t,r,o=20,n="#c8eeeb",i="sans-serif")=>`<text text-anchor="middle" x="${t}" y="${r}" font-size="${o}" font-weight="500" font-family="${i}" fill="${n}">${e}</text>`,ye=(e,t,r)=>`<g transform="translate(${t} ${r})">${te(e)}</g>`,Me=e=>F("stage",820,420,e).at(g),Sr=e=>Math.round(e.w)+" \xD7 "+Math.round(e.h);function mo(){let{left:e,right:t}=wr(),r=T("compare",[e,t],([o,n])=>Me(_("Measured once",-190,-151,23)+_("Rebuilt from the occupant",190,-151,23)+ye(o,-190,0)+ye(n,190,0)+_(Sr(o),-190,164,21,"#ffd29b","monospace")+_(Sr(n),190,164,21,"#89f4d1","monospace")));return{title:"Replacement",question:"Will the urchin fit?",explanation:"Both tanks start with the same fish. The left one keeps its first measurements. The right one measures the new occupant on every frame. Watch the spines as the urchin grows.",code:`const fixed = tankOnce(fish)
+const live  = tank(fish)
+
+replace(fixed, fish, change)
+replace(live, fish, change)`,stages:["Grow the urchin"],seconds:530,scene:r,initial:rt(r)}}function ho(){let e=de(be(q(B),2e3)),t=de(be(q(re),1e3)),r=D(118,oe(e),oe(t)),o=T("reverse demo",[r],([n])=>Me(_("2 seconds",-158,-145,23)+_("1 second",158,-145,23)+ye(n,0,0)+_("The shorter spin waits half a second at each end.",0,155,20)));return{title:"Reversal",question:"Which fish turns first?",explanation:"The longer spin sets the pace. The green fish shares the middle second. Press Step once to play forward, wait as long as you like, then press it again to reverse both fish.",code:`const a = spin(red, 2000)
+const b = spin(green, 1000)
+
+beside(118,
+  tank(playThenReverse(a)),
+  tank(playThenReverse(b))
+)`,stages:["Forward","Reverse"],seconds:378,scene:o}}function bo(){let e=(f,d,b)=>vr(Ae(f,q(d)),b),t=e("A",B,1.05),r=e("B",Ct,.55),o=e("C","#fb97a7",.63),n=e("D",re,.95),i=e("E",xr,.58),a=e("F","#bba6ff",.46),s=D(35,t,Te(28,r,o),n,Te(28,i,a)),c=D(19,t,n,r,o,i,a),u=Te(48,D(125,t,n),D(70,r,o,i,a));return{schools:s,leaders:c,arc:u}}function Er(e,t){return W("swim",[e],([r])=>X("swim",r.extents,o=>{let n=r.at(o),i=4*o.n*(1-o.n);return{...n,parts:n.parts.map(a=>({...a,y:a.y+(t[a.key]??0)*i}))}}))}function vo(){let{schools:e,leaders:t,arc:r}=bo(),o=Oe(Er($t(e,t,2300),{D:-98,B:8,C:63,E:-27,F:28}),Er($t(t,r,2100),{D:-54,B:34,C:21,E:12,F:6})),n=T("follow",[o],([i])=>{let a=Ft(i,"A"),s=Ft(i,"D"),c=f=>`${f.x},${f.y}`,u=`<path d="M${c(a)} Q0 -171 ${c(s)}" fill="none" stroke="#a0ded5"
+      stroke-dasharray="5 9" stroke-width="2"/>`;return Me(u+ye(i,0,0)+_("Follow the two leaders",0,-154,23)+_("A  \xB7  orange",-122,160,20,"#ffae92")+_("D  \xB7  green",122,160,20,"#70efcc"))});return{title:"Magic Move",question:"Where did each fish go?",explanation:"Describe three layouts. Each fish keeps its key as it moves. The dashed line finds the two leaders in the current frame and follows them, even when the school changes shape.",code:`const move = magicMove(
+  schools, row, 2300
+)
+
+swim(move, offsets)
+find(frame, "D")`,stages:["Leaders first","Two rows"],seconds:648,scene:n}}function yo(){let e=q(Ct),t=o=>Te(12,o,D(16,o,o)),r=[e];for(let o=0;o<4;++o)r.push(H(r[o],e,t(e)));return r}function xo(){let e=yo(),t=n=>Pe(n,Math.min(650/n.w,279/n.h,2.1)),r=e.map(n=>t(n.at(g))),o=r.slice(1).map((n,i)=>ee(1400,a=>{let s=he(Math.min(1,a*1.25));return Me(_("One shape, three copies",0,-167,23)+ye(nt(r[i],n,s),0,0)+_("3"+["\u2070","\xB9","\xB2","\xB3","\u2074"][i+ +(s>=.5)]+"  =  "+3**(i+ +(s>=.5))+" fish",0,172,22,"#ffd568"))}));return{title:"Recursion",question:"How many fish after four steps?",explanation:"Replace each occurrence of the original fish with a group of three. The group reuses the same fish. One replacement rule can reach every copy at the next step.",code:`const tri = p => stack(12,
+  p, beside(16, p, p)
+)
+
+reef = replace(reef, fish,
+  tri(fish)
+)`,stages:["3 fish","9 fish","27 fish","81 fish"],seconds:686,scene:Oe(...o)}}var ve=e=>F(e,e.length*14,42,_(e,0,8,23,"#d8f4f4","monospace")),_r=(e,...t)=>D(5,ve(e+"("),...t.flatMap((r,o)=>o?[ve(","),r]:[r]),ve(")"));function go(){let e=ve("ellipse()"),t=ve("triangle()"),r=F("body",112,62,`<ellipse rx="56" ry="31" fill="${B}"/>`),o=F("tail",62,42,`<path d="M0 -21 L31 21 H-31Z" fill="${B}"/>`),n=Mt(o,90),i=(b,p)=>T("join",[b,p],([m,h])=>({w:m.w+h.w-8,h:Math.max(m.h,h.h),parts:[...ke(h,-(m.w-8)/2,0),...ke(m,(h.w-8)/2,0)]})),a=_r("join",e,_r("rotate",t,ve("90\xB0"))),s=H(a,e,r),c=H(s,t,o),u=c.deps.find(b=>b.name==="beside"),f=H(c,u,n),d=i(r,n);return[{before:a,target:e,after:s,label:"Draw the body"},{before:s,target:t,after:c,label:"Draw the tail"},{before:c,target:u,after:f,label:"Rotate the tail"},{before:f,target:f,after:d,label:"Join the shapes"}]}function wo(){let t=go().map(({before:r,target:o,after:n,label:i},a)=>{let s=o.at(g);return ee(1700,c=>{let u=5*Math.sin(4*Math.PI*Math.min(1,c/.42)),f=F("focus",s.w,s.h,`<rect x="${-s.w/2-3}" y="${-s.h/2-4}" width="${s.w+6}" height="${s.h+8}" rx="8"
+          fill="#ffdc80" opacity=".18"/>`),d=H(r,o,ot(f,Mt(o,u))),b=he(Math.min(1,Math.max(0,(c-.42)/.45))),p=nt(d.at(g),n.at(g),b);return Me(_(i,0,-147,24)+ye(p,0,0)+_(`Reduction ${a+1} of 4`,0,146,21,"#ffd38a"))})});return{title:"Evaluation",question:"Can we draw a calculation?",explanation:"Each press highlights one expression and replaces it with its picture. The four steps are written down explicitly. This small evaluator can only explain the operations shown here.",code:`join(
+  ellipse(),
+  rotate(triangle(), 90\xB0)
+)
+
+// One step at a time
+replace(expr, target, value)`,stages:["Body","Tail","Rotate","Join"],seconds:703,scene:Oe(...t)}}var z=[mo(),ho(),vo(),xo(),wo()];var v=e=>document.getElementById(e),kr=[...document.querySelectorAll("#sections a")],ne=[...document.querySelectorAll("#choices a")],So=ne.map(e=>e.hash.slice(1)),it=(e,t,r,o=B)=>`<g transform="translate(${e} ${t}) scale(${r})">${te(q(o).at(g))}</g>`,Eo=[`<g transform="translate(23 20) scale(.192)">${te(It().at(g))}</g>`,`<g transform="rotate(-30 23 20)">${it(23,20,.26,re)}</g>`,`<path d="M10 14Q21 39 36 21" fill="none" stroke="#31988e" stroke-width="2" stroke-dasharray="3 2"/>${it(14,12,.17)}${it(33,25,.17,re)}`,[[23,9],[12,25],[34,25]].map(([e,t])=>it(e,t,.145,"#edab2f")).join(""),'<ellipse cx="29" cy="20" rx="15" ry="10" fill="#ff865f"/><path d="M1 11L12 20 1 29Z" fill="#259c95"/>'];ne.forEach((e,t)=>e.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 46 40" aria-hidden="true">${Eo[t]}</svg>`));var Ce=v("prompt"),_o=v("reading"),ct=v("speed"),Fe=v("scrub"),ko=v("play"),To="Pict and RxJS as functional DSLs",Or=D(118,oe(de(be(Ae("orange",q(B)),2e3))),oe(de(be(Ae("green",q(re)),1e3)))),xe=[{title:"Will the urchin fit?",setup:"The fish needs a tank of 184 \xD7 112. Replace it with a 196 \xD7 196 urchin. Leave 20 units of water on every side. How big should the right tank be?",choices:["184 \xD7 112","216 \xD7 216","236 \xD7 236"],answer:2,hint:"Count the water on both the left and the right. Do the same for the height.",result:"The right tank adds 20 on each side, so 196 + 40 gives 236 in both directions. The left tank keeps its first measurements.",try:"Press Play. Watch the spines as the two tanks respond to the new occupant.",principle:"Keep the rule that measured the fish",idea:"An ordinary function can read a picture\u2019s width once and keep the number. When we replace the fish, that number goes stale. Our adaptive tank keeps the picture it depends on and the operation that measures it. Changing the picture runs the operation again."},{title:"Which way will they turn?",setup:"Press Step once. Wait until the fish stop at 2.00 s. What will the next Step do?",choices:["Retrace the first turn","Repeat the forward turn","Skip ahead by the time I waited"],answer:0,hint:"Set the speed to 0.5\xD7. Watch the orange fish just after each press. Does its nose go up or down?",result:"The second step samples the same turn backwards. The fish can retrace it without saving a list of previous frames.",try:"Wait between the two steps. The clock stays at 2.00 s until you advance.",principle:"A step has its own duration",idea:"Pict gives an animated picture a time box. Each presentation step is an epoch. Its extent tells us how long the movement takes. Here the two epochs each take two seconds of animation time. You decide when each starts."},{title:"Where does the line go?",setup:"A dashed line connects the orange and green leaders. Press Step to form one row, then Step again for two. What should the line follow?",choices:["The two original positions","The fish with keys A and D","The two closest neighbours"],answer:1,hint:"Look at the endpoints while the fish are still moving. Do they stay with the same colours?",result:"The line follows A and D. Each new frame gives us the current positions of these two fish, even as their neighbours change.",try:"Move the slider slowly across the middle of each step. Follow one endpoint.",principle:"Identity survives a change of layout",idea:"A key tells us which fish in the first arrangement corresponds to which fish in the next. The line can use their positions in the current picture. We never have to draw a separate route for the line."},{title:"How many fish after four steps?",setup:"Start with one fish. Each step replaces every occurrence of the original motif with three copies. Predict the four counts.",choices:["3, 6, 9, 12","3, 9, 27, 81","1, 3, 9, 27"],answer:1,hint:"The starting fish is already on screen. Each new group has three fish that can all be replaced again.",result:"One becomes three. All three become groups of three. Repeating that rule gives 9, 27 and finally 81.",try:"Press Step four times. Count the triangular groups before counting individual fish.",principle:"One shared picture can occur many times",idea:"Magic Move used a key to locate one visible fish. Recursion uses a shared reference to reach every use of the same picture. Each new triangle still contains the original motif, so the next replacement reaches all its copies."},{title:"What remains to be done?",setup:"Press Step three times, waiting for each step to finish. The ellipse and the rotated triangle are ready. Which operation is left?",choices:["Draw another ellipse","Rotate the triangle again","Join the two shapes"],answer:2,hint:"Look for the outermost name that is still visible in the expression.",result:"The fourth step joins the body and tail. The whole expression has become a picture.",try:"Press the fourth Step to finish. Reset to see the original expression again.",principle:"We can draw a calculation",idea:"Each step highlights one expression and replaces it with the picture it produces. This demonstration has four prepared reductions. A general TypeScript interpreter would also have to discover the next reduction for an arbitrary expression."}],Po=`
+  <p class="label">Opening question</p>
+  <h2 id="question">Which fish is turning faster?</h2>
+  <p>Both started facing right. At one second, both face left. Can a single picture tell you how fast they\u2019re turning?</p>
+  <fieldset><legend>Compare three moments</legend>
+    <div class="moments">${[500,1e3,1500].map(e=>`<button data-seek="${e}">${(e/1e3).toFixed(2)} s</button>`).join("")}</div>
+  </fieldset>
+  <details><summary>Reveal the explanation</summary>
+    <p>At 0.50 s the orange fish points down. The green fish still faces right. By 1.00 s the orange fish has turned another 90\xB0 and the green fish has turned 180\xB0.</p>
+    <p><strong>The green fish turns twice as fast</strong> while both move. It waits half a second on either side of its one-second turn. At 1.50 s it already faces right again.</p>
+  </details>
+  <a class="next" href="#replacement">Start the worksheet \u2192</a>`,Oo=`
+  <h2>How can the same function arrange still and moving fish?</h2>
+  <div class="columns">
+    <div><h3>Pict composes pictures</h3><p>Put two fish side by side and you have another picture. A tank can surround the pair as easily as it surrounds a single fish. When the fish move, we ask each one for its picture at the same moment. The layout can then measure two still pictures.</p></div>
+    <div><h3>RxJS composes reactive computations</h3><p>Turn a sequence of clock readings into a sequence of pictures. The result is another Observable, ready for the next operator. The picture answers \u201CWhat would I see at this moment?\u201D The player decides which moment to ask for next.</p></div>
+  </div>
+  <p>A <strong>domain-specific language</strong> (DSL) gives us words for a particular kind of work. Both languages let us build new words from existing ones. Try the worksheet above to see which rules a picture must keep when we change one part.</p>
+  <details><summary>What does the picture remember?</summary><p>We can write ordinary functions that combine pictures. The Pict authors call this <em>shallow embedding</em>. Pict also remembers enough structure to inspect a composition and rebuild it when an input changes. This is the <em>deep</em> part. In <a href="#replacement">Replacement</a>, the difference is visible at the edge of the glass.</p></details>`,Ao=`
+  <p class="label">Live values</p><h2 id="question">Follow one cue</h2>
+  <p>Move the slider or press Play. One cue tells both fish which moment to show.</p>
+  <div class="readout"><code id="liveCue"></code><code id="liveAngles"></code></div>
+  <p>The player counts epochs from zero. At 1.00 s we are halfway through the first epoch. The screen calls this epoch 1.</p>
+  <a href="#assignment" class="next">Try the assignment \u2192</a>`,Mo=`
+  <h2>Who decides when to draw?</h2>
+  <pre><code>const ticks$ = player(commands$)
+const frames$ = ticks$.pipe(
+  map(cue => scene.at(cue))
+)</code></pre>
+  <p>These two lines describe the computation. When the view connects and you press Play, <code>animationFrames()</code> supplies elapsed browser time. The player turns it into a cue. The picture function turns that cue into a frame.</p>
+  <div class="columns">
+    <div><h3>Which clock keeps running?</h3><p>Press Play, then Pause or choose another experiment. <code>switchMap</code> closes the previous clock Branch on every command. Pict\u2019s <code>switch</code> orders pictures in time. We call that picture operation <code>sequence</code>.</p></div>
+    <div><h3>How many clocks do we need?</h3><p>The drawing and controls observe one clock through <code>shareReplay({ bufferSize: 1, refCount: true })</code>. When the last observer disconnects, the active clock stops.</p></div>
+  </div>
+  <details><summary>Can two fish sharing a clock still get out of sync?</summary>
+    <p>Yes. Suppose separate projections feed <code>combineLatest</code>. When tick 2 reaches the first projection, it can be paired with tick 1 from the second. This player computes the whole picture in one <code>map</code>. Both fish receive exactly the same cue.</p>
+    <p><a href="https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/motion.md#one-picture-one-moment">Trace the two ticks in the book \u2197</a></p>
+  </details>`,Fo=`
+  <p class="label">Playback assignment</p><h2 id="question">One second on your watch</h2>
+  <p>Start at zero. At 1\xD7 and at 0.5\xD7, predict the animation time and both angles after one second of real time. Then sample that exact moment.</p>
+  <div class="moments"><button data-rate="1">1 s at 1\xD7</button><button data-rate=".5">1 s at 0.5\xD7</button></div>
+  <p id="sample" role="status">Choose a speed above to check the pose.</p>
+  <button data-seek="1000" class="link">Seek to 1.00 s of animation time</button>
+  <details><summary>Check both predictions</summary>
+    <p><b>1\xD7</b> gives 1.00 s of animation. Both fish have turned 180\xB0.</p>
+    <p><b>0.5\xD7</b> gives 0.50 s of animation. The orange fish has turned 90\xB0 and the green fish has turned 0\xB0.</p>
+  </details>`,$o=`
+  <h2>Change only the clock</h2>
+  <p>Seek to 1.00 s of animation at either speed. Why do the two pictures agree? The same animation time selects the same picture. At half speed, reaching this moment takes two seconds on your watch.</p>
+  <p>Try the <a href="https://netxpert.ch/rxjs-deep-dive-course-gpt/motion/#redirect">train in the Motion Lab</a>. Which input would you change to slow the demonstration without moving the destination?</p>
+  <details><summary>Check the train example</summary><p>Scale the elapsed time supplied to the train and keep its target fixed. Scale the timing of the other commands consistently, so a redirection still happens at the same point in the journey.</p></details>
+  <blockquote>Pict is a DSL for composing pictures. RxJS is a DSL for composing reactive computations. Together, they allow us to describe pictures whose composition evolves over time.</blockquote>
+  <a href="#lesson">Return to the lesson \u2191</a>`,Ar="pict-worksheet-v1",ge=xe.map((e,t)=>{try{let r=Number(JSON.parse(sessionStorage.getItem(Ar)??"[]")[t]);if(Number.isInteger(r)&&r>=0&&r<e.choices.length)return r}catch{}return-1}),$e=e=>ge[e]===xe[e].answer;function Mr(){let e=ge.filter((t,r)=>$e(r)).length;v("progress").textContent=`${e}/5`,v("progress").setAttribute("aria-label",`${e} of 5 correct`),ne.forEach((t,r)=>{t.classList.toggle("done",$e(r)),t.setAttribute("aria-label",z[r].title+($e(r)?", correct":""))})}function Co(e){let t=xe[e];return`<p class="label">Experiment 0${e+1} / 05</p>
+    <h2 id="question">${t.title}</h2><p>${t.setup}</p>
+    <fieldset><legend>Make a prediction</legend>
+      ${t.choices.map((r,o)=>`<label class="option"><input name="prediction" type="radio" value="${o}" ${ge[e]===o?"checked":""}>${r}</label>`).join("")}
+    </fieldset>
+    <div id="feedback" role="status"></div>
+    <a class="next" href="${e===4?"#rxjs":ne[e+1].hash}">${e===4?"Inside RxJS":"Next \xB7 "+z[e+1].title} \u2192</a>`}function Fr(e){let t=v("feedback");t.className=$e(e)?"right":"retry",ge[e]<0?t.textContent="":t.textContent=$e(e)?"Correct. "+xe[e].result:"Try again. "+xe[e].hint}function Io(e){let t=xe[e];return`<h2>${t.principle}</h2><p>${t.try}</p>
+    <details><summary>Reveal the observation and the rule</summary><p>${t.result}</p><p>${t.idea}</p></details>
+    <p><a href="https://netxpert.ch/rxjs-animations/${ne[e].hash}">Open ${z[e].title} in the Animation Lab \u2197</a> \xB7 <a href="https://www.youtube.com/watch?v=TyJv8ewUVvM&amp;t=${z[e].seconds}s">Watch this part of the talk \u2197</a></p>`}var $r=new Y,Tr=dr($r),O=-1,R=0,ie=Or,U={...g,running:!1},Rt="stop",jt=e=>e.reduce((t,r)=>t+r,0),Cr=()=>U.epoch===ie.extents.length-1&&U.n===1;function J(e,t){Rt=e,$r.next({mode:Rt,cue:t,speed:Number(ct.value),extents:ie.extents})}var st=(e,t=1)=>tt({mode:"play",cue:g,speed:t,extents:ie.extents},e),Pr=()=>Cr()?g:U.n===1?{epoch:U.epoch+1,n:0}:U,at=e=>(e/1e3).toFixed(2),Ie="";function Ro(e){let{epoch:t,n:r,running:o}=U=e,{extents:n}=ie,i=jt(n.slice(0,t))+r*n[t],a=jt(n),s=at(i)+" / "+at(a)+" s";v("time").textContent=s,v("epoch").textContent=`Epoch ${t+1} / ${n.length}`,Fe.value=String(Math.round(i/a*1e4)),Fe.style.setProperty("--pos",100*i/a+"%"),Fe.setAttribute("aria-valuetext",s),v("playText").textContent=o?"Pause":Cr()?"Replay":"Play",v("playIcon").setAttribute("d",o?"M3 2h4v14H3ZM11 2h4v14h-4Z":"M4 2L16 9 4 16Z");for(let c of Ce.querySelectorAll("[data-seek]"))c.setAttribute("aria-pressed",String(Math.abs(Number(c.dataset.seek)-i)<.5));R===2&&(v("liveCue").textContent=`{ epoch: ${t}, n: ${r.toFixed(3)} }`,v("liveAngles").textContent=Ie),O<0&&(v("description").textContent=Ie+" at "+at(i)+" seconds")}function Ir(e=!1){let t=location.hash.slice(1);O=t==="worksheet"?0:So.indexOf(t),R=O>=0?1:t==="rxjs"?2:t==="assignment"?3:0;let r=R===1;ie=r?z[O].scene:Or;let o=r?z[O].title:"Reversal";document.title=(r?o+" \xB7 ":"")+To+" \xB7 RxJS Deep Dive",v("name").textContent=o,v("description").textContent=r?z[O].question:o,v("drawing").setAttribute("transform",r?"scale(1)":"scale(1.16)"),v("workspace").classList.toggle("working",r),kr.forEach((n,i)=>i===R?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current")),ne.forEach((n,i)=>i===O?n.setAttribute("aria-current","step"):n.removeAttribute("aria-current")),Ce.innerHTML=r?Co(O):R===2?Ao:R===3?Fo:Po,_o.innerHTML=r?Io(O):R===2?Mo:R===3?$o:Oo,r&&Fr(O),ct.value="1",J("stop",R===0||R===2?st(1e3):g),e||((v("sections").getBoundingClientRect().top<0||window.innerWidth<760)&&v("sections").scrollIntoView(),!kr.includes(document.activeElement)&&!ne.includes(document.activeElement)&&Ce.focus({preventScroll:!0}))}function jo(e){ct.value=e;let t=st(1e3,Number(e));J("stop",t);let r=`After 1 s at ${Number(e)}\xD7 \u2192 ${at(Number(e)*1e3)} s of animation. ${Ie}.`;v("sample").textContent=r}var Lo=wt(M(window,"hashchange").pipe(S(()=>()=>Ir())),M(ko,"click").pipe(S(()=>()=>U.running?J("stop",U):J("play",Pr()))),M(v("step"),"click").pipe(S(()=>()=>J("step",Pr()))),M(v("reset"),"click").pipe(S(()=>()=>J("stop",g))),M(Fe,"input").pipe(S(()=>()=>J("stop",st(jt(ie.extents)*Number(Fe.value)/1e4)))),M(ct,"change").pipe(S(()=>()=>{U.running&&J(Rt,U)})),M(Ce,"change").pipe(S(e=>()=>{let t=e.target;if(t.name==="prediction"){ge[O]=Number(t.value);try{sessionStorage.setItem(Ar,JSON.stringify(ge))}catch{}Fr(O),Mr()}})),M(Ce,"click").pipe(S(e=>()=>{let t=e.target.closest("button");t?.dataset.seek&&(J("stop",st(Number(t.dataset.seek))),R===3&&(v("sample").textContent=`At 1.00 s of animation time \u2192 ${Ie}.`)),t?.dataset.rate&&jo(t.dataset.rate)})));function Rr(){let e=Tr.pipe(S(t=>ie.at(t))).subscribe(t=>{if(O<0){let r=o=>Math.round(t.parts.find(n=>n.key===o).angle);Ie=`Orange ${r("orange")}\xB0 \xB7 Green ${r("green")}\xB0`}v("drawing").innerHTML=te(t)});return e.add(Tr.subscribe(Ro)),e.add(Lo.subscribe(t=>t())),Mr(),Ir(!0),e}var Lt=Rr();window.addEventListener("pagehide",()=>Lt.unsubscribe());window.addEventListener("pageshow",e=>{e.persisted&&Lt.closed&&(Lt=Rr())});})();
+</script>
+</body>
+<!--
+Adapted for the course from rxjs-animations a12b86d8b08d2a7234e986f52e2e301e206b9f1f.
+RxJS 7.8.2, bundled and minified. Apache-2.0.
+                               Apache License
+                         Version 2.0, January 2004
+                      http://www.apache.org/licenses/
+
+ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+ 1. Definitions.
+
+    "License" shall mean the terms and conditions for use, reproduction,
+    and distribution as defined by Sections 1 through 9 of this document.
+
+    "Licensor" shall mean the copyright owner or entity authorized by
+    the copyright owner that is granting the License.
+
+    "Legal Entity" shall mean the union of the acting entity and all
+    other entities that control, are controlled by, or are under common
+    control with that entity. For the purposes of this definition,
+    "control" means (i) the power, direct or indirect, to cause the
+    direction or management of such entity, whether by contract or
+    otherwise, or (ii) ownership of fifty percent (50%) or more of the
+    outstanding shares, or (iii) beneficial ownership of such entity.
+
+    "You" (or "Your") shall mean an individual or Legal Entity
+    exercising permissions granted by this License.
+
+    "Source" form shall mean the preferred form for making modifications,
+    including but not limited to software source code, documentation
+    source, and configuration files.
+
+    "Object" form shall mean any form resulting from mechanical
+    transformation or translation of a Source form, including but
+    not limited to compiled object code, generated documentation,
+    and conversions to other media types.
+
+    "Work" shall mean the work of authorship, whether in Source or
+    Object form, made available under the License, as indicated by a
+    copyright notice that is included in or attached to the work
+    (an example is provided in the Appendix below).
+
+    "Derivative Works" shall mean any work, whether in Source or Object
+    form, that is based on (or derived from) the Work and for which the
+    editorial revisions, annotations, elaborations, or other modifications
+    represent, as a whole, an original work of authorship. For the purposes
+    of this License, Derivative Works shall not include works that remain
+    separable from, or merely link (or bind by name) to the interfaces of,
+    the Work and Derivative Works thereof.
+
+    "Contribution" shall mean any work of authorship, including
+    the original version of the Work and any modifications or additions
+    to that Work or Derivative Works thereof, that is intentionally
+    submitted to Licensor for inclusion in the Work by the copyright owner
+    or by an individual or Legal Entity authorized to submit on behalf of
+    the copyright owner. For the purposes of this definition, "submitted"
+    means any form of electronic, verbal, or written communication sent
+    to the Licensor or its representatives, including but not limited to
+    communication on electronic mailing lists, source code control systems,
+    and issue tracking systems that are managed by, or on behalf of, the
+    Licensor for the purpose of discussing and improving the Work, but
+    excluding communication that is conspicuously marked or otherwise
+    designated in writing by the copyright owner as "Not a Contribution."
+
+    "Contributor" shall mean Licensor and any individual or Legal Entity
+    on behalf of whom a Contribution has been received by Licensor and
+    subsequently incorporated within the Work.
+
+ 2. Grant of Copyright License. Subject to the terms and conditions of
+    this License, each Contributor hereby grants to You a perpetual,
+    worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+    copyright license to reproduce, prepare Derivative Works of,
+    publicly display, publicly perform, sublicense, and distribute the
+    Work and such Derivative Works in Source or Object form.
+
+ 3. Grant of Patent License. Subject to the terms and conditions of
+    this License, each Contributor hereby grants to You a perpetual,
+    worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+    (except as stated in this section) patent license to make, have made,
+    use, offer to sell, sell, import, and otherwise transfer the Work,
+    where such license applies only to those patent claims licensable
+    by such Contributor that are necessarily infringed by their
+    Contribution(s) alone or by combination of their Contribution(s)
+    with the Work to which such Contribution(s) was submitted. If You
+    institute patent litigation against any entity (including a
+    cross-claim or counterclaim in a lawsuit) alleging that the Work
+    or a Contribution incorporated within the Work constitutes direct
+    or contributory patent infringement, then any patent licenses
+    granted to You under this License for that Work shall terminate
+    as of the date such litigation is filed.
+
+ 4. Redistribution. You may reproduce and distribute copies of the
+    Work or Derivative Works thereof in any medium, with or without
+    modifications, and in Source or Object form, provided that You
+    meet the following conditions:
+
+    (a) You must give any other recipients of the Work or
+        Derivative Works a copy of this License; and
+
+    (b) You must cause any modified files to carry prominent notices
+        stating that You changed the files; and
+
+    (c) You must retain, in the Source form of any Derivative Works
+        that You distribute, all copyright, patent, trademark, and
+        attribution notices from the Source form of the Work,
+        excluding those notices that do not pertain to any part of
+        the Derivative Works; and
+
+    (d) If the Work includes a "NOTICE" text file as part of its
+        distribution, then any Derivative Works that You distribute must
+        include a readable copy of the attribution notices contained
+        within such NOTICE file, excluding those notices that do not
+        pertain to any part of the Derivative Works, in at least one
+        of the following places: within a NOTICE text file distributed
+        as part of the Derivative Works; within the Source form or
+        documentation, if provided along with the Derivative Works; or,
+        within a display generated by the Derivative Works, if and
+        wherever such third-party notices normally appear. The contents
+        of the NOTICE file are for informational purposes only and
+        do not modify the License. You may add Your own attribution
+        notices within Derivative Works that You distribute, alongside
+        or as an addendum to the NOTICE text from the Work, provided
+        that such additional attribution notices cannot be construed
+        as modifying the License.
+
+    You may add Your own copyright statement to Your modifications and
+    may provide additional or different license terms and conditions
+    for use, reproduction, or distribution of Your modifications, or
+    for any such Derivative Works as a whole, provided Your use,
+    reproduction, and distribution of the Work otherwise complies with
+    the conditions stated in this License.
+
+ 5. Submission of Contributions. Unless You explicitly state otherwise,
+    any Contribution intentionally submitted for inclusion in the Work
+    by You to the Licensor shall be under the terms and conditions of
+    this License, without any additional terms or conditions.
+    Notwithstanding the above, nothing herein shall supersede or modify
+    the terms of any separate license agreement you may have executed
+    with Licensor regarding such Contributions.
+
+ 6. Trademarks. This License does not grant permission to use the trade
+    names, trademarks, service marks, or product names of the Licensor,
+    except as required for reasonable and customary use in describing the
+    origin of the Work and reproducing the content of the NOTICE file.
+
+ 7. Disclaimer of Warranty. Unless required by applicable law or
+    agreed to in writing, Licensor provides the Work (and each
+    Contributor provides its Contributions) on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+    implied, including, without limitation, any warranties or conditions
+    of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+    PARTICULAR PURPOSE. You are solely responsible for determining the
+    appropriateness of using or redistributing the Work and assume any
+    risks associated with Your exercise of permissions under this License.
+
+ 8. Limitation of Liability. In no event and under no legal theory,
+    whether in tort (including negligence), contract, or otherwise,
+    unless required by applicable law (such as deliberate and grossly
+    negligent acts) or agreed to in writing, shall any Contributor be
+    liable to You for damages, including any direct, indirect, special,
+    incidental, or consequential damages of any character arising as a
+    result of this License or out of the use or inability to use the
+    Work (including but not limited to damages for loss of goodwill,
+    work stoppage, computer failure or malfunction, or any and all
+    other commercial damages or losses), even if such Contributor
+    has been advised of the possibility of such damages.
+
+ 9. Accepting Warranty or Additional Liability. While redistributing
+    the Work or Derivative Works thereof, You may choose to offer,
+    and charge a fee for, acceptance of support, warranty, indemnity,
+    or other liability obligations and/or rights consistent with this
+    License. However, in accepting such obligations, You may act only
+    on Your own behalf and on Your sole responsibility, not on behalf
+    of any other Contributor, and only if You agree to indemnify,
+    defend, and hold each Contributor harmless for any liability
+    incurred by, or claims asserted against, such Contributor by reason
+    of your accepting any such warranty or additional liability.
+
+ END OF TERMS AND CONDITIONS
+
+ APPENDIX: How to apply the Apache License to your work.
+
+    To apply the Apache License to your work, attach the following
+    boilerplate notice, with the fields enclosed by brackets "[]"
+    replaced with your own identifying information. (Don't include
+    the brackets!)  The text should be enclosed in the appropriate
+    comment syntax for the file format. We also recommend that a
+    file or class name and description of purpose be included on the
+    same "printed page" as the copyright notice for easier
+    identification within third-party archives.
+
+ Copyright (c) 2015-2018 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ 
+
+tslib 2.8.1
+/******************************************************************************
+Copyright (c) Microsoft Corporation.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+***************************************************************************** */
+
+
+-->
+</html>

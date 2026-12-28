@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c3044">
+  <title>Pict and RxJS as functional DSLs · RxJS Deep Dive</title>
+  <meta name="description" content="Two fish face left. Which turns faster? Follow one clock through five experiments with pictures, RxJS 7.8.2 and an interactive worksheet.">
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Course">
+    <a class="brand" href="https://netxpert.ch/rxjs-deep-dive-course-gpt/">
+      <svg width="40" height="32" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+        <path d="M4 8h32M4 24h32" stroke="#00766d" stroke-width="3"/>
+        <path d="M4 24C20 24 19 8 36 8" stroke="#e4583f" stroke-width="3"/>
+        <g fill="#112740"><circle cx="4" cy="8" r="4"/><circle cx="36" cy="8" r="4"/><circle cx="4" cy="24" r="4"/><circle cx="36" cy="24" r="4"/></g>
+      </svg>
+      RxJS Deep Dive
+    </a>
+    <a class="back" href="https://netxpert.ch/rxjs-deep-dive-course-gpt/">← Course home</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <p class="label">Functional programming <span> / </span> CF-25</p>
+    <h1>Pict and RxJS as functional DSLs</h1>
+    <p>Compose a picture, then let a sequence of moments bring it to life.</p>
+  </div>
+  <nav id="sections" aria-label="Lesson sections">
+    <a href="#lesson">Lesson</a>
+    <a href="#worksheet">Worksheet <span id="progress" aria-label="Correct predictions">0/5</span></a>
+    <a href="#rxjs">Inside RxJS</a>
+    <a href="#assignment">Assignment</a>
+  </nav>
+  <noscript>Enable JavaScript to play the experiments or <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/lessons/pict-and-rxjs.md">read the lesson and worksheet</a>.</noscript>
+  <div id="workspace">
+    <div id="workbench">
+      <section class="player" aria-label="Animation player">
+        <div class="display">
+          <div class="monitor"><span id="name">Reversal</span><span id="epoch">Epoch 1 / 2</span></div>
+          <svg id="stage" viewBox="-410 -210 820 420" role="img" aria-labelledby="description">
+            <title id="description">Orange and green fish in separate tanks</title>
+            <defs>
+              <linearGradient id="sea" x2="0%" y2="100%">
+                <stop stop-color="#15495b"/><stop offset=".52" stop-color="#105064"/><stop offset="1" stop-color="#092b43"/>
+              </linearGradient>
+              <radialGradient id="glow" cy="-10%" r="95%">
+                <stop stop-color="#47dfce" stop-opacity=".39"/><stop offset="1" stop-color="#40b4bd" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="light" x2="0%" y2="100%">
+                <stop stop-color="#86fff2" stop-opacity=".105"/><stop offset="1" stop-color="#96eaea" stop-opacity="0"/>
+              </linearGradient>
+              <g id="weed">
+                <path d="M0 6Q-30 -36 -45 -121Q-5 -110 0 6M2 6Q-17 -80 22 -169Q39 -120 2 6M6 6Q32 -93 63 -89Q54 -31 6 6"/>
+              </g>
+              <g id="bubbles" stroke-width="1.7" stroke="#b5f9ee" fill="none">
+                <circle r="10"/><circle cx="16" cy="-41" r="5"/><circle cx="-10" cy="-66" r="3"/>
+                <path d="M-6 0a6 6 0 0 1 5 -6" stroke-linecap="round"/>
+              </g>
+            </defs>
+            <rect x="-410" y="-210" width="820" height="420" fill="url(#sea)"/>
+            <rect x="-410" y="-210" width="820" height="420" fill="url(#glow)"/>
+            <path d="M-265 -210h56l-180 400h-100zM-192 -210h14l-144 393h-70zM-145 -210h106l-52 385h-180zM68 -210h45l89 379h-96zM165 -210h15l163 384h-65zM196 -210h39l253 383H349z" fill="url(#light)"/>
+            <path d="M-410 105C-250 65 -231 267 54 157S286 161 410 94V210H-410Z" fill="#0e4055" opacity=".64"/>
+            <g fill="#216476"><use href="#weed" transform="translate(-400 202) rotate(-11) scale(1.13)"/><use href="#weed" transform="translate(393 205) rotate(13) scale(-1.15 1.24)"/></g>
+            <path d="M-410 144C-230 90 -50 272 185 172Q329 119 410 151V210H-410Z" fill="#0b3046"/>
+            <g fill="#0e6b70"><use href="#weed" transform="translate(-367 216) rotate(9) scale(.77)"/><use href="#weed" transform="translate(378 218) rotate(-12) scale(-.76 .92)"/></g>
+            <path d="M-410 164C-280 140 -151 230 28 192S273 203 410 162V210H-410Z" fill="#08273b"/>
+            <g fill="#18525c"><use href="#weed" transform="translate(311 213) rotate(-24) scale(-.44 .47)"/><use href="#weed" transform="translate(-309 212) rotate(18) scale(.51)"/></g>
+            <g opacity=".32"><use href="#bubbles" transform="translate(-349 16)"/><use href="#bubbles" transform="translate(326 -42) scale(-.83 .83)"/><use href="#bubbles" transform="translate(363 24) scale(.43)"/><use href="#bubbles" transform="translate(-310 -71) scale(.48)"/></g>
+            <g id="drawing"></g>
+          </svg>
+          <div class="seek">
+            <input type="range" min="0" max="10000" step="1" value="2500" id="scrub" aria-label="Animation time">
+            <span id="time"></span>
+          </div>
+        </div>
+        <div class="buttons">
+          <button id="play"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M4 2L16 9 4 16Z"/></svg><span id="playText">Play</span></button>
+          <button id="step" title="Play one epoch"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M2 2L12 9 2 16ZM13 2h2v14h-2Z"/></svg>Step</button>
+          <button id="reset" title="Return to the beginning"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6a7 7 0 1 1-.5 7M3 2v5h5"/></svg>Reset</button>
+          <label for="speed">Speed</label>
+          <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </div>
+      </section>
+      <section id="prompt" tabindex="-1" aria-labelledby="question"></section>
+    </div>
+    <section id="experiments" aria-labelledby="choose">
+      <h2 id="choose">Five experiments</h2>
+      <nav id="choices" aria-label="Choose an experiment">
+        <a href="#replacement">Replacement</a>
+        <a href="#reversal">Reversal</a>
+        <a href="#magic-move">Magic Move</a>
+        <a href="#recursion">Recursion</a>
+        <a href="#evaluation">Evaluation</a>
+      </nav>
+    </section>
+  </div>
+  <section id="reading"></section>
+  <details id="resources">
+    <summary>References and lesson materials</summary>
+    <p>A school of fish is itself a picture. Can a group of operators become an operator? <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/lessons/rxjs-as-a-dsl.md">Continue the comparison at the ticket desk ↗</a></p>
+    <p>Oliver Flatt’s <a href="https://www.youtube.com/watch?v=TyJv8ewUVvM&amp;t=301s">talk on composing pictures</a> and the <a href="https://doi.org/10.1145/3828692">ICFP paper by Oliver Flatt, Robert Bruce Findler and Matthew Flatt</a> explain the design of <a href="https://docs.racket-lang.org/rhombus-pict/index.html">Rhombus Pict</a>.</p>
+    <p>The lab adapts selected Pict ideas to TypeScript. The <a href="https://github.com/oflatt/pict-demo/blob/bb7c15631f0e71a3001b8ce44354669fb09f90d5/magic_move.rhm">paper example</a> finds shared pictures. Our moving connector follows explicit keys, as in the <a href="https://github.com/oflatt/codemetaltalk2026/blob/ad9903e09cce2f588d1f9606d3688909c9afbb50/slidehelpers/magicmove.rhm">Code Metal presentation</a>.</p>
+    <p><a href="https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/c0e83bec858e3f837bddfebcfa6f42bb961f8276/chapters/pict-and-rxjs.md">Illustrated book chapter</a> · <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/lessons/pict-and-rxjs.md">Teaching notes</a> · <a href="https://github.com/hansschenker/rxjs-animations/tree/a12b86d8b08d2a7234e986f52e2e301e206b9f1f">Animation Lab source and tests</a> · <a href="https://netxpert.ch/rxjs-cse-glossary/statements.html#statement-228">Statement 228</a></p>
+  </details>
+</main>
+<footer class="wrap">
+  <span>Hans Schenker · Author and teaching direction</span>
+  <span>ChatGPT (OpenAI) · AI co-author</span>
+  <span>RxJS 7.8.2</span>
+</footer>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
