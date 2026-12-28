@@ -68,6 +68,8 @@ Use `map` to transform each arrival and `filter` to decide which ones continue. 
 
 **Assignment** · Apply a filter that keeps even indices twice to `[1, 2, 3, 4]`, numbering from zero each time. Compare the result with applying it once. Which value changes position before the second decision?
 
+**Connect the chapters** · In [the ticket desk lab](rxjs-as-a-dsl.md#from-rxjs-to-the-language-of-a-business), use the same transformation to express two business rules. Return after Chapter 5 to explain why normal closing and cancellation give the clerk different results at 70 ms.
+
 ## 3 Concurrency
 
 **Lecture · Can the second lookup finish first?** A report can become an Observable describing its country lookup. We call that sequence a **Branch**. When the next report arrives, which Branches may run together?

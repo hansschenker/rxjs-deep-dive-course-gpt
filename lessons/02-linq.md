@@ -31,4 +31,6 @@ Show demo section 2. Both rows occur at virtual time zero. To reveal the hidden 
 
 For the filter-first version the answer is no. A future entry may qualify. The limit-first version has already completed. A moment of silence and a message saying that there will be no more entries carry different information.
 
+**Put the clock back** · [RxJS as a DSL for composing reactive computations](rxjs-as-a-dsl.md) replays the four edits over time. Give the first three decisions a name. Then ask the clerk and the auditor whether one match is enough to issue a receipt at closing time.
+
 **Practice** · Open [the Operator Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox), select `takeEvenNumbers` and swap its two stages. Ask what is being counted now.

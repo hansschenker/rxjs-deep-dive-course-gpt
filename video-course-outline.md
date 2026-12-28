@@ -106,7 +106,7 @@ Read a workflow from left to right. Find a change that preserves the answer and 
 | **06.2** · When can two maps become one? | Compare `map(double), map(increment)` with `map(x => increment(double(x)))` using pure, value-only functions. | Inputs 1 and 2 give 3 and 5 on both paths. |
 | **06.3** · When does changing the order matter? | Reverse those same two functions. Then write a test that distinguishes the two orders. | Incrementing before doubling gives 4 and 6. One counterexample settles the question. |
 
-[Identity and composition](https://github.com/hansschenker/rxjs-algebra-of-programming/blob/main/chapters/ALG-01.md) · [Transformation worksheet](lessons/principles.md#2-transformation)
+[Identity and composition](https://github.com/hansschenker/rxjs-algebra-of-programming/blob/main/chapters/ALG-01.md) · [Transformation worksheet](lessons/principles.md#2-transformation) · [Two levels of composition](lessons/rxjs-as-a-dsl.md#specification--two-levels-of-composition)
 
 ### Module 07 · One rule for a display and a receipt
 
@@ -268,7 +268,7 @@ Take a small request through the RxJS Construction Engine study. Separate what t
 | **18.2** · Which workflow expresses that rule? | Trace the bounded DoubleNumbers example from structured input to `from(numbers).pipe(map(double), take(5))`. | Before connection the input has not been read. Connecting to 1 through 8 delivers 2, 4, 6, 8, 10. |
 | **18.3** · Could a wrong workflow pass our test? | Compare the candidate with an eager version that doubles all eight numbers before slicing. Count source reads and calls to `double` independently. | Both give five answers. Only the incremental version stops after five reads and five calls. |
 
-[Construction Engine goal](https://github.com/hansschenker/rxjs-cse/blob/main/GOAL.md) · [SO-07 bounded prototype](https://github.com/hansschenker/rxjs-so/blob/main/docs/SO-07.md#5-doublenumbers-vertical-slice) · [Verification demo](https://github.com/hansschenker/rxjs-so/blob/main/scripts/demo-construction.mjs)
+[Write the clerk’s and auditor’s scenarios](lessons/rxjs-as-a-dsl.md#from-rxjs-to-the-language-of-a-business) · [Construction Engine goal](https://github.com/hansschenker/rxjs-cse/blob/main/GOAL.md) · [SO-07 bounded prototype](https://github.com/hansschenker/rxjs-so/blob/main/docs/SO-07.md#5-doublenumbers-vertical-slice) · [Verification demo](https://github.com/hansschenker/rxjs-so/blob/main/scripts/demo-construction.mjs)
 
 The prototype uses a fixed example with independent checks. Constructing a workflow from an unrestricted request remains a research goal. The next module tests a hand-written reference implementation.
 

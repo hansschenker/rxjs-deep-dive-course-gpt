@@ -87,6 +87,8 @@ At either speed, the same **animation time** selects the same picture. At half s
 
 </details>
 
+**Continue the comparison** · A school of fish is itself a picture. What can we build out of operators that can itself be used as an operator? [Explore both levels of composition](rxjs-as-a-dsl.md) and give the ticket desk its own language for receipts.
+
 ## Essential Statement
 
 > **Pict is a DSL for composing pictures.**  
