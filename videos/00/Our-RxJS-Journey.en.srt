@@ -1,0 +1,223 @@
+1
+00:00:00,300 --> 00:00:03,080
+Welcome to RxJS Deep Dive.
+
+2
+00:00:03,480 --> 00:00:06,620
+Our journey starts with a game of Snake.
+
+3
+00:00:07,000 --> 00:00:09,920
+You’re moving right. Now watch the keys.
+
+4
+00:00:10,270 --> 00:00:12,780
+You press Up, then Left.
+
+5
+00:00:13,170 --> 00:00:15,480
+The snake hasn’t moved yet.
+
+6
+00:00:15,780 --> 00:00:19,740
+When the clock ticks,
+which way should it go?
+
+7
+00:00:22,800 --> 00:00:26,120
+Keep your answer in mind. Now try this.
+
+8
+00:00:26,430 --> 00:00:29,030
+There’s room for two apples in the basket.
+
+9
+00:00:29,120 --> 00:00:30,530
+Click once.
+
+10
+00:00:30,820 --> 00:00:31,950
+Twice.
+
+11
+00:00:32,690 --> 00:00:35,200
+Did the program miss that third click?
+
+12
+00:00:35,290 --> 00:00:36,590
+It heard all three.
+
+13
+00:00:36,720 --> 00:00:40,380
+The basket was full,
+so the count stayed at two.
+
+14
+00:00:41,230 --> 00:00:44,910
+What if a second job arrives
+while the first is running?
+
+15
+00:00:45,000 --> 00:00:47,510
+The second job is quicker.
+
+16
+00:00:47,600 --> 00:00:50,560
+For two photos, let both load together.
+
+17
+00:00:50,690 --> 00:00:52,540
+The second one finishes first.
+
+18
+00:00:52,650 --> 00:00:56,590
+For a search, stop listening
+to the old one.
+
+19
+00:00:56,710 --> 00:01:01,520
+To save every edit in order,
+make the second one wait its turn.
+
+20
+00:01:01,680 --> 00:01:06,620
+And to prevent a double submission,
+ignore the extra click while you’re busy.
+
+21
+00:01:07,710 --> 00:01:09,250
+Watch the station finder.
+
+22
+00:01:09,340 --> 00:01:12,020
+It’s already searching for “Ber”.
+
+23
+00:01:12,230 --> 00:01:14,870
+Now the traveller types the final “n”.
+
+24
+00:01:15,010 --> 00:01:18,860
+We wait a hundred milliseconds
+before starting the next search.
+
+25
+00:01:18,970 --> 00:01:21,980
+What if Berlin comes back
+during that pause?
+
+26
+00:01:22,250 --> 00:01:25,520
+If we stop listening
+as soon as the text changes,
+
+27
+00:01:25,640 --> 00:01:28,280
+the old reply can’t reach the screen.
+
+28
+00:01:29,690 --> 00:01:32,000
+Three pages give us five results.
+
+29
+00:01:32,260 --> 00:01:33,680
+Now add a counter.
+
+30
+00:01:33,890 --> 00:01:37,440
+How many pages did we ask for?
+Three, or six?
+
+31
+00:01:37,720 --> 00:01:41,640
+If each display runs its own search,
+we ask for six.
+
+32
+00:01:41,840 --> 00:01:45,880
+Share one search, and the counter
+can use the list we already have.
+
+33
+00:01:45,990 --> 00:01:47,690
+Just three requests.
+
+34
+00:01:48,770 --> 00:01:51,330
+Back to Snake. What did you predict?
+
+35
+00:01:51,520 --> 00:01:55,050
+Our game keeps the first legal turn
+before each tick.
+
+36
+00:01:55,200 --> 00:01:56,550
+Up takes the spot.
+
+37
+00:01:56,670 --> 00:01:57,920
+We ignore Left.
+
+38
+00:01:58,250 --> 00:01:59,420
+There’s the tick.
+
+39
+00:01:59,560 --> 00:02:00,890
+One square up.
+
+40
+00:02:01,070 --> 00:02:05,010
+Press Left again, and the snake turns
+on the next tick.
+
+41
+00:02:05,150 --> 00:02:07,300
+The game keeps the first legal turn.
+
+42
+00:02:07,380 --> 00:02:09,240
+Search takes the newest edit.
+
+43
+00:02:10,200 --> 00:02:13,500
+Try one more prediction in the Motion Lab.
+
+44
+00:02:13,650 --> 00:02:17,620
+Both trains are at forty,
+on their way to a hundred.
+
+45
+00:02:17,780 --> 00:02:21,840
+Send them back to twenty.
+Where should the new movement start?
+
+46
+00:02:22,170 --> 00:02:25,980
+One train remembers the old goal
+and jumps to a hundred.
+
+47
+00:02:26,070 --> 00:02:30,680
+The other remembers where it is,
+and turns smoothly from forty.
+
+48
+00:02:32,210 --> 00:02:35,410
+That’s how we’ll learn
+from first principles.
+
+49
+00:02:35,570 --> 00:02:39,680
+Predict what happens,
+put the rule into words, then test it.
+
+50
+00:02:39,950 --> 00:02:42,770
+In the next lesson, watch the search box.
+
+51
+00:02:43,650 --> 00:02:46,580
+How did Berlin get back on the screen?

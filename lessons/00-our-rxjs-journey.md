@@ -1,11 +1,15 @@
 # Our RxJS Journey
 
-[Course](../README.md) · [Illustrated handout](../handouts/Our-RxJS-Journey.pdf) · [Download the PDF](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/handouts/Our-RxJS-Journey.pdf) · [Lesson 1](01-history.md)
+[Watch the video](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Course](../README.md) · [Illustrated handout](../handouts/Our-RxJS-Journey.pdf) · [Download the PDF](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/handouts/Our-RxJS-Journey.pdf) · [Lesson 1](01-history.md)
 
 **Hans Schenker** · Author and teaching direction  
 **ChatGPT (OpenAI)** · AI co-author
 
-*Opening lesson draft · 26 December 2026 · RxJS 7.8.2*
+*Opening lesson · RxJS 7.8.2*
+
+The [animated introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) runs for 2 minutes and 50 seconds. Choose any of the eight chapters to replay an experiment. Use **English captions** to follow the narration.
+
+[MP4](https://netxpert.ch/rxjs-deep-dive-course-gpt/Our-RxJS-Journey.mp4) · [English subtitles (SRT)](../videos/00/Our-RxJS-Journey.en.srt) · [Browser captions (WebVTT)](../videos/00/Our-RxJS-Journey.en.vtt)
 
 **Learning goal** · Decide which input should count when two arrive before a program can act. Explain why a game and a search box might need different rules.
 
@@ -144,7 +148,7 @@ A game that queues two turns could also avoid reversing. The player and designer
 <details>
 <summary>Choose a place to explore after the lesson</summary>
 
-- **Read and try.** The [first four book chapters](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/README.md#part-i--the-origins-of-a-reactive-workflow) are drafts. The [course](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/README.md) has lesson notes and working experiments. We have yet to record the videos. Try the [gallery of 25 examples](https://github.com/hansschenker/rxjs-examples/blob/main/README.md#three-experiments-to-start-with) or tell the [Operator Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox/blob/main/README.md#find-by-intention) you want to save edits in order.
+- **Read and try.** The [first four book chapters](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/README.md#part-i--the-origins-of-a-reactive-workflow) are drafts. The [course](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/README.md) has lesson notes and working experiments. [Lesson 00](https://netxpert.ch/rxjs-deep-dive-course-gpt/) is available as a narrated video. Try the [gallery of 25 examples](https://github.com/hansschenker/rxjs-examples/blob/main/README.md#three-experiments-to-start-with) or tell the [Operator Toolbox](https://github.com/hansschenker/rxjs-operator-toolbox/blob/main/README.md#find-by-intention) you want to save edits in order.
 - **Look up an idea.** The [Conceptual Foundations](https://github.com/hansschenker/rxjs-cf/blob/main/README.md#cf-01-to-cf-29-at-a-glance) explore questions such as who can stop a search. The first six studies have completed their original review. Some [later proposals](https://github.com/hansschenker/rxjs-cf/blob/main/README.md#proposals-awaiting-review) still await review. Use the [glossary](https://github.com/hansschenker/rxjs-cse-glossary/blob/main/README.md#find-your-way-through-the-research) for a term and the [Essential Statements](https://github.com/hansschenker/rxjs-cse-glossary/blob/main/ESSENTIAL-STATEMENTS.md#understanding-parameters-through-observation) to recall an idea after trying it.
 - **See what we checked.** We matched [130 teaching cards](https://github.com/hansschenker/rxjs-rku/blob/main/cards/README.md) to [130 records software can read](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-04.md#verified-delivery). The [two-sensor experiment](https://github.com/hansschenker/rxjs-rag/blob/main/docs/SRC-04.md#two-inputs-five-results) shows why a live display needs the latest pair of readings while a final report waits for both sensors to finish. We have covered [20 of 33 planned ways to create or combine sequences](https://github.com/hansschenker/rxjs-rag/blob/main/README.md#current-coverage).
 - **Follow the research.** A [prototype](https://github.com/hansschenker/rxjs-so/blob/main/docs/SO-07.md#5-doublenumbers-vertical-slice) can build a small program to double numbers and keep the first five answers. On a list of eight, it checks that the program read only five inputs. Handling open-ended requests remains a goal. The [redesign study](https://github.com/hansschenker/rxjs-operator-redesign/blob/main/README.md#why-redesign) asks whether fewer basic choices could make RxJS easier to learn.

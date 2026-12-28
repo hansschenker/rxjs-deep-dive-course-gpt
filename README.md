@@ -3,7 +3,7 @@
 **Hans Schenker** · Author and teaching direction  
 **ChatGPT (OpenAI)** · AI co-author
 
-[Start with Our RxJS Journey](lessons/00-our-rxjs-journey.md) · [Series credits](credits.md) · [The book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) · [Part I reading edition](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/editions/RxJS-Deep-Dive-Part-I.pdf)
+[Watch Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Lesson notes](lessons/00-our-rxjs-journey.md) · [Series credits](credits.md) · [The book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) · [Part I reading edition](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/d0382e9e790d0296c0a4afe044f485b137c82a83/editions/RxJS-Deep-Dive-Part-I.pdf)
 
 ## Principles of Reactive Programming in RxJS
 
@@ -19,6 +19,10 @@ Can one update rule serve a live display and a closing report? Begin with `reduc
 
 ## Introduction · Our RxJS Journey
 
+**[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2
+
+[Download the video](https://netxpert.ch/rxjs-deep-dive-course-gpt/Our-RxJS-Journey.mp4) · [English subtitles (SRT)](videos/00/Our-RxJS-Journey.en.srt) · [WebVTT captions](videos/00/Our-RxJS-Journey.en.vtt)
+
 The snake is moving right. You press **Up**, then **Left**, before the clock ticks. Write down the next move. Keep your prediction until the lesson returns to the two keys.
 
 [Opening lesson](lessons/00-our-rxjs-journey.md) · [Nine-page illustrated handout](handouts/Our-RxJS-Journey.pdf) · [Download the PDF](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/handouts/Our-RxJS-Journey.pdf)
@@ -29,7 +33,7 @@ The lesson and handout include the same 60 links to the original explanations, c
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
 
-This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons, [Lesson 9](lessons/09-theme-based-teaching.md) and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md), [AAT-01](lessons/AAT-01.md) and [CF-30](lessons/CF-30.md) are drafts. No video has been recorded.
+This is the opening question of Lesson 1. The [book manuscript](https://github.com/hansschenker/rxjs-deep-dive-book-gpt) is the source for explanations, examples, historical references and tests. This repository holds recording notes, spoken passages, visual cues and questions for learners. The four Part I lessons, [Lesson 9](lessons/09-theme-based-teaching.md) and the companion lessons for [CF-25](lessons/CF-25.md), [CF-26](lessons/CF-26.md), [AAT-01](lessons/AAT-01.md) and [CF-30](lessons/CF-30.md) are drafts. The opening video is a condensed adaptation of [Lesson 00](lessons/00-our-rxjs-journey.md).
 
 ## Part I · The origins of a reactive workflow
 
@@ -66,7 +70,7 @@ Open [Theme-Cards.html](labs/09/Theme-Cards.html) locally and reveal one decisio
 
 ## CF-25 · Time, Motion and State in Reactive Computation
 
-[Run the Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Open the lesson](lessons/CF-25.md) · [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-25/Motion-Lab.html) · [Book companion to Chapter 10](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/5a06aec76a4f2f7533c1b9f59cad96301755abd9/chapters/motion.md)
+[Run the Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/motion/) · [Open the lesson](lessons/CF-25.md) · [Download the offline Motion Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-25/Motion-Lab.html) · [Book companion to Chapter 10](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/5a06aec76a4f2f7533c1b9f59cad96301755abd9/chapters/motion.md)
 
 At 400 ms two train symbols are at 40. At 450 ms the destination changes to 20. How can one train jump all the way to 100 when both have cancelled the old movement? Use the [prediction card](figures/motion-question.svg) before uncovering [the four observations](figures/motion-reveal.svg).
 

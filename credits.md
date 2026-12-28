@@ -11,6 +11,10 @@ Author and teaching direction
 **ChatGPT (OpenAI)**  
 AI co-author
 
+## Published opening video
+
+[Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) adapts Lesson 00 for the screen. Hans Schenker led the teaching and authored the course with ChatGPT (OpenAI) as AI co-author. The video uses a synthetic English narrator. The introduction below is the script for Hans to present in person.
+
 ## Spoken introduction
 
 “Welcome to RxJS Deep Dive. I’m Hans Schenker. I’m creating the book and this course with ChatGPT as my AI co-author. Our journey starts with a game of Snake. You choose the direction. The clock decides when the snake moves. Let’s see what happens if you press two keys before the clock ticks.”
