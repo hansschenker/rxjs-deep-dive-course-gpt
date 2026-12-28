@@ -6,6 +6,8 @@
 
 This eight-part study path follows the order of topics in [*Principles of Reactive Programming*](https://www.youtube.com/playlist?list=PLMhMDErmC1TdBMxd3KnRfYiBV2ELvLyxN). [Martin Odersky’s announcement](https://www.scala-lang.org/blog/2013/08/27/coursera-announcements.html) and the [division of teaching at 10:56](https://www.youtube.com/watch?v=fy_QYnoq9XQ&t=656s) explain how he, Erik Meijer and Roland Kuhn shared the course. The three levels below are our interpretation for TypeScript and RxJS 7.8.2. The numbers describe a reading order. Existing lesson numbers and lab names stay the same.
 
+**Five-chapter curriculum** · [Follow the algebraic dependencies](lessons/principles.md) from one closing report through transformation, competing lookups, sharing and cancellation. Each chapter has a prediction, a worksheet and an assignment. Its chapter numbers describe a separate route through the eight parts below.
+
 ## Contents of this course
 
 | Part | Starting point in the Scala course | What we study in RxJS Deep Dive |
@@ -112,6 +114,8 @@ Let the traveller search again. Each new name can start a Branch. Return a seque
 **Try it** · Run [the 100-reader experiment](lessons/CF-30-odersky.md#the-100-reader-experiment). Compare one shared retry time with ten staggered times. Record the busiest millisecond, the last direct reply and the time of the live group message. Compare this with [queueing and pacing in CF-26](lessons/CF-26.md).
 
 **Extension to build** · Route the same workload to workers on separate nodes. Increase and then reduce the arrival rate. Record queue depth, active workers and end-to-end response times, including a worker failure. Look for automatic changes in capacity. Spreading retry starts changes demand. Scaling out changes the resources available to serve it.
+
+**Final assignment** · [Can 100 readers still get their messages?](assignments/100-readers.md) Choose a retry schedule, check the deadline for every reader, and explain what evidence each Reactive Manifesto principle requires.
 
 ## Closing exercise
 

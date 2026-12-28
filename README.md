@@ -11,6 +11,12 @@
 
 Start with a rule that counts one button press. Follow a single ticket reading, then a sequence of readings. End with a hundred inboxes recovering from the same failure. This study path draws on Martin Odersky, Erik Meijer and Roland Kuhn’s Scala course. It connects existing lessons and identifies the remaining work on actors, supervision and distribution.
 
+### Five chapters and a final assignment
+
+[Study the five chapters](lessons/principles.md) · [Take the 100-reader assignment](assignments/100-readers.md) · [Check your predictions](lessons/principles.md#run-the-checks)
+
+Can one update rule serve a live display and a closing report? Begin with `reduce` and derive four reports. Follow **State → Transformation → Concurrency → Communication → Lifecycle** through the Earthquakes Lab and the two displays. Finish by choosing a retry schedule for 100 readers with a deadline of 85 ms and a limit of 20 retry starts per millisecond.
+
 ## Introduction · Our RxJS Journey
 
 The snake is moving right. You press **Up**, then **Left**, before the clock ticks. Write down the next move. Keep your prediction until the lesson returns to the two keys.
@@ -160,7 +166,7 @@ Change the retry delay in the browser from 25 ms to 5 ms. Which text moves, D43 
 
 [Teach the companion lesson](lessons/CF-30-odersky.md) · [First-class events and handlers](lessons/CF-30-odersky.md#composable-event-abstractions) · [Download the offline Retry Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-30/Retry-Lab.html) · [Read the book experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/acccc5d4a754cb98e5227812c4a87117b9b9a4cc/chapters/message-order.md#what-if-100-readers-retry-together)
 
-History fails at 52 ms for 100 readers. Each reader retries once. Can spreading the retries over ten milliseconds change when a live group message appears? Open [Retry-Lab.html](labs/CF-30/Retry-Lab.html) locally, predict the peak, then reveal the comparison. In `labs/CF-30`, run `npm run demo:readers` after the setup above. The same `npm test` runs the 14 original checks and [eight companion checks](labs/CF-30/CF-30.readers.test.mts).
+History fails at 52 ms for 100 readers. Each reader retries once. Can spreading the retries over ten milliseconds change when a live group message appears? Open [Retry-Lab.html](labs/CF-30/Retry-Lab.html) locally, predict the peak, then reveal the comparison. In `labs/CF-30`, run `npm run demo:readers` after the setup above. The same `npm test` runs the 14 original checks, [eight companion checks](labs/CF-30/CF-30.readers.test.mts) and [eight checks for the five chapters and final assignment](labs/CF-30/principles.test.mts).
 
 ## Prepare the demonstration once
 

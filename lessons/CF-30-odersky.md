@@ -141,6 +141,8 @@ The [original checks](../labs/CF-30/CF-30.test.mts) cover the six inbox runs. Th
 
 **Closing prediction** · If the peak must stay at or below 20 starts per millisecond, which of these four schedules gives the earliest last D43? Verify your choice with the chart. What else would you need to know before choosing it for a real service?
 
+**Final assignment** · [Choose a schedule for 100 readers](../assignments/100-readers.md). Keep that limit, add an 85 ms deadline and count how many people see D43 in time. The [five chapters](principles.md) supply a question for each decision.
+
 ## Essential Statements
 
 These three statements express our interpretation of the lecture and experiments. Use them as closing cards. [Read them in the glossary](https://github.com/hansschenker/rxjs-cse-glossary/blob/main/ESSENTIAL-STATEMENTS.md#martin-odersky-and-the-reactive-manifesto).
