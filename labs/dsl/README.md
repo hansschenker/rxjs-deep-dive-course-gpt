@@ -43,3 +43,25 @@ The demo and tests compile the TypeScript first. RxJS 7.8.2’s `TestScheduler` 
 The auditor receives `["Be", "Ber", "Bern"]` and completes at **230 ms**. Change the auditor’s expectation to `'230ms (x|)'` with that array as `x`, and the second connection to `'^ 229ms !'`. The clerk still disconnects at 90 ms.
 
 </details>
+
+## Two queries, three pairs
+
+[Higher-Order Functions and Combinators](../../lessons/higher-order-functions-and-combinators.md) · [Download the offline replay](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/dsl/Combinators-Lab.html)
+
+From this directory, run `npm ci` once. Then compare the two versions on separate virtual clocks.
+
+```sh
+npm run demo:combinators
+npm test
+```
+
+1. Read [the predicates and both workflows](combinators.mts). The prefix is Ber. In which expression does the limit see a pair?
+2. Run [the demo](combinators-demo.mts). Both displays receive Ber in German at 90 ms and Bern in German at 230 ms. Only the first sees Bern in French at 240 ms.
+3. Read [nine tests](combinators.test.mts). The suite checks the results and connection times, including two keyboards, a second reader at 50 ms and cancellation at 235 ms. The same command runs the original twelve tests above.
+
+| Limit | Keyboard disconnects | Language disconnects | Display completes |
+| --- | ---: | ---: | ---: |
+| Two matching queries | 230 ms | 300 ms | 300 ms |
+| Two display pairs | 230 ms | 230 ms | 230 ms |
+
+The [offline page](Combinators-Lab.html) replays the two reference runs. If you change the TypeScript, run the demo and tests to see the new results.

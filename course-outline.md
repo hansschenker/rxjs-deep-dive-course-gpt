@@ -49,6 +49,8 @@ A click is an occurrence. An increment is a rule. Give the same rule to a button
 
 **Two levels of composition** · [Give the ticket desk its own vocabulary](lessons/rxjs-as-a-dsl.md). Apply operators to an Observable, then compose operators into a reusable rule. In [the lab](labs/dsl/README.md), close the desk after just one match. Compare a receipt for up to two searches with a receipt for exactly two.
 
+**Higher-Order Functions and Combinators** · [Can two queries produce three updates?](lessons/higher-order-functions-and-combinators.md) Compare the signature of `pipe` with the job of `combineLatest`. Then [move the limit in the station display](labs/dsl/README.md#two-queries-three-pairs).
+
 **Picture experiment** · [Pict and RxJS as functional DSLs](lessons/pict-and-rxjs.md) takes the same idea into the Animation Lab. Can a rule that surrounds one fish with a tank also surround a school? [Try the five predictions](lessons/pict-and-rxjs.md#worksheet--five-experiments), then separate the picture from the clock that drives it.
 
 ### 2 Compose a function that returns a sequence

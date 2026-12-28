@@ -96,6 +96,8 @@ An empty basket can hold two apples. Separate the Add event from the rule that c
 
 [Functions and state](course-outline.md#1-pass-a-rule-to-another-function) · [Counter experiment](labs/CF-30/CF-30.counter.mts)
 
+**From Module 05 to 06** · [Higher-Order Functions and Combinators](lessons/higher-order-functions-and-combinators.md) follows a predicate into a station display. Pause at 230 ms and predict who can still receive French.
+
 ### Module 06 · Composition and algebra
 
 Read a workflow from left to right. Find a change that preserves the answer and another that breaks it.

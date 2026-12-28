@@ -85,6 +85,8 @@ For compatible operators `p` and `q`, `source$.pipe(p, q)` and `source$.pipe(pip
 
 Can we also **exchange** two words? Move the limit before the filter. The types still fit. What exactly does the number two count now?
 
+**Try a second source** · In [Higher-Order Functions and Combinators](higher-order-functions-and-combinators.md), we combine the queries with the display language. When the second query arrives, does the display stop listening to both sources?
+
 ## From RxJS to the language of a business
 
 **RxJS gives us a language for describing, composing and executing reactive computations. By naming reusable compositions in the vocabulary of a business, we can build a domain-specific language for expressing that business’s scenarios.**
@@ -149,7 +151,7 @@ The keyboard continues for other readers when one reader reaches the limit or ca
 
 </details>
 
-[Run the twelve checks](../labs/dsl/README.md) · [Read the assertions](../labs/dsl/dsl.test.mts)
+[Run the lab tests](../labs/dsl/README.md) · [Read the assertions](../labs/dsl/dsl.test.mts)
 
 ## Assignment · What does Finish mean?
 

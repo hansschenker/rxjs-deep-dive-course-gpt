@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does take(2) count? · RxJS Deep Dive</title>
+<style>
+:root{--ink:#132f47;--muted:#4b6376;--line:#ccdae0;--paper:#f4f6f4;--teal:#00685d;--amber:#ffcf6b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1030px,94%);margin:auto;padding:22px 0}
+header,.controls,.states,.board-title,fieldset,.pair{display:flex;align-items:center;gap:10px}
+header,.controls,.board-title{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;font-size:.88rem}
+header b{display:flex;align-items:center;gap:10px}
+svg{width:32px;height:32px;border-radius:6px}
+h1{margin:22px 0 4px;font-size:clamp(1.8rem,4vw,2.55rem);letter-spacing:-.04em;line-height:1.2}
+h1 code{color:var(--teal);font-size:.97em}
+p{margin:0}
+code,pre,time,.count{font-family:var(--mono)}
+small,footer,header span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:18px;margin:19px 0 14px}
+section,.replay{padding:21px;border-radius:15px;background:white;border:1px solid var(--line);min-width:0}
+h2,legend,.label{font-size:.75rem;font-weight:750;letter-spacing:.11em;text-transform:uppercase;margin:0}
+fieldset{margin:0;border:0;padding:0;min-width:0;gap:6px}
+legend{padding:0 0 12px}
+label{position:relative;display:block;flex:1}
+input{position:absolute;opacity:0}
+label span,button{font:650 .92rem/1.4 system-ui,sans-serif;cursor:pointer;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white;text-align:center;display:block;padding:10px}
+input:checked+span,.primary{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible,input:focus-visible+span{outline:3px solid #167bdc;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover,label:hover span{box-shadow:inset 0 0 0 2px #86bcb8}
+pre{margin:15px 0;background:#edf3f3;border-radius:8px;padding:13px;line-height:1.5;font-size:.87rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:9.5em}
+mark{background:var(--amber);border-radius:3px;color:#152b40}
+.prompt{font-size:.95rem}
+.board{background:var(--ink);color:white;border-color:var(--ink)}
+.board-title{border-bottom:1px solid #526879;padding-bottom:13px}
+.count{color:var(--amber);font-size:.9rem}
+table{border-collapse:collapse;width:100%;text-align:left;margin:6px 0 16px;font-size:.96rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 3px;border-bottom:1px solid #3e576c}
+th{font-weight:500;font-size:.82rem;color:#c7d6e3}
+td{font-family:var(--mono);height:41px}
+td:nth-child(2){font-weight:bold}
+td:last-child,th:last-child{text-align:right}
+.empty{color:#90a8b9}
+.states{justify-content:space-between;flex-wrap:wrap;color:#c7d6e3;font-size:.85rem}
+.states b{display:block;color:white;font-size:.93rem}
+.states b[data-open=true]{color:#7ee8c5}
+#clock{font-size:1.15rem;font-weight:700;color:var(--teal)}
+.track{display:flex;justify-content:space-between;position:relative;margin:14px 0 10px}
+.track:before{content:"";position:absolute;top:6px;left:4%;right:4%;height:2px;background:var(--line)}
+.stop{position:relative;text-align:center;font:500 .79rem/1.5 var(--mono);color:var(--muted);width:9%}
+.stop:before{content:"";display:block;background:white;border:2px solid #b4c4ce;border-radius:50%;height:10px;width:10px;margin:0 auto 4px}
+.stop.done:before{background:var(--teal);border-color:var(--teal)}
+.stop[aria-current]{color:var(--teal);font-weight:bold}
+.stop[aria-current]:before{outline:2px solid var(--teal);outline-offset:3px}
+#event{min-height:3em;margin:12px 0}
+button{padding-inline:16px}
+.pair{gap:8px}
+.controls{gap:8px;flex-wrap:wrap}
+footer{margin:14px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:750px){
+main{width:94%;padding:12px 0}
+header{font-size:.8rem}
+.grid{grid-template-columns:1fr;gap:10px;margin:14px 0 10px}
+section,.replay{padding:14px}
+pre{margin:10px 0;padding:9px;font-size:.8rem;min-height:auto}
+label span,button{padding:10px 8px;font-size:.84rem}
+td,th{padding:5px 1px;height:auto}
+table{margin-bottom:10px}
+#event{min-height:4.5em}
+.controls .pair{flex:1}
+button{flex:1;white-space:nowrap}
+.controls{display:grid;grid-template-columns:1fr 1fr}
+h1{margin:14px 0 6px}
+}
+@media(max-width:420px){.controls{grid-template-columns:1fr}.pair:first-child{order:2}.states{gap:5px}.states b{font-size:.83rem}header span{text-align:right}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" fill="#132f47"/><g stroke="#fff" stroke-width="1.7"><rect x="8" y="5" width="16" height="17" rx="4"/><path d="M8 14h16M12 22l-4 5m12-5 4 5m-14-2h12"/></g><g fill="#ffcf6b"><circle cx="12" cy="18" r="1.5"/><circle cx="20" cy="18" r="1.5"/></g></svg>RxJS Deep Dive</b>
+<span>Station lab · Offline replay</span>
+</header>
+<h1>What does <code>take(2)</code> count?</h1>
+<p>Two searches match <strong>Ber</strong>. The traveller then switches from German to French. Can the display update a third time?</p>
+<div class="grid">
+<section>
+<fieldset>
+<legend>Where should the limit go?</legend>
+<label><input type="radio" name="mode" value="queries" checked><span>Count queries</span></label>
+<label><input type="radio" name="mode" value="pairs"><span>Count pairs</span></label>
+</fieldset>
+<pre><code id="workflow"></code></pre>
+<p class="prompt"><b>Predict</b> &nbsp;How many pairs will arrive? Change the limit’s position at any step to compare both runs at the same time.</p>
+</section>
+<section class="board" aria-labelledby="boardTitle">
+<div class="board-title"><h2 id="boardTitle">Station display</h2><span class="count" id="total"></span></div>
+<table aria-label="Pairs received so far">
+<thead><tr><th>Time</th><th>Query</th><th>Language</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="states"><span>Query input<b id="query"></b></span><span>Language input<b id="language"></b></span><span>Display<b id="display"></b></span></div>
+</section>
+</div>
+<div class="replay">
+<div class="board-title"><h2>Event by event</h2><time id="clock"></time></div>
+<div class="track" aria-label="Event times in milliseconds" id="track"></div>
+<div aria-live="polite" aria-atomic="true"><span class="sr" id="summary"></span><p id="event"></p></div>
+<div class="controls">
+<div class="pair"><button id="reset">Reset</button><button id="reveal">Reveal result</button></div>
+<div class="pair"><button id="back">Back</button><button id="next" class="primary">Next event →</button></div>
+</div>
+</div>
+<footer>Replay of RxJS 7.8.2 test results. This page works offline and does not execute RxJS. Each run has one reader. Steps show events in time order. The spacing between steps does not represent elapsed time.</footer>
+</main>
+<script>
+const find = id => document.getElementById(id)
+const times = [0, 40, 90, 230, 240, 300, 500]
+const pairs = [[90, 'Ber', 'de'], [230, 'Bern', 'de'], [240, 'Bern', 'fr']]
+const shared = [
+  'The reader connects. German (de) is selected. The edit “B” is too short to match “Ber”, so the display waits.',
+  'The next edit is “ Be ”. Trimming leaves “Be”. It still does not start with “Ber”.',
+  '“Ber” passes the rule. Both inputs have now supplied a value, so combineLatest sends [Ber, de].'
+]
+const runs = {
+  queries: {
+    code: "const firstTwo = pipe(\n  stationQueries(startingWith('Ber')),\n  <mark>take(2)</mark>\n)\ncombineLatest([edits$.pipe(firstTwo), language$])",
+    count: 3, end: 300,
+    notes: [...shared,
+      '“Bern” is the second matching query. The query connection closes at 230 ms. The display still remembers Bern and listens for language changes.',
+      'French (fr) arrives. The display combines it with the last query, Bern. The third pair arrives without another keystroke.',
+      'The language source completes. Both inputs have finished, so the display completes at 300 ms with three pairs.',
+      'The recording of edits ends. Its reader left at 230 ms. Counting queries allowed three display updates because the language could still change.'
+    ]
+  },
+  pairs: {
+    code: "const queries = stationQueries(\n  startingWith('Ber')\n)\ncombineLatest([edits$.pipe(queries), language$])\n  .pipe(<mark>take(2)</mark>)",
+    count: 2, end: 230,
+    notes: [...shared,
+      '“Bern” produces [Bern, de]. That is the second pair. The display completes and disconnects from both sources immediately.',
+      'French (fr) arrives after the display has disconnected. No third pair can reach this reader.',
+      'The language source completes. Its display connection has been closed since 230 ms.',
+      'The recording of edits ends. Counting pairs limited the display to two updates. Both connections closed at 230 ms.'
+    ]
+  }
+}
+let step = -1
+function status(id, active, closed) {
+  const node = find(id)
+  node.textContent = step < 0 ? 'Waiting' : active ? 'Open' : closed
+  node.dataset.open = step >= 0 && active
+}
+function render() {
+  const mode = document.querySelector('input[name=mode]:checked').value
+  const run = runs[mode]
+  const time = times[step] ?? -1
+  const visible = pairs.slice(0, run.count).filter(row => row[0] <= time)
+  find('workflow').innerHTML = run.code
+  find('clock').textContent = step < 0 ? 'Ready' : time + ' ms'
+  find('total').textContent = visible.length + (visible.length === 1 ? ' pair' : ' pairs')
+  find('rows').innerHTML = pairs.map((_, i) => {
+    const row = visible[i]
+    return row ? '<tr><td>' + row[0] + ' ms</td><td>' + row[1] + '</td><td>' + row[2] + '</td></tr>'
+      : '<tr class="empty"><td>–</td><td>–</td><td>–</td></tr>'
+  }).join('')
+  status('query', time < 230, 'Closed · 230 ms')
+  status('language', time < run.end, 'Closed · ' + run.end + ' ms')
+  status('display', time < run.end, 'Complete')
+  find('track').innerHTML = times.map((t, i) => '<span class="stop ' + (i <= step ? 'done' : '') + '"' + (i === step ? ' aria-current="step"' : '') + '>' + t + '</span>').join('')
+  find('summary').textContent = 'Counting ' + mode + '. ' + find('clock').textContent + '. ' + find('total').textContent + '. '
+  find('event').textContent = run.notes[step] ?? 'Start at 0 ms and follow the two input connections. Watch which one closes when the second query arrives.'
+  find('next').disabled = find('reveal').disabled = step === times.length - 1
+  find('back').disabled = find('reset').disabled = step < 0
+}
+function move(to) {
+  step = Math.max(-1, Math.min(times.length - 1, to))
+  render()
+}
+find('back').onclick = () => move(step - 1)
+find('next').onclick = () => move(step + 1)
+find('reset').onclick = () => move(-1)
+find('reveal').onclick = () => move(times.length - 1)
+document.querySelectorAll('input[name=mode]').forEach(input => input.onchange = render)
+render()
+</script>
+</body>
+</html>

@@ -35,6 +35,12 @@ Anna saves the first answer in her game. Ben plays three rounds. Can his game ch
 
 The clerk wants **up to two** useful searches on a receipt. The auditor wants **exactly two**. Start with the same station keyboard, give a group of operators a name and express each request in the language of the ticket desk. When would the two readers first disagree?
 
+### Higher-Order Functions and Combinators
+
+[Read the lesson](lessons/higher-order-functions-and-combinators.md) · [Predict the next pair](lessons/higher-order-functions-and-combinators.md#worksheet--two-queries-three-pairs) · [Download the offline replay](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/dsl/Combinators-Lab.html) · [Run the TypeScript](labs/dsl/README.md#two-queries-three-pairs)
+
+The traveller switches to French ten milliseconds after the second station query. Can the display still change? Combine two predicates with `and`, two operators with `pipe` and two sources with `combineLatest`. Move `take(2)` to find out what the limit counts.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2
