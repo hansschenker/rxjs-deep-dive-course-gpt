@@ -16,6 +16,8 @@ Place the four cards from Lesson 2 face down. Put the reader on one side of the 
 
 Speed and initiative are separate. Show the .NET and JavaScript names on page 18. Trace the connection towards the source and the delivered values back towards the reader. Take the address away. The reader can leave without being told that the producer has run out of cards.
 
+**Follow the types** · [From Iterable to Observable](iterable-to-observable.md) develops these two rounds in six steps. Ask the reader to request a fifth card. Who announces the end in round two? [Try the station experiment](iterable-to-observable.md#rxjs-experiment) to see what changes when just one reader leaves.
+
 ## One unifying interface for event sources
 
 **Screen** · Show three cards labelled “Favourite button”, “Speech recognizer” and “Ticket reader”. Keep all code hidden. The purpose of this exercise is to combine the sources before any station has been chosen.

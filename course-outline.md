@@ -87,6 +87,8 @@ The Scala course introduces Futures. Our JavaScript example uses a ticket reader
 
 ### 5 Compose a sequence of events
 
+[From Iterable to Observable](lessons/iterable-to-observable.md) starts with the four cards from Lesson 3. Follow the six steps from a request for the next card to a connection that the reader can close. In the [station experiment](lessons/iterable-to-observable.md#rxjs-experiment), predict which reader will hear Basel and which will hear the ending.
+
 **Try the same scanner twice** · Connect two views to one shared source before anyone scans. The first view takes one reading. The second stays connected until the clerk closes it.
 
 | Step | First view | Second view |

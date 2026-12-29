@@ -29,6 +29,12 @@ Can one update rule serve a live display and a closing report? Begin with `reduc
 
 Bern reports two bikes from a cached count. Can the same lookup correct the number or fail? Select Basel while Bern is still connected, then compare two policies that agree on every delivery and finish at different times. Finally, trace four ways to display 2 bikes. Which two begin with a timeout?
 
+### From Iterable to Observable
+
+[Follow Erik Meijer’s derivation in six steps](lessons/iterable-to-observable.md) · [Download the offline lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/iterable-to-observable/Pull-Push-Lab.html) · [Run Scala and RxJS](labs/iterable-to-observable/README.md)
+
+Four cards spell out **B**, **Be**, **Ber**, **Bern**. Why does one reader need a fifth move to discover the end? Then connect a board and a phone to one station feed. Both connections close. Which reader heard the ending?
+
 ### 10 Rules for Functional Reactive Programming
 
 [Read the ten rules](lessons/06-functional-reactive-programming.md) · [Try three FizzBuzz experiments](lessons/06-functional-reactive-programming.md#worksheet--three-fizzbuzz-experiments) · [Download the offline lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/fizz-buzz/FizzBuzz-Lab.html) · [Run the TypeScript](labs/fizz-buzz/README.md)

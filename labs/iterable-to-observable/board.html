@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets Basel? · Pull &amp; Push Lab</title>
+<style>
+:root{color-scheme:light;--ink:#142f42;--soft:#4f6270;--accent:#0d6156;--line:#ced9d7;--paper:#f4f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:950px;margin:auto;padding:clamp(16px,4vw,40px) 20px 22px}
+h1,h2,p,fieldset,ol{margin:0}
+h1{font:700 clamp(34px,6vw,56px)/1.2 Georgia,serif;letter-spacing:-.035em;margin:6px 0}
+h2{font-size:20px;letter-spacing:-.02em}
+.small,legend{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:750}
+.intro{color:var(--soft);max-width:70ch}
+.brand{display:flex;align-items:center;gap:10px;color:var(--accent)}
+.brand svg{background:var(--accent);border-radius:6px;padding:5px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.panel{margin-top:22px;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 12px #153a3605}
+.pad{padding:clamp(14px,2.6vw,24px)}
+.dark{background:var(--ink);color:white}
+.dark .small{color:#a7e6ce}
+.source{margin-top:14px;display:flex;align-items:center;gap:10px}
+.rail{display:flex;gap:4px;flex:1;max-width:170px}
+.rail i{flex:1;height:6px;background:#516777;border-radius:3px}
+.rail .done{background:#fdc660}
+fieldset{display:flex;gap:12px;padding:0;border:0;min-width:0}
+legend{float:left;margin-right:12px;line-height:26px;color:#bad2d8}
+label{display:flex;align-items:center;gap:5px;cursor:pointer}
+input{accent-color:#77f4ca;width:17px;height:17px;margin:0}
+code,.monospace,li{font:500 15px/1.5 ui-monospace,'Courier New',monospace;overflow-wrap:anywhere}
+#action{min-height:25px;color:#ffe2a7;display:block;margin-top:9px}
+.readers{display:grid;grid-template-columns:1fr 1fr}
+article{min-width:0}
+article+article{border-left:1px solid var(--line)}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--soft)}
+.status:before{content:"";width:9px;height:9px;border:1px solid currentColor;border-radius:50%}
+[data-state="Listening"]{color:var(--accent)}
+[data-state="Listening"]:before{background:currentColor}
+[data-state="Failed"]{color:#a52723}
+ol{list-style:none;padding:0;margin-top:12px;min-height:92px}
+ol:empty:after{content:'No notifications';font-size:15px;color:var(--soft)}
+li{display:flex;align-items:center;gap:8px;padding:4px 0;color:var(--accent)}
+li:before{content:'→';font-family:system-ui}
+li[data-kind="error"]{color:#a52723}
+li[data-kind="complete"]{color:var(--ink)}
+.controls{border-top:1px solid var(--line);background:#f9faf8}
+#note{flex:1;min-width:min(260px,100%);font-weight:530}
+button{font:inherit;font-weight:650;cursor:pointer;color:var(--ink);background:white;border:1px solid #9cadb2;border-radius:9px;padding:10px 17px;min-height:46px}
+button:hover:enabled{box-shadow:inset 0 0 0 1px currentColor}
+button:disabled{opacity:.56;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #d18009;outline-offset:3px}
+#next{background:var(--accent);color:white;border-color:var(--accent);min-width:108px}
+#next:after{content:' →'}
+.pull{margin-top:16px}
+.pull p{font-size:15px;color:var(--soft);margin:4px 0 10px}
+#card{font-weight:700;color:var(--accent)}
+footer{font-size:12px;color:var(--soft);margin-top:18px}
+@media(max-width:610px){main{padding:16px 12px}.readers{grid-template-columns:1fr}article+article{border:0;border-top:1px solid var(--line)}ol{min-height:20px;margin-top:5px}#action{font-size:13px}.row{gap:8px}.controls .row{width:100%}.controls button{flex:1}.source{margin-top:12px}.panel{margin-top:14px}.intro{font-size:15px}fieldset{gap:10px}legend{margin-right:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand small"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" fill="none" stroke="white" stroke-width="2"><rect x="4" y="2" width="16" height="16" rx="4"/><path d="M4 11h16M12 2v9M8 18l-4 5M16 18l4 5M8 14v1M16 14v1"/></svg> RxJS Deep Dive · Lesson 3</div>
+<h1>Who gets Basel?</h1>
+<p class="intro">Two readers share a live station feed. One leaves early. Choose an ending, then press Next to follow each delivery.</p>
+</header>
+<section class="panel" aria-labelledby="push">
+<div class="dark pad">
+<div class="row">
+<h2 id="push">Push · One shared source</h2>
+<fieldset id="endings"><legend>Ending</legend>
+<label><input name="ending" value="complete" type="radio" checked>Complete</label>
+<label><input name="ending" value="error" type="radio">Error</label>
+</fieldset>
+</div>
+<div class="source"><span id="step" class="small">Step 0 of 5</span><div class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<code id="action"></code>
+</div>
+<div class="readers">
+<article class="pad"><div class="row"><h2>Board</h2><span class="status" id="board-status"></span></div><ol aria-label="Board notifications" id="board"></ol></article>
+<article class="pad"><div class="row"><h2>Phone</h2><span class="status" id="phone-status"></span></div><ol aria-label="Phone notifications" id="phone"></ol></article>
+</div>
+<div class="controls row pad">
+<p id="note" role="status" aria-atomic="true"></p>
+<div class="row"><button id="reset" type="button">Reset</button><button id="next" type="button">Next</button></div>
+</div>
+</section>
+<section class="panel pull pad" aria-labelledby="pull">
+<h2 id="pull">Pull · A separate card stack</h2>
+<p>You decide when the iterator advances. Try one more pull after Bern.</p>
+<div class="row"><code id="card" role="status" aria-atomic="true"></code><button id="draw" type="button">Pull a card</button></div>
+</section>
+<footer>RxJS 7.8.2 · Offline experiment · Hans Schenker and ChatGPT (OpenAI), AI co-author</footer>
+</main>
+<script src="./node_modules/rxjs/dist/bundles/rxjs.umd.min.js"></script>
+<script src="./board.js"></script>
+</body>
+</html>
