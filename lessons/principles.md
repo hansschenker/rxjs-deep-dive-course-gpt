@@ -76,6 +76,8 @@ Use `map` to transform each arrival and `filter` to decide which ones continue. 
 
 **Lecture · Can the second lookup finish first?** A report can become an Observable describing its country lookup. We call that sequence a **Branch**. When the next report arrives, which Branches may run together?
 
+**Warm-up** · [Future, Promise and Observable](future-promise-observable.md#latency-failure-and-multiplicity) separates a second count from a second station choice. Compare four policies on the same clock. Can two displays agree on every count and still finish at different times?
+
 **Worksheet** · Open the [Earthquakes Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/earthquakes/). A arrives at 0 ms and needs 300 ms of work. B arrives at 100 ms and needs 50 ms. Keep the results in report order. Write four times for B before opening the table.
 
 <details>

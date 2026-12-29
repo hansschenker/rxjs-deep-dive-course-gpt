@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test dist/CF-30.test.mjs dist/CF-30.readers.test.mjs dist/principles.test.mjs && node sync-lab.mjs",
+    "test": "npm run build && node --test dist/CF-30.test.mjs dist/CF-30.readers.test.mjs dist/principles.test.mjs dist/stations.test.mjs && node sync-lab.mjs",
+    "test:stations": "npm run build && node --test dist/stations.test.mjs",
     "test:principles": "npm run build && node --test dist/principles.test.mjs",
     "test:cf30": "npm test",
     "demo": "npm run build && node dist/CF-30.demo.mjs",
