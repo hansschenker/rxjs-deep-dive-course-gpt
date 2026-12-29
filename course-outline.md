@@ -59,6 +59,8 @@ A station name can give us a string, or it can start a lookup that yields severa
 
 **Try it** · Take a finite example on paper. Let the rule for a number *n* return the sequence *n, n + 10*. For inputs 1 and 2, write the two Branches first. Then concatenate them to get **1, 11, 2, 12**. This is the intuition behind monadic composition. In RxJS, [compare `map(rule)` followed by `concatAll()` with `concatMap(rule)`](labs/CF-30/CF-30.readers.test.mts) on these inputs. In [Lesson 4](lessons/04-first-principles.md#a-three-level-teaching-model), give the Branches different durations. Predict the effect of overlap, queuing, replacement and ignoring a request while busy. Each policy has its own timing and cancellation behavior.
 
+**Composable Behaviors** · [Build a missing operator name](lessons/composable-behaviors.md) from the policy, projection and flattening steps. Use the two reference tables to predict a second example, then [trace projection and connection](labs/dsl/README.md#composable-behaviors) separately.
+
 ### 3 Decide who remembers the count
 
 Two views watch the same button. A late view should see the current count. Closing one view should leave the other working.

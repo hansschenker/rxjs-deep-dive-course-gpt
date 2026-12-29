@@ -100,6 +100,12 @@ This companion to Parts 4 and 5 uses [Lectures, Worksheets and Assignments](cour
 
 Start with `map` and ask the viewer to predict what arrives. Then read `takeLastCount(2)` aloud. Which word tells us where to look? Which word tells us what the 2 counts? Hold back the completion card until the audience has decided when the last two edits can be delivered.
 
+## Composable Behaviors
+
+[Lesson and worksheet](lessons/composable-behaviors.md) · [61 value-based names](lessons/composable-behaviors.md#value-based-operators) · [53 time-based names](lessons/composable-behaviors.md#time-based-operators) · [TypeScript lab](labs/dsl/README.md#composable-behaviors)
+
+Hide one cell in the operator grid. Build its name from the other three, then predict when the lookup starts. The lab records projection and connection separately so two identical displays can reveal different work.
+
 ## Lesson 9 · Theme-Based Teaching of RxJS
 
 [Teach the lesson](lessons/09-theme-based-teaching.md) · [21 Main Themes](lessons/09-theme-based-teaching.md#21-main-themes) · [The teaching hierarchy](lessons/09-theme-based-teaching.md#the-teaching-hierarchy) · [Download the offline practice cards](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/09/Theme-Cards.html) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/6494a5a65b271b0fe4df7601c8b36eaaa5ad8231/chapters/operator-themes.md)

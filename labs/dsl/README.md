@@ -65,3 +65,11 @@ npm test
 | Two display pairs | 230 ms | 230 ms | 230 ms |
 
 The [offline page](Combinators-Lab.html) replays the two reference runs. If you change the TypeScript, run the demo and tests to see the new results.
+
+## Composable Behaviors
+
+[Predict the missing name](../../lessons/composable-behaviors.md) · [Worksheet](../../lessons/composable-behaviors.md#worksheet) · [Read the trace code](composable-behaviors.mts) · [Eight checks](composable-behaviors.test.mts)
+
+From this directory run `npm ci` once. Use `npm run demo:behaviors` for the six recorded runs and `npm test` for all three sets of checks. Each run uses a fresh virtual clock and private lookups.
+
+Follow **Bern** at 100 ms. When is the query projected? Does a connection start? Compare the two runs with only Ber on screen. Finally, let the only reader leave a queue at 120 ms. Look for the projected query that never starts in one run and the queued query that is never projected in another.

@@ -216,6 +216,8 @@ const lastTwo$ = edits$.pipe(takeLast(2))
 
 **One more prediction** · Search for `bufferSignal` in the Naming Test. Its RxJS spelling is `buffer`. Both `buffer(save$)` and `bufferWhen(() => save$)` release a Batch on each Save. After two Save clicks, while the source stays open, how many times has each connected to the same live Save sequence? Reveal **one** and **three**. The factory runs at the start and after each click. [Check the control connections](https://github.com/hansschenker/rxjs-operator-renaming/blob/1b3e90f9427d1eeeb25717a63cb9f26b285816a5/scripts/predictions.test.mjs#L82-L96).
 
+**Try the next naming exercise.** In [Composable Behaviors](composable-behaviors.md), keep `All` visible whenever the reader receives replies from Branches. Cover one cell and reconstruct the name. Compare [value-based](composable-behaviors.md#value-based-operators) and [time-based](composable-behaviors.md#time-based-operators) operators, then [check the projection log](composable-behaviors.md#verification).
+
 **Return to the four timelines.** The test keeps `mergeMap` and `mergeAll`. In the first, a projection describes a Branch for each admitted query. The source supplies Branches in the second. Both flatten. Now ask who keeps the selected Branch alive when a display closes.
 
 [Essential Statement 210](https://github.com/hansschenker/rxjs-cse-glossary/blob/15e36b32c2ae84525101689b85827c84b50e07bd/ESSENTIAL-STATEMENTS.md#practical-rxjs-operator-naming-scheme) · [The complete Naming Test](https://github.com/hansschenker/rxjs-operator-renaming/blob/1b3e90f9427d1eeeb25717a63cb9f26b285816a5/practical-naming.md#naming-test)
