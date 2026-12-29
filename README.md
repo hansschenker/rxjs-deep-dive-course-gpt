@@ -25,7 +25,7 @@ Can one update rule serve a live display and a closing report? Begin with `reduc
 
 ### Future, Promise and Observable
 
-[Explore latency, failure and multiplicity](lessons/future-promise-observable.md#latency-failure-and-multiplicity) · [Try the bike board worksheet](lessons/future-promise-observable.md#worksheet) · [Compare success and failure](lessons/future-promise-observable.md#the-symmetry-of-success-and-failure) · [Run 18 checks](lessons/future-promise-observable.md#verification)
+[Explore latency, failure and multiplicity](lessons/future-promise-observable.md#latency-failure-and-multiplicity) · [Try the bike board worksheet](lessons/future-promise-observable.md#worksheet) · [Compare success and failure](lessons/future-promise-observable.md#the-symmetry-of-success-and-failure) · [When both lookups fail](lessons/future-promise-observable.md#which-error-should-the-reader-see) · [Run 22 checks](lessons/future-promise-observable.md#verification)
 
 Bern reports two bikes from a cached count. Can the same lookup correct the number or fail? Select Basel while Bern is still connected, then compare two policies that agree on every delivery and finish at different times. Finally, trace four ways to display 2 bikes. Which two begin with a timeout?
 
@@ -220,7 +220,7 @@ Change the retry delay in the browser from 25 ms to 5 ms. Which text moves, D43 
 
 [Teach the companion lesson](lessons/CF-30-odersky.md) · [First-class events and handlers](lessons/CF-30-odersky.md#composable-event-abstractions) · [Download the offline Retry Lab](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/CF-30/Retry-Lab.html) · [Read the book experiment](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/acccc5d4a754cb98e5227812c4a87117b9b9a4cc/chapters/message-order.md#what-if-100-readers-retry-together)
 
-History fails at 52 ms for 100 readers. Each reader retries once. Can spreading the retries over ten milliseconds change when a live group message appears? Open [Retry-Lab.html](labs/CF-30/Retry-Lab.html) locally, predict the peak, then reveal the comparison. In `labs/CF-30`, run `npm run demo:readers` after the setup above. The same `npm test` runs the 14 original checks, [eight companion checks](labs/CF-30/CF-30.readers.test.mts), [eight checks for the five chapters and final assignment](labs/CF-30/principles.test.mts) and [18 checks for the bike board](labs/CF-30/stations.test.mts).
+History fails at 52 ms for 100 readers. Each reader retries once. Can spreading the retries over ten milliseconds change when a live group message appears? Open [Retry-Lab.html](labs/CF-30/Retry-Lab.html) locally, predict the peak, then reveal the comparison. In `labs/CF-30`, run `npm run demo:readers` after the setup above. The same `npm test` runs the 14 original checks, [eight companion checks](labs/CF-30/CF-30.readers.test.mts), [eight checks for the five chapters and final assignment](labs/CF-30/principles.test.mts) and [22 checks for the bike board](labs/CF-30/stations.test.mts).
 
 ## Prepare the demonstration once
 

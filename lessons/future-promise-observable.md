@@ -1,6 +1,6 @@
 # Future, Promise and Observable
 
-[Course](../README.md) · [Parts 4 and 5](../course-outline.md#4-wait-for-one-outcome) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/frp-principles.md#latency-failure-and-multiplicity) · [Success and failure](#the-symmetry-of-success-and-failure) · [Run the checks](#verification)
+[Course](../README.md) · [Parts 4 and 5](../course-outline.md#4-wait-for-one-outcome) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/frp-principles.md#latency-failure-and-multiplicity) · [Success and failure](#the-symmetry-of-success-and-failure) · [Two failures](#which-error-should-the-reader-see) · [Run the checks](#verification)
 
 *Companion lesson · RxJS 7.8.2 · Hans Schenker, author and teaching direction · ChatGPT (OpenAI), AI co-author*
 
@@ -134,7 +134,7 @@ The times above belong to the RxJS virtual clock. The Scala signatures specify w
 
 ### Read the four RxJS choices
 
-Read plans 1–4 in the same order, each as a separate run. In the [TypeScript checks](../labs/CF-30/stations.test.mts#L100), `check` uses the original count to calculate availability after the reservations reply. The cached count already accounts for reservations.
+Read plans 1–4 in the same order, each as a separate run. In the [TypeScript checks](../labs/CF-30/stations.test.mts#L101), `check` uses the original count to calculate availability after the reservations reply. The cached count already accounts for reservations.
 
 ```ts
 const onTimeout = (fallback: () => Observable<number>) => (error: unknown) => {
@@ -173,9 +173,58 @@ The same `catchError` does not handle a second timeout from its replacement. If 
 
 [Compare the book’s explanation](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/frp-principles.md#the-symmetry-of-success-and-failure) · [Review the three statements](#essential-statements-on-success-and-failure)
 
+## Which error should the reader see?
+
+Bern’s primary and backup feeds both fail with the message **Bern unavailable**. Each creates its own error object. How could you tell which failure reached the reader?
+
+**Assignment** · Compare Scala’s `primary.recoverWith { case _ => backup() }` with `primary.fallbackTo(backup())`. This time we accept **any** primary failure. Predict the selected result when the primary succeeds, when only the backup succeeds and when both fail. Then predict whether calling `backup()` has to wait for a failure.
+
+<details>
+<summary>Reveal the selected outcome and the start rule</summary>
+
+| Primary | Backup | `recoverWith` as written | `fallbackTo` |
+| --- | --- | --- | --- |
+| 3 | Any outcome | 3 | 3 |
+| First error | 2 | 2 | 2 |
+| First error | Second error | Second error | First error |
+
+**Which error wins?** Trace this derivation from the inside out.
+
+```scala
+this recoverWith {
+  case _ => that recoverWith { case _ => this }
+}
+```
+
+If the backup fails, the inner rule returns the already failed primary Future. Its failure is still available. Reading that Future again does not repeat the primary lookup.
+
+**When can the backup start?** In a teaching definition with the [by-name parameter](https://docs.scala-lang.org/tour/by-name-parameters.html) `that: => Future[T]`, the expression `backup()` waits until that outer case runs. Passing an already started Future cannot delay its work. [Scala 2.13.16](https://www.scala-lang.org/api/2.13.16/scala/concurrent/Future.html) instead declares `def fallbackTo[U >: T](that: Future[U]): Future[U]`. That argument is strict. Scala evaluates `backup()` before calling `fallbackTo`, so the backup can run even when the primary succeeds.
+
+</details>
+
+### Hold the start rule fixed in RxJS
+
+Use a private connection and one-answer lookups. Each supplies a count and completes or fails before delivering a count. In **both** runs the backup factory waits for a primary failure at 10 ms. If needed, the backup takes 20 ms. This isolates the choice of error.
+
+```ts
+const keepBackup$ = primary$.pipe(
+  catchError(() => defer(readBackup))
+)
+
+const keepPrimary$ = primary$.pipe(
+  catchError(first => defer(readBackup).pipe(
+    catchError(() => throwError(() => first))
+  ))
+)
+```
+
+On double failure, both readers see the same message at 30 ms. The [four checks](../labs/CF-30/stations.test.mts#L199) compare **object identity**, record the backup start and close the connection at 15 ms in a separate run. Leaving early prevents both deliveries.
+
+Returning `caught` from `catchError` would subscribe again and could repeat the lookup. `throwError(() => first)` reports the original error without repeating the work. [Follow the derivation in the book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/frp-principles.md#which-error-should-the-reader-see).
+
 ## Verification
 
-From the course root with Node.js 22 or later, run the [18 checks](../labs/CF-30/stations.test.mts).
+From the course root with Node.js 22 or later, run the [22 checks](../labs/CF-30/stations.test.mts).
 
 ```bash
 cd labs/CF-30
@@ -183,7 +232,7 @@ npm ci --ignore-scripts
 npm run test:stations
 ```
 
-Two checks use native JavaScript Promises. Eight use the RxJS virtual clock for the original bike board worksheet. [Eight more](../labs/CF-30/stations.test.mts#L100) check the four composition patterns, selective recovery and cancellation. The policy checks compare both deliveries and connection lifetimes. The Scala comparison comes from its documentation. Continue with [the Earthquakes Lab](principles.md#3-concurrency), where a job can begin before its reader connects.
+Two checks use native JavaScript Promises. Eight use the RxJS virtual clock for the original bike board worksheet. [Eight more](../labs/CF-30/stations.test.mts#L101) check the four composition patterns, selective recovery and cancellation. The final four compare the error rules with identical backup start times. The Scala comparison comes from its documentation. Continue with [the Earthquakes Lab](principles.md#3-concurrency), where a job can begin before its reader connects.
 
 ## Sources
 

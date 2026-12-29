@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  catchError, concat, concatMap, EMPTY, exhaustMap, map, mergeMap, of, switchMap, timeout, TimeoutError, timer,
+  catchError, concat, concatMap, defer, EMPTY, exhaustMap, map, mergeMap, of, switchMap,
+  throwError, timeout, TimeoutError, timer,
   type Observable
 } from 'rxjs'
 import { TestScheduler } from 'rxjs/testing'
@@ -193,4 +194,83 @@ test('Leaving at 15 ms closes the replacement before it can deliver', () => {
     expectObservable(display$, '15ms !').toBe('')
     expectSubscriptions(backup$.subscriptions).toBe('10ms ^ 4ms !')
   })
+})
+
+// Compare error selection while holding the on-demand start rule fixed.
+// Each lookup supplies one count and completes, or fails without a count.
+type ErrorPolicy = 'keep primary' | 'keep backup'
+const policies: ErrorPolicy[] = ['keep primary', 'keep backup']
+
+const readCount = (
+  primary$: Observable<number>,
+  readBackup: () => Observable<number>,
+  policy: ErrorPolicy
+) => primary$.pipe(catchError(first => {
+  const replacement$ = defer(readBackup)
+  return policy === 'keep primary'
+    ? replacement$.pipe(catchError(() => throwError(() => first)))
+    : replacement$
+}))
+
+test('Primary success · neither rule constructs a backup', () => {
+  for (const policy of policies) {
+    let calls = 0
+    clock().run(({ cold, expectObservable }) => {
+      const primary$ = cold('10ms (a|)', { a: 3 })
+      const readBackup = () => {
+        calls += 1
+        return of(2)
+      }
+      expectObservable(readCount(primary$, readBackup, policy)).toBe('10ms (a|)', { a: 3 })
+    })
+    assert.equal(calls, 0)
+  }
+})
+
+test('Backup success · both rules create the backup only after primary failure', () => {
+  for (const policy of policies) {
+    const scheduler = clock()
+    const starts: number[] = []
+    scheduler.run(({ cold, expectObservable, expectSubscriptions }) => {
+      const primary$ = cold<number>('10ms #', {}, failure)
+      const backup$ = cold('20ms (b|)', { b: 2 })
+      const readBackup = () => {
+        starts.push(scheduler.now())
+        return backup$
+      }
+      expectObservable(readCount(primary$, readBackup, policy)).toBe('30ms (b|)', { b: 2 })
+      expectSubscriptions(backup$.subscriptions).toBe('10ms ^ 19ms !')
+    })
+    assert.deepEqual(starts, [10])
+  }
+})
+
+test('Double failure · the same message can hide two different error objects', () => {
+  const first = new Error('Bern unavailable')
+  const second = new Error('Bern unavailable')
+  for (const policy of policies) {
+    const scheduler = clock()
+    let received: unknown
+    scheduler.run(({ cold, expectSubscriptions }) => {
+      const primary$ = cold<number>('10ms #', {}, first)
+      const backup$ = cold<number>('20ms #', {}, second)
+      readCount(primary$, () => backup$, policy).subscribe({
+        error: (error: unknown) => { received = error }
+      })
+      expectSubscriptions(backup$.subscriptions).toBe('10ms ^ 19ms !')
+    })
+    assert.equal(scheduler.now(), 30)
+    assert.strictEqual(received, policy === 'keep primary' ? first : second)
+  }
+})
+
+test('Cancellation · leaving at 15 ms prevents both error deliveries', () => {
+  for (const policy of policies) {
+    clock().run(({ cold, expectObservable, expectSubscriptions }) => {
+      const primary$ = cold<number>('10ms #', {}, failure)
+      const backup$ = cold<number>('20ms #', {}, new Error('Backup failed'))
+      expectObservable(readCount(primary$, () => backup$, policy), '15ms !').toBe('')
+      expectSubscriptions(backup$.subscriptions).toBe('10ms ^ 4ms !')
+    })
+  }
 })
