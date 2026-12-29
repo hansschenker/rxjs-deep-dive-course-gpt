@@ -118,13 +118,36 @@ The query source completed at 101 ms. At 120 ms the reader leaves and the active
 
 </details>
 
+## From a use case to a name
+
+Ask three questions independently. **On** asks which event activates the action. **When** asks whether a function supplies a Control Source. **By** asks which criterion determines membership, pairing or connection lifetime. Treat `OnScheduler` as one scheduling instruction.
+
+Hide the answers. Find the teaching name, then locate the original in the tables.
+
+1. Retry immediately when the source fails. Now let a function select a permission sequence for all failures. Which part changes?
+2. Close each Batch using one supplied Save signal. Now select a closing signal for each Batch. Can both runs deliver the same Batches?
+3. Pair first with first, second with second. Now collect Branches and wait for the source supplying them to complete before connecting. Which part stays the same?
+4. Split the readings. What would you ask before selecting an operator?
+
+<details>
+<summary>Check your decisions</summary>
+
+1. `retryOnError` (`retry`) becomes `retryOnErrorWhen` (`retryWhen`). The error still activates the policy. A separate signal permits the next connection. Leaving during the wait cancels it.
+2. `bufferSignal` (`buffer`) becomes `bufferCloseWhen` (`bufferWhen`). Yes. The [subscription experiment](https://github.com/hansschenker/rxjs-composable-behaviors/blob/41277d29f8fbce9fa694a7cdeb35388f67b502a6/test/trigger-control.test.mjs) observes one continuous connection to the signal versus a fresh connection for each Batch.
+3. Both names retain `ByIndex`. `combineByIndexWith` (`zipWith`) becomes `combineByIndexAllOnSourceComplete` (`zipAll`). Completion of the Branch source allows connection. A pair still needs both values.
+4. Do we need two paths for matches and nonmatches, or one live group per station? The answers lead to `partitionByPredicate` (`partition`) and `partitionByKeyIntoLiveGroups` (`groupBy`).
+
+</details>
+
+Try the [rules and lookup tool](https://github.com/hansschenker/rxjs-composable-behaviors/blob/41277d29f8fbce9fa694a7cdeb35388f67b502a6/naming-rules.md) with “One live group per station” and “Split the readings”. The first gives a name. The second asks for the missing criterion.
+
 ## Reference tables
 
 The left column links to the RxJS 7.8.2 source. **Use the original names in code.** The middle column gives our teaching names for the default policies. Cover **Behavior**, predict the result and reveal the hint to check your answer. Some names already carry the intended meaning. Four aliases are included, so the 114 spellings represent 110 exported functions. Older overloads can differ even when the proposed names agree.
 
 We use the [Reactive Semantic Matrix](https://github.com/hansschenker/rxjs-rsm/blob/e45f3b8256e9f5c1db34e236e4a11fb1203a6410/matrix.json) to give each name one place. A required time dependency takes precedence, including cases that also use values. A policy that only becomes time-dependent with optional settings is grouped by its default. The two groups are a teaching choice.
 
-In these tables, `Signal` takes a Control Source directly, `When` takes a selector or factory, and `Time` points to a clock. With `…AllOnSourceComplete`, the source that must complete is the one supplying Branches. For the seven pipeable names `combineLatest`, `concat`, `merge`, `onErrorResumeNext`, `partition`, `race` and `zip`, use the [rxjs/operators entry point](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts). Their names have a different role at the package root.
+In these tables, `Signal` takes a Control Source directly, `When` takes a function that selects or creates a Control Source, and `Time` points to a clock. With `…AllOnSourceComplete`, the source that must complete is the one supplying Branches. For the seven pipeable names `combineLatest`, `concat`, `merge`, `onErrorResumeNext`, `partition`, `race` and `zip`, use the [rxjs/operators entry point](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/operators/index.ts). Their names have a different role at the package root.
 
 ## Value-based operators
 
@@ -251,8 +274,8 @@ A clock, a scheduler, a control signal or the relative progress of active Branch
 | [`timeInterval`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/timeInterval.ts) | `mapWithElapsedTime` | Attach time since last value or start |
 | [`retryWhen`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/retryWhen.ts) | `retryOnErrorWhen` | After error, retry on a signal |
 | [`repeatWhen`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/repeatWhen.ts) | `repeatOnCompleteWhen` | After completion, repeat on a signal |
-| [`observeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/observeOn.ts) | `scheduleDeliveryOn` | Schedule delivery to the reader |
-| [`subscribeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/subscribeOn.ts) | `scheduleConnectionOn` | Schedule connection to the source |
+| [`observeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/observeOn.ts) | `scheduleDeliveryOnScheduler` | Schedule delivery to the reader |
+| [`subscribeOn`](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/subscribeOn.ts) | `scheduleConnectionOnScheduler` | Schedule connection to the source |
 
 ## Selected configurations
 
@@ -273,7 +296,7 @@ Keep the numbers and functions in the arguments. Give distinct policies distinct
 
 ## Source notes
 
-- [Composable Behaviors](https://github.com/hansschenker/rxjs-composable-behaviors/blob/3d4e77678ba68b3347739c54653623f2170294c2/README.md) introduces the naming proposal. Both [operator tables](https://github.com/hansschenker/rxjs-composable-behaviors/blob/3d4e77678ba68b3347739c54653623f2170294c2/operator-names.md) use the same spelling and grouping here and in the [book chapter](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/composable-behaviors.md).
+- [Composable Behaviors](https://github.com/hansschenker/rxjs-composable-behaviors/blob/41277d29f8fbce9fa694a7cdeb35388f67b502a6/README.md) introduces the naming proposal. Both [operator tables](https://github.com/hansschenker/rxjs-composable-behaviors/blob/41277d29f8fbce9fa694a7cdeb35388f67b502a6/operator-names.md) use the same spelling and grouping here and in the [book chapter](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/composable-behaviors.md).
 - Inspect [mergeInternals](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeInternals.ts), [switchMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/switchMap.ts) and [exhaustMap](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/exhaustMap.ts). Find where each projection is called relative to queueing, cancellation or admission.
 - Continue with [Lesson 9 on concurrency](09-theme-based-teaching.md#case-2--concurrency) and [the distinction between a higher-order function and a combinator](higher-order-functions-and-combinators.md).
 
