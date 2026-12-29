@@ -83,7 +83,7 @@ The Scala course introduces Futures. Our JavaScript example uses a ticket reader
 
 **Try it** · In [Lesson 3](lessons/03-rx-net.md#one-unifying-interface-for-event-sources), Bern wins before the ticket reader supplies Basel. Trace when we stop accepting answers. Wrapping an existing Promise with `from` leaves any already started work running. `defer` can postpone creating the work until connection. To stop the work itself, the producer needs a cancellation mechanism and the adapter must invoke it on teardown.
 
-**From one outcome to several values** · In [Future, Promise and Observable](lessons/future-promise-observable.md#latency-failure-and-multiplicity), Bern’s bike board needs a cached count and a fresh count. Can a single lookup supply both? Change the second count to a failure, then [test what the board receives](lessons/future-promise-observable.md#verification).
+**From one outcome to several values** · In [Future, Promise and Observable](lessons/future-promise-observable.md#latency-failure-and-multiplicity), Bern’s bike board needs a cached count and a fresh count. Can a single lookup supply both? Change the second count to a failure, then [test what the board receives](lessons/future-promise-observable.md#verification). In [The symmetry of success and failure](lessons/future-promise-observable.md#the-symmetry-of-success-and-failure), decide whether to calculate the answer now or start another lookup.
 
 ### 5 Compose a sequence of events
 

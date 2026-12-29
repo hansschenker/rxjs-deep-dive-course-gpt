@@ -1,6 +1,6 @@
 # Future, Promise and Observable
 
-[Course](../README.md) · [Parts 4 and 5](../course-outline.md#4-wait-for-one-outcome) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/frp-principles.md#latency-failure-and-multiplicity) · [Run the checks](#verification)
+[Course](../README.md) · [Parts 4 and 5](../course-outline.md#4-wait-for-one-outcome) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/frp-principles.md#latency-failure-and-multiplicity) · [Success and failure](#the-symmetry-of-success-and-failure) · [Run the checks](#verification)
 
 *Companion lesson · RxJS 7.8.2 · Hans Schenker, author and teaching direction · ChatGPT (OpenAI), AI co-author*
 
@@ -94,9 +94,88 @@ const counts$ = choices$.pipe(
 
 </details>
 
+## The symmetry of success and failure
+
+The board says **2 bikes available in Bern**. Did the primary lookup succeed? Can the time on the display settle the question?
+
+For each run, connect one reader at 0 ms. The primary either reports 3 bikes and completes at 10 ms or times out at 10 ms. A second lookup, if needed, takes 20 ms from connection. All lookups are on demand and unshared.
+
+### Worksheet · Four ways to show a count
+
+1. On success, subtract one known reservation.
+2. On success, ask the reservations desk. It reports one reservation. Subtract it from the count.
+3. On timeout, use the cached availability of 2.
+4. On timeout, ask the backup station feed. It reports 2 available bikes.
+
+For each plan, write the count, its arrival time and any second connection. Group the plans by **which outcome selects the rule**, then by **what the rule returns**.
+
+<details>
+<summary>Reveal the two axes and compare all four histories</summary>
+
+| Outcome that selects the rule | Return a value | Return another computation |
+| --- | --- | --- |
+| Success | 1 · Scala `map` → 2 at 10 ms | 2 · Scala `flatMap` → 2 at 30 ms |
+| Matching failure | 3 · Scala `recover` → 2 at 10 ms | 4 · Scala `recoverWith` → 2 at 30 ms |
+
+In this experiment the time tells you **whether a second lookup ran**. It cannot tell you **whether the primary succeeded**. Plans 2 and 4 connect to different sources at 10 ms. A connection log distinguishes them.
+
+Scala’s success rules pass a failure through. The recovery rules pass a success through. A Scala recovery rule is a **partial function**. An unmatched failure passes through unchanged. With a `Future[Int]` called `count`, an execution context in scope and `java.util.concurrent.TimeoutException` imported, the four choices read as follows. Both `check` and `backup` return a `Future[Int]`.
+
+```scala
+val known    = count.map(n => n - 1)
+val checked  = count.flatMap(n => check(n))
+val cached   = count.recover { case _: TimeoutException => 2 }
+val backedUp = count.recoverWith { case _: TimeoutException => backup() }
+```
+
+The times above belong to the RxJS virtual clock. The Scala signatures specify which rule runs and what it returns.
+
+</details>
+
+### Read the four RxJS choices
+
+Read plans 1–4 in the same order, each as a separate run. In the [TypeScript checks](../labs/CF-30/stations.test.mts#L100), `check` uses the original count to calculate availability after the reservations reply. The cached count already accounts for reservations.
+
+```ts
+const onTimeout = (fallback: () => Observable<number>) => (error: unknown) => {
+  if (!(error instanceof TimeoutError)) throw error
+  return fallback()
+}
+
+const known$ = count$.pipe(map(count => count - 1))
+const checked$ = count$.pipe(mergeMap(check))
+const cached$ = count$.pipe(catchError(onTimeout(() => of(2))))
+const backedUp$ = count$.pipe(catchError(onTimeout(() => backup$)))
+```
+
+`map` and `mergeMap` act on each `next`. For this one-count example, `mergeMap` has just one Branch. A longer sequence needs an explicit choice about overlap.
+
+`catchError` receives every upstream error. We rethrow an unmatched error unchanged. On a timeout, it connects to a **replacement**. Both `of(2)` and the backup feed are Observables. The failed source has ended. Earlier deliveries still count, and the replacement can emit zero or more values.
+
+### Assignment · Test the limits of recovery
+
+Change one thing at a time in plan 4. Predict the result and the backup’s connection lifetime before checking the answers.
+
+<details>
+<summary>Check the five changes</summary>
+
+| Change | Reader receives | Backup connected |
+| --- | --- | --- |
+| Primary succeeds with 3 | 3 and completion at 10 ms | Never |
+| Primary reports a `TypeError` at 10 ms | That same error at 10 ms | Never |
+| Backup reports 1 | 1 and completion at 30 ms | 10–30 ms |
+| Backup also times out | The backup’s error at 30 ms | 10–30 ms |
+| Reader leaves at 15 ms | No count or terminal signal | 10–15 ms |
+
+The same `catchError` does not handle a second timeout from its replacement. If that error needs recovery, decide what to do inside the backup or further downstream.
+
+</details>
+
+[Compare the book’s explanation](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/frp-principles.md#the-symmetry-of-success-and-failure) · [Review the three statements](#essential-statements-on-success-and-failure)
+
 ## Verification
 
-From the course root with Node.js 22 or later, run the [ten checks](../labs/CF-30/stations.test.mts).
+From the course root with Node.js 22 or later, run the [18 checks](../labs/CF-30/stations.test.mts).
 
 ```bash
 cd labs/CF-30
@@ -104,11 +183,11 @@ npm ci --ignore-scripts
 npm run test:stations
 ```
 
-Two checks use native JavaScript Promises. The other eight use the RxJS virtual clock. The policy checks compare both deliveries and connection lifetimes. The Scala comparison comes from its documentation. Continue with [the Earthquakes Lab](principles.md#3-concurrency), where a job can begin before its reader connects.
+Two checks use native JavaScript Promises. Eight use the RxJS virtual clock for the original bike board worksheet. [Eight more](../labs/CF-30/stations.test.mts#L100) check the four composition patterns, selective recovery and cancellation. The policy checks compare both deliveries and connection lifetimes. The Scala comparison comes from its documentation. Continue with [the Earthquakes Lab](principles.md#3-concurrency), where a job can begin before its reader connects.
 
 ## Sources
 
-[Scala error handling](https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html) · [Scala Futures and Promises](https://docs.scala-lang.org/overviews/core/futures.html) · [JavaScript Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) · [Observable guide](https://rxjs.dev/guide/observable) · [Higher-order Observables](https://rxjs.dev/guide/higher-order-observables) · [RxJS 7.8.2 queue and completion logic](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeInternals.ts#L52-L121)
+[Scala error handling](https://docs.scala-lang.org/scala3/book/fp-functional-error-handling.html) · [Scala Futures and Promises](https://docs.scala-lang.org/overviews/core/futures.html) · [RxJS 7.8.2 error replacement](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/catchError.ts#L101-L138) · [JavaScript Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) · [Observable guide](https://rxjs.dev/guide/observable) · [Higher-order Observables](https://rxjs.dev/guide/higher-order-observables) · [RxJS 7.8.2 queue and completion logic](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/mergeInternals.ts#L52-L121)
 
 ## Essential Statements
 
@@ -119,3 +198,13 @@ Two checks use native JavaScript Promises. The other eight use the RxJS virtual 
 > **Multiplicity introduces the need for explicit composition and concurrency policies.**
 
 [Essential Statements 244–246 in the glossary](https://github.com/hansschenker/rxjs-cse-glossary/blob/main/ESSENTIAL-STATEMENTS.md#latency-failure-and-multiplicity) · [Series credits](../credits.md)
+
+## Essential Statements on Success and Failure
+
+> **`recover` is the failure-side counterpart of `map`.**
+
+> **`recoverWith` is the failure-side counterpart of `flatMap`.**
+
+> **Successful computation and failure recovery share the same fundamental composition patterns.**
+
+[Essential Statements 247–249 in the glossary](https://github.com/hansschenker/rxjs-cse-glossary/blob/main/ESSENTIAL-STATEMENTS.md#the-symmetry-of-success-and-failure)
