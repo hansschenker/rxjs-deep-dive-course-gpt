@@ -1,6 +1,6 @@
 # Composable Behaviors
 
-[Course](../README.md) · [Lesson 4](04-first-principles.md#practical-rxjs-operator-naming-scheme) · [Worksheet](#worksheet) · [Value-based operators](#value-based-operators) · [Time-based operators](#time-based-operators) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/composable-behaviors.md)
+[Course](../README.md) · [Lesson 4](04-first-principles.md#practical-rxjs-operator-naming-scheme) · [Two directions](#read-the-table-in-both-directions) · [Worksheet](#worksheet) · [Value-based operators](#value-based-operators) · [Time-based operators](#time-based-operators) · [Book companion](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/composable-behaviors.md)
 
 **Learning goal** · Given a few familiar behaviors, construct a teaching name for a new combination. Then predict which values will arrive, which lookups will start and which connections will close. Verify the predictions in RxJS 7.8.2.
 
@@ -47,6 +47,41 @@ The distinction matters when work can be expensive. A query may arrive before th
 The reference tables also include words for connection, sharing and scheduling.
 
 </details>
+
+### Read the table in both directions
+
+Use the [time-based table](#time-based-operators) twice. Cover **Behavior** until you have made a prediction. Give each run its own connection and the same input times.
+
+| Time | Input |
+| --- | --- |
+| 0 ms | Language becomes German |
+| 10 ms | The traveller selects Bern |
+| 20 ms | Language changes to French |
+| 30 ms | The traveller selects Basel |
+
+**Pass 1 · Learning.** Start with the **Original name** in `station$.pipe(combineLatestWith(language$))`. Find its **New name**, separate the parts and predict every pair the display receives. Which part explains your answer at 20 ms? Reveal the hint to check.
+
+**Pass 2 · Construction.** Hide **Original name**. The new display should update only when the traveller selects a station. It should use the latest language at that instant. Keep the parts that still apply, replace one part and find the resulting **New name**. Reveal the original RxJS spelling and write the call.
+
+**Check your choice.** Which single input distinguishes the two policies? What would you miss if you checked only the final pair? Try disconnecting at 25 ms.
+
+<details>
+<summary>Reveal both names and compare the predictions</summary>
+
+| Direction | Original name | New name | Behavior |
+| --- | --- | --- | --- |
+| Learning | `combineLatestWith` | `combineLatestOnAnyWith` | Combine latest when any input emits |
+| Construction | `withLatestFrom` | `combineLatestOnSourceWith` | Combine latest when the source emits |
+
+Both inputs must supply a value before a pair can appear. The first run delivers **Bern, German** at 10 ms, **Bern, French** at 20 ms and **Basel, French** at 30 ms.
+
+For the second run, change `OnAny` to `OnSource`. Put the station sequence in the source position with `station$.pipe(withLatestFrom(language$))`. The language change at 20 ms updates the remembered value silently. The display receives **Bern, German** at 10 ms and **Basel, French** at 30 ms.
+
+The last pair agrees in both runs. Disconnect at 25 ms and the last visible pairs differ. The first display shows **Bern, French** and the second still shows **Bern, German**. Neither reader receives Basel or a completion notification on cancellation.
+
+</details>
+
+[Try the book example](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/composable-behaviors.md#one-table-two-directions) with the station arriving before the first language. Predict whether the first language can release a pair.
 
 ## Worksheet
 
@@ -308,6 +343,12 @@ Keep the numbers and functions in the arguments. Give distinct policies distinct
 
 > **The vocabulary of operator names should reflect the compositional nature of RxJS itself.**
 
-[Essential Statements 253–255 in the glossary](https://github.com/hansschenker/rxjs-cse-glossary/blob/main/ESSENTIAL-STATEMENTS.md#composable-behaviors) · [Series credits](../credits.md)
+### Learning and construction
+
+> **An operator name can become a compositional specification of its behavior.**
+
+> **Learn the basic behaviors once. Derive the operators from their composition.**
+
+[Essential Statements 253–257 in the glossary](https://github.com/hansschenker/rxjs-cse-glossary/blob/main/ESSENTIAL-STATEMENTS.md#composable-behaviors) · [Series credits](../credits.md)
 
 **Hans Schenker, author and teaching direction · ChatGPT (OpenAI), AI co-author**
