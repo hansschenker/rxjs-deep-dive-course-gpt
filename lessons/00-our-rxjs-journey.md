@@ -171,6 +171,8 @@ For another day, choose a question that interests you.
 - How does a chain of steps start? Follow [one apple along the conveyor](https://github.com/hansschenker/rxjs-cf/blob/main/docs/CF-29.md#three-phases-of-reactive-computation).
 - Can the same result hide different work? Compare [two printers with identical receipts](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/readiness.md#two-rxjs-workflows-with-identical-receipts).
 
+**Companion worksheet** · [Our Third Step — Discovering the Principles of Reactive Computation](our-third-step.md) returns to Snake and the station finder. When a second input arrives, what can it still change? Predict the answer in each setting before choosing an operator.
+
 ## Lead into Lesson 1
 
 > The player pressed two keys before the snake moved. Our traveller typed one more letter before the station finder answered. Watch the text box. At what moment should the earlier search lose its say?

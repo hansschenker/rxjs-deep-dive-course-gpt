@@ -99,6 +99,8 @@ Let the traveller search again. Each new name can start a Branch. Return a seque
 
 **Try it** · Reconstruct [the late Berlin reply](lessons/01-history.md) and [choose when to close the old search](lessons/04-first-principles.md). Then use [the first-class events exercise](lessons/CF-30-odersky.md#composable-event-abstractions) to explain how a click, a typed message and a reusable reaction fit together. Check the time of the final accepted reply and the closing time of the previous Branch separately.
 
+**Practice the derivation** · [Our Third Step — Discovering the Principles of Reactive Computation](lessons/our-third-step.md) gives both search plans a 300 ms pause. Can two identical screens hide different cancellation times? [Complete the worksheet](lessons/our-third-step.md#worksheet), then explain why the same input policy would fail in Snake.
+
 **From Futures to Observables** · In [Erik Meijer’s earthquake example](lessons/earthquakes.md#lecture--one-report-and-a-sequence-of-reports), each report needs one geographical lookup. The reports themselves form a sequence. In [our RxJS worksheet](lessons/earthquakes.md#worksheet--four-observations), pass the combining rule as a function and test which work can start before the reader connects.
 
 ## Level 3 · Reactive Systems

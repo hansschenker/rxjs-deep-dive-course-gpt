@@ -53,6 +53,12 @@ The snake is moving right. You press **Up**, then **Left**, before the clock tic
 
 The lesson and handout include the same 60 links to the original explanations, code and labs. For a quick overview, read pages 1 and 8. On page 9 you can try the [Motion Lab](https://netxpert.ch/rxjs-deep-dive-course-gpt/#redirect) before moving on to [Lesson 1](lessons/01-history.md).
 
+### Our Third Step — Discovering the Principles of Reactive Computation
+
+[Read the companion lesson](lessons/our-third-step.md) · [Complete the worksheet](lessons/our-third-step.md#worksheet) · [Check the predictions](lessons/our-third-step.md#verification)
+
+The traveller edits **Ber** to **Bern** at 400 ms. Both plans start the Bern lookup at 700 ms. Can the old reply still reach the display at 500 ms? Work backwards from the requirement, compare two connection histories, then try the same reasoning on Snake.
+
 ## The first station search
 
 A traveller types Bern. The station finder shows the right results. Then Berlin comes back. Can you find the moment when the earlier reply should have lost permission to reach the screen?
