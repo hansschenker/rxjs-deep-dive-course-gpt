@@ -1,6 +1,6 @@
 # RxJS Deep Dive · Video course outline
 
-[Watch Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Run Module 01](#run-module-01) · [20-day workplan](video-workplan.md) · [Plan a session](#one-module-per-session) · [Captions and translations](#captions-and-translations) · [Course home](README.md)
+[Watch Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Run Module 01](#run-module-01) · [Run Module 02](#run-module-02) · [20-day workplan](video-workplan.md) · [Plan a session](#one-module-per-session) · [Captions and translations](#captions-and-translations) · [Course home](README.md)
 
 **Hans Schenker** · Author and teaching direction  
 **ChatGPT (OpenAI)** · AI co-author  
@@ -44,13 +44,15 @@ Use two separate runs. In each, Ber starts at 190 ms, Bern is typed at 230 ms an
 
 ### Module 02 · How LINQ made queries composable
 
-A request for the first two useful searches can produce either one or two results. Find the word that changes the answer.
+The ticket clerk wants the first two useful searches. Does the limit apply to inputs or to matches?
+
+**Ready offline** · [Run all three samples](#run-module-02) · [English captions, chapters and editable scenes](videos/02/README.md). Public playback is pending.
 
 | Video | Code sample after the video | What to check |
 | --- | --- | --- |
-| **02.1** · What did LINQ let us ask? | Translate `Select` into `map(trim)` for the cards `B`, ` Be `, `Ber`, `Bern`. | Four cards enter. Four leave. The spaces around Be disappear. |
-| **02.2** · Which two count? | Compare `take(2)` before and after `filter(useful)`. Require two characters after trimming. | Limiting first gives Be. Filtering first gives Be and Ber. |
-| **02.3** · Who asks for the next card? | Use `next()` on an iterator. Then put a read counter before `filter(useful), take(2)` on the same trimmed inputs. | Both need three cards for two matches. Who initiates each delivery? |
+| **02.1** · What did LINQ let us ask? | [Translate `Select` into `map(trim)`](labs/video-course/02/02-1-select.mts) for the cards `B`, ` Be `, `Ber`, `Bern`. | Four cards enter. Four leave. The spaces around Be disappear. |
+| **02.2** · Which two count? | [Compare `take(2)` before and after `filter(useful)`](labs/video-course/02/02-2-order.mts). Require two characters after trimming. | Limiting first gives Be. Filtering first gives Be and Ber. |
+| **02.3** · Who asks for the next card? | [Use `next()` on an iterator](labs/video-course/02/02-3-reads.mts). Then put a read counter before `filter(useful), take(2)` on the same trimmed inputs. | Both need three cards for two matches. Who initiates each delivery? |
 
 [Lesson 2](lessons/02-linq.md) · [LINQ and RxJS in the book](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/02-linq.md)
 
@@ -318,6 +320,21 @@ npm run demo:01
 [01.1 · Snake](labs/video-course/01/01-1-snake.mts) · [01.2 · Two station replies](labs/video-course/01/01-2-stations.mts) · [01.3 · Check freshness](labs/video-course/01/01-3-freshness.mts) · [Run the demonstration](labs/video-course/01/demo.mts) · [Check the predictions](labs/video-course/01/module.test.mts)
 
 **Try one change.** In the keyboard recording, move the first tick between Up and Left. Does Left now have to be pressed a second time? For the station run, compare a trace of every reply with a screenshot of the final result.
+
+## Run Module 02
+
+Use Node.js 22 or later. From the course root, run the following commands.
+
+```bash
+cd labs/video-course
+npm ci
+npm test
+npm run demo:02
+```
+
+[02.1 · Trim](labs/video-course/02/02-1-select.mts) · [02.2 · Move the limit](labs/video-course/02/02-2-order.mts) · [02.3 · Count reads](labs/video-course/02/02-3-reads.mts) · [12 tests](labs/video-course/02/module.test.mts) · [Rebuild the offline lab](videos/02/README.md)
+
+**Try one change.** Require three characters after trimming. Limiting the inputs first now yields no matches. Filtering first yields Ber and Bern. Increase the minimum to four. Both readers inspect all four cards and find only Bern. The iterator then makes one last call to discover the end. That call returns no card.
 
 ## One module per session
 

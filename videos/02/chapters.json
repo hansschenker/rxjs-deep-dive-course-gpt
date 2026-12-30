@@ -1,0 +1,101 @@
+[
+  {
+    "duration": 160.0,
+    "chapters": [
+      [
+        0,
+        "Four edits at the ticket desk"
+      ],
+      [
+        22,
+        "The spaces around Be"
+      ],
+      [
+        43,
+        "What LINQ brought to C#"
+      ],
+      [
+        65,
+        "Follow the second card"
+      ],
+      [
+        86.5,
+        "From Select to map"
+      ],
+      [
+        109.5,
+        "A sequence you can use again"
+      ],
+      [
+        131.0,
+        "Try a card with only spaces"
+      ]
+    ]
+  },
+  {
+    "duration": 160.0,
+    "chapters": [
+      [
+        0,
+        "Two requests at the same desk"
+      ],
+      [
+        22.5,
+        "What counts as useful?"
+      ],
+      [
+        44.0,
+        "Which cards use up the limit?"
+      ],
+      [
+        66.0,
+        "Limit the inputs first"
+      ],
+      [
+        87.0,
+        "Limit the matches instead"
+      ],
+      [
+        109.0,
+        "Read the code from left to right"
+      ],
+      [
+        131.5,
+        "Change the minimum"
+      ]
+    ]
+  },
+  {
+    "duration": 162.5,
+    "chapters": [
+      [
+        0,
+        "Two answers and a hidden cost"
+      ],
+      [
+        22,
+        "Pull one card at a time"
+      ],
+      [
+        44.5,
+        "A third request"
+      ],
+      [
+        66.5,
+        "Push from a saved array"
+      ],
+      [
+        89.0,
+        "Where to put the counter"
+      ],
+      [
+        112.0,
+        "Silence or the end?"
+      ],
+      [
+        133.5,
+        "Check more than the answer"
+      ]
+    ]
+  }
+]

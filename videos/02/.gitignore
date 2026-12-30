@@ -1,0 +1,17 @@
+*.jpg
+*.wav
+*.bgra
+*.zip
+*.png
+index.html
+!samples/index.html
+YouTube/
+Production/train/
+Production/work/
+Production/__pycache__/
+samples/node_modules/
+samples/dist/
+samples/02/
+samples/assets/examples.js
+samples/assets/RXJS-LICENSE.txt
+samples/assets/rxjs.umd.min.js

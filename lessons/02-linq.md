@@ -4,6 +4,8 @@
 
 **Learning goal** · Read a query as a sequence of decisions. Predict which values reach the consumer and which inputs the producer needs to deliver.
 
+**Module 02** · [Start with the four cards](../video-course-outline.md#module-02--how-linq-made-queries-composable) · [Run the samples](../video-course-outline.md#run-module-02) · [English transcripts and production notes](../videos/02/README.md)
+
 ## Put four cards on the desk
 
 Use four cards labelled `"B"`, `" Be "`, `"Ber"` and `"Bern"`. Leave the quotation marks visible. Explain that we are looking at a saved log. We can ignore arrival times for this exercise.

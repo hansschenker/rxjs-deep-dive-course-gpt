@@ -1,0 +1,52 @@
+# Module 02 · How LINQ made queries composable
+
+[Open the offline lab](index.html) or [return to the three videos](../index.html). The lab runs directly from the extracted folder. It includes the same RxJS 7.8.2 release as the TypeScript samples.
+
+Choose a prediction and press **Run sample**. Inspect any step with the arrows or slider. **Reset** clears your prediction. Change the setting to try another case. Each run reads a saved log synchronously. The pauses belong to the replay.
+
+| Lab | Prediction | Change one thing | TypeScript |
+| --- | --- | --- | --- |
+| [02.1 · What did LINQ let us ask?](index.html#1) | Which string comes out of card 2? | Replace the second card with three spaces. Does it produce a value? | [Trim each card](02/02-1-select.mts) |
+| [02.2 · Which two count?](index.html#2) | How many results does each order deliver? | Raise the minimum length from two to three. | [Compare the orders](02/02-2-order.mts) |
+| [02.3 · Who asks for the next card?](index.html#3) | How many cards does each reader inspect? | Set the minimum to four. How does each reader learn that the deck ended? | [Count the reads](02/02-3-reads.mts) |
+
+## Check your reasoning
+
+The raw cards are `"B"`, `" Be "`, `"Ber"` and `"Bern"`. The display uses `␣` for a space. A card with three spaces produces `""`, an empty string. A space between two letters survives trimming.
+
+| C# · LINQ to Objects | TypeScript · RxJS | Which decision does it make? |
+| --- | --- | --- |
+| `.Select(s => s.Trim())` | `map(trim)` | What should each value become? |
+| `.Where(useful)` | `filter(useful)` | Which values qualify? |
+| `.Take(2)` | `take(2)` | When have two values reached this point? |
+
+Use the original four cards and count characters **after trimming**. A counts cards before checking them. B counts only the matches. Each query starts a fresh run.
+
+| Minimum | A · Limit first | B · Filter first | Cards read by A / B |
+| --- | --- | --- | --- |
+| 1 | B, Be | B, Be | 2 / 2 |
+| 2 | Be | Be, Ber | 2 / 3 |
+| 3 | No matches | Ber, Bern | 2 / 4 |
+| 4 | No matches | Bern | 2 / 4 |
+
+Sample 02.3 starts with the same four **already trimmed** cards. It compares the two ways of reading them for query B. The iterator loop calls `next()` for each card. The Observable subscriber connects once. Its array source then delivers each value, and `tap(read)` counts it before the filter. On the second match the loop stops asking and `take(2)` completes the output and closes its upstream connection. Neither query shares an execution.
+
+With a four-character minimum, only Bern passes. A fifth call to the iterator reports `done` without another card. The Observable sends `complete` after its fourth card. What if the source stays silent after Be and never completes? The filter-first query with the two-character minimum still needs a second match. The tests check both endings with a virtual clock.
+
+## Optional TypeScript workflow
+
+Use Node.js 22 or later in the `samples` folder. The first command may require an internet connection.
+
+```bash
+npm ci
+npm test
+npm run demo:02
+```
+
+The [12 tests](02/module.test.mts) cover whitespace, order, private subscriptions, exact closing times, silence, partial results and source reads. The [console demo](02/demo.mts) prints the default run and two variations.
+
+After editing the TypeScript, run `npm test` and `node build-browser.mjs`, then reload the lab. The build refreshes the generated code and source listings. The predictions and explanations in `assets/lab.js` refer to the supplied cards and rules.
+
+Hans Schenker · Author and teaching direction  
+ChatGPT (OpenAI) · AI co-author  
+[RxJS 7.8.2 · Apache License 2.0](assets/RXJS-LICENSE.txt)

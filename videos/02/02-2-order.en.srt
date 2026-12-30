@@ -1,0 +1,158 @@
+1
+00:00:00,400 --> 00:00:04,900
+Two clerks sit down
+with the same four search cards.
+
+2
+00:00:05,200 --> 00:00:09,850
+I ask each of them for the first
+two useful searches.
+
+3
+00:00:10,150 --> 00:00:13,900
+One clerk hands me a single card.
+
+4
+00:00:14,250 --> 00:00:17,550
+The other hands me a pair.
+
+5
+00:00:19,440 --> 00:00:22,000
+Where did the extra card come from?
+
+6
+00:00:22,900 --> 00:00:27,250
+Both clerks trim the text
+before they measure it.
+
+7
+00:00:27,600 --> 00:00:32,300
+And they agree that a useful search
+has at least two characters.
+
+8
+00:00:32,600 --> 00:00:36,300
+That rules out the first card,
+a single B.
+
+9
+00:00:36,580 --> 00:00:38,450
+The other three are long enough.
+
+10
+00:00:39,990 --> 00:00:43,290
+So far, the clerks agree on every card.
+
+11
+00:00:44,360 --> 00:00:46,840
+Give each clerk two counters.
+
+12
+00:00:48,800 --> 00:00:53,150
+The first puts a counter
+on every card she reads.
+
+13
+00:00:53,600 --> 00:00:58,500
+The second spends one only
+when a card passes the test.
+
+14
+00:00:58,850 --> 00:01:01,700
+Pause here. Try it yourself.
+
+15
+00:01:02,000 --> 00:01:05,350
+Which card gets the last
+counter in each row?
+
+16
+00:01:06,320 --> 00:01:10,090
+The first clerk puts one
+counter on the letter B.
+
+17
+00:01:11,100 --> 00:01:15,300
+The second goes on
+the card that reads B, E.
+
+18
+00:01:15,670 --> 00:01:18,650
+Now she’s out of counters.
+She stops reading.
+
+19
+00:01:20,150 --> 00:01:23,500
+The single letter fails the test.
+
+20
+00:01:23,800 --> 00:01:26,650
+Only the two-letter search gets through.
+
+21
+00:01:27,400 --> 00:01:31,750
+Watch the second clerk.
+That first card costs her nothing.
+
+22
+00:01:32,030 --> 00:01:35,530
+She spends her first counter
+on the two-letter search.
+
+23
+00:01:36,710 --> 00:01:40,980
+She still has one left,
+so she reads the third card.
+
+24
+00:01:41,780 --> 00:01:44,980
+Three letters. That’s her second match.
+
+25
+00:01:45,950 --> 00:01:48,650
+Neither clerk gets as far as Bern.
+
+26
+00:01:49,400 --> 00:01:53,650
+In the first pipeline,
+take comes before filter.
+
+27
+00:01:54,050 --> 00:01:58,300
+So it counts every input,
+even one that filter rejects.
+
+28
+00:01:59,100 --> 00:02:02,640
+Move take to the right of filter.
+
+29
+00:02:02,900 --> 00:02:06,500
+Now only matches reach the counter.
+
+30
+00:02:07,320 --> 00:02:11,180
+To read a limit, ask what comes into it.
+
+31
+00:02:11,900 --> 00:02:16,300
+Open the second sample and
+change the minimum to three.
+
+32
+00:02:16,650 --> 00:02:20,100
+Keep both counters.
+Predict the two results.
+
+33
+00:02:22,600 --> 00:02:26,300
+The first clerk gets no matches at all.
+
+34
+00:02:26,650 --> 00:02:30,650
+The second keeps the last
+two cards, including Bern.
+
+35
+00:02:31,360 --> 00:02:33,450
+How many cards did she read?

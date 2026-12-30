@@ -1,0 +1,677 @@
+[
+  {
+    "number": "02.1",
+    "stem": "02-1-select",
+    "title": "What did LINQ let us ask?",
+    "role": "Intuition",
+    "scenes": [
+      {
+        "title": "Four edits at the ticket desk",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.45,
+            "end": 4.6,
+            "line": "A traveller is looking for a train to Bern."
+          },
+          {
+            "start": 5,
+            "end": 9.6,
+            "line": "The station finder saves four edits along the way."
+          },
+          {
+            "start": 9.96,
+            "end": 12.58,
+            "line": "We’ve put each one on a card."
+          },
+          {
+            "start": 14,
+            "end": 17.55,
+            "line": "Look closely at the second card."
+          },
+          {
+            "start": 18,
+            "end": 21.45,
+            "line": "Can you see what’s hiding there?"
+          }
+        ]
+      },
+      {
+        "title": "The spaces around Be",
+        "seconds": 21,
+        "cues": [
+          {
+            "start": 0.38,
+            "end": 4.9,
+            "line": "There’s a space on either side of the two letters."
+          },
+          {
+            "start": 5.3,
+            "end": 9.5,
+            "line": "The quotation marks show where the text begins and ends."
+          },
+          {
+            "start": 9.9,
+            "end": 14.8,
+            "line": "We want a clean copy of every search, in the original order."
+          },
+          {
+            "start": 15.2,
+            "end": 18.3,
+            "line": "Which cards should we keep?"
+          },
+          {
+            "start": 18.6,
+            "end": 20.55,
+            "line": "Which should we change?"
+          }
+        ]
+      },
+      {
+        "title": "What LINQ brought to C#",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.65,
+            "line": "Microsoft gave C# programmers a way to ask questions like this."
+          },
+          {
+            "start": 4.98,
+            "end": 8.75,
+            "line": "It’s called LINQ, short for Language Integrated Query."
+          },
+          {
+            "start": 9.15,
+            "end": 13.65,
+            "line": "For a list of strings, we can start with just one operation."
+          },
+          {
+            "start": 14,
+            "end": 17.8,
+            "line": "Select says what to produce for each entry."
+          },
+          {
+            "start": 18.05,
+            "end": 21.55,
+            "line": "Here, we ask for its trimmed text."
+          }
+        ]
+      },
+      {
+        "title": "Follow the second card",
+        "seconds": 21.5,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.35,
+            "line": "Follow the second card through that rule."
+          },
+          {
+            "start": 4.65,
+            "end": 8.55,
+            "line": "Trim removes the spaces at the two ends."
+          },
+          {
+            "start": 8.95,
+            "end": 12.5,
+            "line": "What’s left? The letters B and E."
+          },
+          {
+            "start": 12.9,
+            "end": 16.6,
+            "line": "The other three cards had clean edges already."
+          },
+          {
+            "start": 17,
+            "end": 21,
+            "line": "We keep all four, even the single letter B."
+          }
+        ]
+      },
+      {
+        "title": "From Select to map",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.35,
+            "end": 4.65,
+            "line": "Now read the same request in RxJS."
+          },
+          {
+            "start": 5.05,
+            "end": 9.1,
+            "line": "Our function, trim, knows what to do with a string."
+          },
+          {
+            "start": 9.55,
+            "end": 13.65,
+            "line": "The map operator applies that function to each value."
+          },
+          {
+            "start": 14.05,
+            "end": 18.35,
+            "line": "The pipeline describes the work. We subscribe to run it."
+          },
+          {
+            "start": 18.8,
+            "end": 22.4,
+            "line": "This saved list delivers all four values immediately."
+          }
+        ]
+      },
+      {
+        "title": "A sequence you can use again",
+        "seconds": 21.5,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.4,
+            "line": "Now the ticket clerk wants to leave out short searches."
+          },
+          {
+            "start": 4.8,
+            "end": 8.9,
+            "line": "Do we have to rewrite the part that cleans the text?"
+          },
+          {
+            "start": 9.7,
+            "end": 13.65,
+            "line": "We can feed the cleaned sequence into another step."
+          },
+          {
+            "start": 14.05,
+            "end": 17.7,
+            "line": "In LINQ it’s Where. In RxJS it’s filter."
+          },
+          {
+            "start": 18.36,
+            "end": 21.11,
+            "line": "That’s what makes these queries composable."
+          }
+        ]
+      },
+      {
+        "title": "Try a card with only spaces",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.55,
+            "line": "Open the first sample. Try a card with only spaces."
+          },
+          {
+            "start": 4.95,
+            "end": 9.8,
+            "line": "After trimming, will you see three values, or four?"
+          },
+          {
+            "start": 12.2,
+            "end": 15.85,
+            "line": "You still get four. One is an empty string."
+          },
+          {
+            "start": 16.2,
+            "end": 19.75,
+            "line": "An empty string is a value you can count."
+          },
+          {
+            "start": 20.05,
+            "end": 22.55,
+            "line": "Should it use up a place?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": "02.2",
+    "stem": "02-2-order",
+    "title": "Which two count?",
+    "role": "Specification",
+    "scenes": [
+      {
+        "title": "Two requests at the same desk",
+        "seconds": 22.5,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.9,
+            "line": "Two clerks sit down with the same four search cards."
+          },
+          {
+            "start": 5.2,
+            "end": 9.85,
+            "line": "I ask each of them for the first two useful searches."
+          },
+          {
+            "start": 10.15,
+            "end": 13.9,
+            "line": "One clerk hands me a single card."
+          },
+          {
+            "start": 14.25,
+            "end": 17.55,
+            "line": "The other hands me a pair."
+          },
+          {
+            "start": 19.44,
+            "end": 22,
+            "line": "Where did the extra card come from?"
+          }
+        ]
+      },
+      {
+        "title": "What counts as useful?",
+        "seconds": 21.5,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.75,
+            "line": "Both clerks trim the text before they measure it."
+          },
+          {
+            "start": 5.1,
+            "end": 9.8,
+            "line": "And they agree that a useful search has at least two characters."
+          },
+          {
+            "start": 10.1,
+            "end": 13.8,
+            "line": "That rules out the first card, a single B."
+          },
+          {
+            "start": 14.08,
+            "end": 15.95,
+            "line": "The other three are long enough."
+          },
+          {
+            "start": 17.49,
+            "end": 20.79,
+            "line": "So far, the clerks agree on every card."
+          }
+        ]
+      },
+      {
+        "title": "Which cards use up the limit?",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.36,
+            "end": 2.84,
+            "line": "Give each clerk two counters."
+          },
+          {
+            "start": 4.8,
+            "end": 9.15,
+            "line": "The first puts a counter on every card she reads."
+          },
+          {
+            "start": 9.6,
+            "end": 14.5,
+            "line": "The second spends one only when a card passes the test."
+          },
+          {
+            "start": 14.85,
+            "end": 17.7,
+            "line": "Pause here. Try it yourself."
+          },
+          {
+            "start": 18,
+            "end": 21.35,
+            "line": "Which card gets the last counter in each row?"
+          }
+        ]
+      },
+      {
+        "title": "Limit the inputs first",
+        "seconds": 21,
+        "cues": [
+          {
+            "start": 0.32,
+            "end": 4.09,
+            "line": "The first clerk puts one counter on the letter B."
+          },
+          {
+            "start": 5.1,
+            "end": 9.3,
+            "line": "The second goes on the card that reads B, E."
+          },
+          {
+            "start": 9.67,
+            "end": 12.65,
+            "line": "Now she’s out of counters. She stops reading."
+          },
+          {
+            "start": 14.15,
+            "end": 17.5,
+            "line": "The single letter fails the test."
+          },
+          {
+            "start": 17.8,
+            "end": 20.65,
+            "line": "Only the two-letter search gets through."
+          }
+        ]
+      },
+      {
+        "title": "Limit the matches instead",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.75,
+            "line": "Watch the second clerk. That first card costs her nothing."
+          },
+          {
+            "start": 5.03,
+            "end": 8.53,
+            "line": "She spends her first counter on the two-letter search."
+          },
+          {
+            "start": 9.71,
+            "end": 13.98,
+            "line": "She still has one left, so she reads the third card."
+          },
+          {
+            "start": 14.78,
+            "end": 17.98,
+            "line": "Three letters. That’s her second match."
+          },
+          {
+            "start": 18.95,
+            "end": 21.65,
+            "line": "Neither clerk gets as far as Bern."
+          }
+        ]
+      },
+      {
+        "title": "Read the code from left to right",
+        "seconds": 22.5,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.65,
+            "line": "In the first pipeline, take comes before filter."
+          },
+          {
+            "start": 5.05,
+            "end": 9.3,
+            "line": "So it counts every input, even one that filter rejects."
+          },
+          {
+            "start": 10.1,
+            "end": 13.64,
+            "line": "Move take to the right of filter."
+          },
+          {
+            "start": 13.9,
+            "end": 17.5,
+            "line": "Now only matches reach the counter."
+          },
+          {
+            "start": 18.32,
+            "end": 22.18,
+            "line": "To read a limit, ask what comes into it."
+          }
+        ]
+      },
+      {
+        "title": "Change the minimum",
+        "seconds": 22.5,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.8,
+            "line": "Open the second sample and change the minimum to three."
+          },
+          {
+            "start": 5.15,
+            "end": 8.6,
+            "line": "Keep both counters. Predict the two results."
+          },
+          {
+            "start": 11.1,
+            "end": 14.8,
+            "line": "The first clerk gets no matches at all."
+          },
+          {
+            "start": 15.15,
+            "end": 19.15,
+            "line": "The second keeps the last two cards, including Bern."
+          },
+          {
+            "start": 19.86,
+            "end": 21.95,
+            "line": "How many cards did she read?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": "02.3",
+    "stem": "02-3-reads",
+    "title": "Who asks for the next card?",
+    "role": "Verification",
+    "scenes": [
+      {
+        "title": "Two answers and a hidden cost",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.75,
+            "line": "Here are the first two useful searches for Bern."
+          },
+          {
+            "start": 5.15,
+            "end": 9.4,
+            "line": "You can see two cards on the desk. How many did we read?"
+          },
+          {
+            "start": 9.85,
+            "end": 13.5,
+            "line": "Before you answer, look at the original four."
+          },
+          {
+            "start": 13.85,
+            "end": 17.55,
+            "line": "We need at least two letters on each card we keep."
+          },
+          {
+            "start": 17.95,
+            "end": 21.45,
+            "line": "Did we read two, three, or all four?"
+          }
+        ]
+      },
+      {
+        "title": "Pull one card at a time",
+        "seconds": 22.5,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.55,
+            "line": "Start with an iterator over the four trimmed cards."
+          },
+          {
+            "start": 4.95,
+            "end": 8.75,
+            "line": "The reader asks for a card by calling next."
+          },
+          {
+            "start": 9.1,
+            "end": 13.7,
+            "line": "Back comes the letter B. One card read. No matches yet."
+          },
+          {
+            "start": 14.1,
+            "end": 18.1,
+            "line": "What if the reader takes a break right here?"
+          },
+          {
+            "start": 18.45,
+            "end": 22,
+            "line": "The second card stays exactly where it is."
+          }
+        ]
+      },
+      {
+        "title": "A third request",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.35,
+            "end": 4.5,
+            "line": "Call next again. This time we get two letters."
+          },
+          {
+            "start": 4.9,
+            "end": 8.35,
+            "line": "That’s one match in two reads."
+          },
+          {
+            "start": 8.75,
+            "end": 12.8,
+            "line": "A third call brings us the three-letter search."
+          },
+          {
+            "start": 13.2,
+            "end": 17.7,
+            "line": "We have our pair, so the loop makes no fourth call."
+          },
+          {
+            "start": 18.1,
+            "end": 21.55,
+            "line": "The reader decided when to ask and when to stop."
+          }
+        ]
+      },
+      {
+        "title": "Push from a saved array",
+        "seconds": 22.5,
+        "cues": [
+          {
+            "start": 0.35,
+            "end": 4.8,
+            "line": "Now use the same cards as the source of an Observable."
+          },
+          {
+            "start": 5.15,
+            "end": 9.5,
+            "line": "We build the pipeline. The read counter still says zero."
+          },
+          {
+            "start": 9.85,
+            "end": 14.25,
+            "line": "When we subscribe, the source starts sending values."
+          },
+          {
+            "start": 14.65,
+            "end": 18.1,
+            "line": "The observer never asks for each one."
+          },
+          {
+            "start": 18.45,
+            "end": 22.05,
+            "line": "This array can deliver them all in the same turn."
+          }
+        ]
+      },
+      {
+        "title": "Where to put the counter",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 1.84,
+            "end": 4.62,
+            "line": "We want to see even the cards that get rejected."
+          },
+          {
+            "start": 5,
+            "end": 9.56,
+            "line": "So put the counter before the filter. Watch both numbers."
+          },
+          {
+            "start": 9.85,
+            "end": 13.15,
+            "line": "One read, no matches. Two reads, one match."
+          },
+          {
+            "start": 13.55,
+            "end": 17.45,
+            "line": "Three reads, two matches. And there we stop."
+          },
+          {
+            "start": 17.85,
+            "end": 22.5,
+            "line": "Take completes the result and closes this connection to the source."
+          }
+        ]
+      },
+      {
+        "title": "Silence or the end?",
+        "seconds": 21.5,
+        "cues": [
+          {
+            "start": 0.35,
+            "end": 4.25,
+            "line": "Now imagine a live keyboard instead of our saved list."
+          },
+          {
+            "start": 5.42,
+            "end": 8.78,
+            "line": "After the first two cards, the traveller stops typing."
+          },
+          {
+            "start": 10.44,
+            "end": 12.93,
+            "line": "We have one match. Is the search over?"
+          },
+          {
+            "start": 14.3,
+            "end": 17.5,
+            "line": "Silence leaves room for another edit."
+          },
+          {
+            "start": 17.85,
+            "end": 21.05,
+            "line": "If the source completes, we finish with one."
+          }
+        ]
+      },
+      {
+        "title": "Check more than the answer",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.5,
+            "line": "Open the third sample. Require three letters this time."
+          },
+          {
+            "start": 4.9,
+            "end": 9.8,
+            "line": "Predict both counts before you run it. Which card ends the search?"
+          },
+          {
+            "start": 12,
+            "end": 15.85,
+            "line": "Four reads. Two matches. Bern is the last one."
+          },
+          {
+            "start": 16.25,
+            "end": 19.6,
+            "line": "The results agree. The difference is who acts first."
+          },
+          {
+            "start": 19.9,
+            "end": 22.55,
+            "line": "Who asks, and who sends?"
+          }
+        ]
+      }
+    ]
+  }
+]

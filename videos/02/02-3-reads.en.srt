@@ -1,0 +1,168 @@
+1
+00:00:00,400 --> 00:00:04,750
+Here are the first two
+useful searches for Bern.
+
+2
+00:00:05,150 --> 00:00:09,400
+You can see two cards on the desk.
+How many did we read?
+
+3
+00:00:09,850 --> 00:00:13,500
+Before you answer,
+look at the original four.
+
+4
+00:00:13,850 --> 00:00:17,550
+We need at least two letters
+on each card we keep.
+
+5
+00:00:17,950 --> 00:00:21,450
+Did we read two, three, or all four?
+
+6
+00:00:22,400 --> 00:00:26,550
+Start with an iterator over
+the four trimmed cards.
+
+7
+00:00:26,950 --> 00:00:30,750
+The reader asks for a card
+by calling next.
+
+8
+00:00:31,100 --> 00:00:35,700
+Back comes the letter B.
+One card read. No matches yet.
+
+9
+00:00:36,100 --> 00:00:40,100
+What if the reader takes
+a break right here?
+
+10
+00:00:40,450 --> 00:00:44,000
+The second card stays
+exactly where it is.
+
+11
+00:00:44,850 --> 00:00:49,000
+Call next again.
+This time we get two letters.
+
+12
+00:00:49,400 --> 00:00:52,850
+That’s one match in two reads.
+
+13
+00:00:53,250 --> 00:00:57,300
+A third call brings us
+the three-letter search.
+
+14
+00:00:57,700 --> 00:01:02,200
+We have our pair,
+so the loop makes no fourth call.
+
+15
+00:01:02,600 --> 00:01:06,050
+The reader decided when
+to ask and when to stop.
+
+16
+00:01:06,850 --> 00:01:11,300
+Now use the same cards as
+the source of an Observable.
+
+17
+00:01:11,650 --> 00:01:16,000
+We build the pipeline.
+The read counter still says zero.
+
+18
+00:01:16,350 --> 00:01:20,750
+When we subscribe,
+the source starts sending values.
+
+19
+00:01:21,150 --> 00:01:24,600
+The observer never asks for each one.
+
+20
+00:01:24,950 --> 00:01:28,550
+This array can deliver
+them all in the same turn.
+
+21
+00:01:30,840 --> 00:01:33,620
+We want to see even
+the cards that get rejected.
+
+22
+00:01:34,000 --> 00:01:38,560
+So put the counter before the filter.
+Watch both numbers.
+
+23
+00:01:38,850 --> 00:01:42,150
+One read, no matches.
+Two reads, one match.
+
+24
+00:01:42,550 --> 00:01:46,450
+Three reads, two matches.
+And there we stop.
+
+25
+00:01:46,850 --> 00:01:51,500
+Take completes the result and closes
+this connection to the source.
+
+26
+00:01:52,350 --> 00:01:56,250
+Now imagine a live keyboard
+instead of our saved list.
+
+27
+00:01:57,420 --> 00:02:00,780
+After the first two cards,
+the traveller stops typing.
+
+28
+00:02:02,440 --> 00:02:04,930
+We have one match. Is the search over?
+
+29
+00:02:06,300 --> 00:02:09,500
+Silence leaves room for another edit.
+
+30
+00:02:09,850 --> 00:02:13,050
+If the source completes,
+we finish with one.
+
+31
+00:02:13,900 --> 00:02:18,000
+Open the third sample.
+Require three letters this time.
+
+32
+00:02:18,400 --> 00:02:23,300
+Predict both counts before you run it.
+Which card ends the search?
+
+33
+00:02:25,500 --> 00:02:29,350
+Four reads. Two matches.
+Bern is the last one.
+
+34
+00:02:29,750 --> 00:02:33,100
+The results agree.
+The difference is who acts first.
+
+35
+00:02:33,400 --> 00:02:36,050
+Who asks, and who sends?
