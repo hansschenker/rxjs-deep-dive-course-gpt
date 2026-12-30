@@ -1,0 +1,62 @@
+# Module 03 · From pull to push at Microsoft
+
+[Open the offline lab](index.html) or [return to the three videos](../index.html). The lab runs directly from the extracted folder and includes RxJS 7.8.2.
+
+Choose a prediction and press **Run sample**. The browser runs the example locally and slows down the replay so you can inspect it. Use the arrows or slider to revisit a step. **Reset** clears your prediction. Change one setting and try again.
+
+| Lab | Prediction | Change one thing | TypeScript |
+| --- | --- | --- | --- |
+| [03.1 · What changes when the producer takes the initiative?](index.html#1) | Does Bern arrive before the word “after”? | Schedule Observer delivery at 10 ms. | [Compare the readers](03/03-1-initiative.mts) |
+| [03.2 · What does an Observer hear?](index.html#2) | How does the second feed end? | Try an empty feed, then cancel an open feed after A. | [Record notifications](03/03-2-notifications.mts) |
+| [03.3 · One result or many over time?](index.html#3) | Which job answers first? When can the ticket print? | Swap the jobs’ delays, then keep B open after its reply. | [Run two jobs](03/03-3-results.mts) |
+
+## 03.1 · Watch the return marker
+
+The cards are `"B"`, `"Be"`, `"Ber"` and `"Bern"`. The loop writes **before**, pulls all four and writes **after**. A fifth call to the iterator’s `next()` discovers `done`. It returns no card.
+
+The other reader writes **before**, subscribes once and writes **after** when `subscribe` returns. The array source sends all four cards and completes during that call. Both readers finish synchronously. What changed is who initiates each delivery.
+
+With `observeOn(clock, 10)`, the array is still read during subscription. **After** appears at 0 ms. The Observer receives all four values in order and then `complete`, all at 10 ms on the virtual clock.
+
+## 03.2 · Read the records
+
+The platform board gets A. What happened next? Each source notification becomes a value in the output of `materialize()`. Read the first two rows as records from each source. The final row shows what happened to the recording subscription.
+
+| Feed | Source notifications | Records | Recording subscription |
+| --- | --- | --- | --- |
+| Normal | `next(A)` → `complete` | N → C | Completes |
+| A then error | `next(A)` → `error(offline)` | N → E | Completes |
+| Empty | `complete` | C | Completes |
+| Cancellation | `next(A)` followed by silence | N | Reader unsubscribes |
+
+The failed source sends only one ending, the error. The completion that follows belongs to the recording stream. In the cancellation run, `concat(of('A'), NEVER)` stays open after A. Unsubscribing closes the connection without a terminal notification.
+
+## 03.3 · Wait for both jobs
+
+The display uses `merge` to show each answer as it arrives. The printer uses `forkJoin([a$, b$])` to collect each job’s final answer in input order. Both jobs emit a value in every run. Each experiment subscribes to its own copies of the jobs at virtual time zero. Nothing is shared.
+
+| Schedule | Display values | Printer value | Both outputs complete |
+| --- | --- | --- | --- |
+| B finishes first | B at 10 ms, A at 30 ms | [A, B] at 30 ms | 30 ms |
+| Swap finishing times | A at 10 ms, B at 30 ms | [A, B] at 30 ms | 30 ms |
+| B stays open | B at 10 ms, A at 30 ms | [A, B] at 50 ms | 50 ms |
+
+In the last run, both jobs have answered by 30 ms. B could still send another platform. The ticket prints only once B completes at 50 ms.
+
+## Optional TypeScript workflow
+
+Use Node.js 22 or later in the `samples` folder. The first command may require an internet connection.
+
+```bash
+npm ci
+npm test
+npm run demo:03
+```
+
+The [13 tests](03/module.test.mts) check iterator requests, scheduled delivery, endings, cancellation and exact virtual times. The [console demo](03/demo.mts) prints the eight lab settings and the normal feed used for comparison.
+
+After editing the TypeScript, run `npm test` and `node build-browser.mjs`, then reload the lab. The build refreshes the generated code and source listings. The predictions, diagrams and explanations in `assets/lab.js` refer to the supplied examples.
+
+Hans Schenker · Author and teaching direction  
+ChatGPT (OpenAI) · AI co-author  
+[RxJS 7.8.2 · Apache License 2.0](assets/RXJS-LICENSE.txt)

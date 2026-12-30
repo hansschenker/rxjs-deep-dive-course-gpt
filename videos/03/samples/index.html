@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112740">
+  <title>Three code samples · Module 03 · RxJS Deep Dive</title>
+  <link rel="stylesheet" href="assets/lab.css">
+  <script defer src="assets/rxjs.umd.min.js"></script>
+  <script defer src="assets/examples.js"></script>
+  <script defer src="assets/lab.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap upper">
+    <a class="brand" href="../index.html">
+      <svg width="40" height="32" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+        <path d="M4 8h32M4 24h32" stroke="#00766d" stroke-width="3"/>
+        <path d="M4 24C20 24 19 8 36 8" stroke="#e4583f" stroke-width="3"/>
+        <g fill="#112740"><circle cx="4" cy="8" r="4"/><circle cx="36" cy="8" r="4"/><circle cx="4" cy="24" r="4"/><circle cx="36" cy="24" r="4"/></g>
+      </svg>RxJS Deep Dive
+    </a>
+    <a id="video" href="../index.html">← Back to the video</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="Code samples">
+    <a href="#1"><span>03.1</span>Pull and push</a>
+    <a href="#2"><span>03.2</span>Notifications</a>
+    <a href="#3"><span>03.3</span>Two jobs</a>
+  </nav>
+  <noscript>Enable JavaScript to run the three local RxJS examples.</noscript>
+  <article>
+    <section class="setup" aria-labelledby="title">
+      <p class="eyebrow" id="tag"></p>
+      <h1 id="title"></h1>
+      <p id="story"></p>
+      <div class="variable">
+        <label for="setting" id="setting-label"></label>
+        <select id="setting"></select>
+      </div>
+      <fieldset>
+        <legend id="predict"></legend>
+        <div id="choices"></div>
+      </fieldset>
+      <div class="actions">
+        <button id="run" aria-controls="trace scene"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 1l12 7-12 7" fill="currentColor"/></svg><span>Run sample</span></button>
+        <button id="reset">Reset</button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section class="output" aria-label="Output">
+      <div class="stage">
+        <div class="meta"><span id="caption"></span><span id="position"></span></div>
+        <div id="deck"></div>
+        <div id="scene"></div>
+        <div id="controls" hidden>
+          <button id="prev" aria-label="Previous step">←</button>
+          <input type="range" id="step" min="0" value="0" aria-label="Inspect the run one step at a time">
+          <button id="next" aria-label="Next step">→</button>
+        </div>
+      </div>
+      <div id="trace"></div>
+      <p id="clock"></p>
+    </section>
+  </article>
+  <div id="takeaway" hidden>
+    <p id="why"></p>
+    <a id="advance" href="#2"></a>
+  </div>
+  <details>
+    <summary>See the TypeScript for this sample</summary>
+    <p class="details-intro" id="technical"></p>
+    <pre tabindex="0"><code id="source"></code></pre>
+    <p class="details-intro"><a id="download" download>Download this TypeScript file</a></p>
+  </details>
+  <details>
+    <summary>Run the 13 tests with Node.js</summary>
+    <p class="details-intro">This browser lab runs offline. To work on the TypeScript, open a terminal in the <code>samples</code> folder with Node.js 22 or later. The first command installs the dependencies. The last command refreshes the browser lab after edits.</p>
+    <pre tabindex="0"><code>npm ci
+npm test
+npm run demo:03
+node build-browser.mjs</code></pre>
+  </details>
+</main>
+<footer class="wrap">
+  <span><b>Hans Schenker</b> · Author and teaching direction</span>
+  <span><b>ChatGPT (OpenAI)</b> · AI co-author</span>
+  <a href="assets/RXJS-LICENSE.txt">RxJS 7.8.2 · License</a>
+</footer>
+</body>
+</html>

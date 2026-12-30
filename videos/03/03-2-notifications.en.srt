@@ -1,0 +1,168 @@
+1
+00:00:00,400 --> 00:00:04,650
+A traveller looks up
+at the departure board.
+
+2
+00:00:05,000 --> 00:00:09,250
+Both screens show the letter
+A for platform A.
+
+3
+00:00:09,650 --> 00:00:13,650
+One feed finished normally.
+The other lost its connection.
+
+4
+00:00:14,000 --> 00:00:17,900
+The last value on each screen
+looks exactly the same.
+
+5
+00:00:18,250 --> 00:00:21,600
+What would you record
+to tell the two runs apart?
+
+6
+00:00:22,400 --> 00:00:26,700
+In .NET, an Observer has three
+ways to hear from a source.
+
+7
+00:00:27,100 --> 00:00:31,100
+OnNext carries a value.
+Our value is the platform letter.
+
+8
+00:00:31,500 --> 00:00:35,350
+OnCompleted announces a normal ending.
+
+9
+00:00:35,700 --> 00:00:39,750
+OnError reports a failure
+and ends the sequence.
+
+10
+00:00:40,150 --> 00:00:43,550
+Which names do you recognise in RxJS?
+
+11
+00:00:44,400 --> 00:00:48,500
+Start with a source
+that sends just one letter.
+
+12
+00:00:48,850 --> 00:00:53,100
+When we subscribe,
+the Observer receives next with A.
+
+13
+00:00:53,500 --> 00:00:57,200
+Then it receives complete.
+That’s the entire run.
+
+14
+00:00:57,600 --> 00:01:01,800
+How many values? One.
+How many notifications?
+
+15
+00:01:03,350 --> 00:01:05,550
+Two. Count the ending as well.
+
+16
+00:01:06,400 --> 00:01:10,650
+Now let the source report
+a failure after the letter.
+
+17
+00:01:11,000 --> 00:01:15,150
+We still see A, followed by
+an error that says offline.
+
+18
+00:01:16,900 --> 00:01:19,500
+Should we expect a completion
+message after that?
+
+19
+00:01:21,250 --> 00:01:24,200
+The error has already ended this run.
+
+20
+00:01:24,550 --> 00:01:27,550
+No further values can
+reach this Observer.
+
+21
+00:01:28,460 --> 00:01:30,880
+How can we put both
+endings into a table?
+
+22
+00:01:33,050 --> 00:01:37,650
+In RxJS, materialize turns each
+notification into a value.
+
+23
+00:01:38,000 --> 00:01:42,300
+Read the kind on each record.
+N stands for next.
+
+24
+00:01:42,700 --> 00:01:46,550
+C stands for complete.
+E stands for error.
+
+25
+00:01:47,000 --> 00:01:50,600
+Now we can compare the runs
+one row at a time.
+
+26
+00:01:51,400 --> 00:01:55,950
+Look closely at the error run.
+There’s a completion here too.
+
+27
+00:01:56,300 --> 00:02:00,650
+To understand it, follow
+the two streams separately.
+
+28
+00:02:01,000 --> 00:02:04,900
+The original source ends with an error.
+
+29
+00:02:05,250 --> 00:02:09,500
+The recording stream hands
+us that error as a record.
+
+30
+00:02:09,900 --> 00:02:13,550
+Then the recording
+stream itself completes.
+
+31
+00:02:14,350 --> 00:02:18,650
+Open the second sample and
+choose the cancellation run.
+
+32
+00:02:19,000 --> 00:02:23,300
+The source sends A and stays open.
+Now the reader leaves.
+
+33
+00:02:23,650 --> 00:02:27,750
+Will the log contain
+a completion record?
+
+34
+00:02:29,450 --> 00:02:32,450
+All we see is the value record.
+
+35
+00:02:32,850 --> 00:02:36,550
+Closing a subscription doesn’t
+tell the Observer it’s complete.

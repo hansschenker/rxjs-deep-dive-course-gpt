@@ -1,0 +1,101 @@
+[
+  {
+    "duration": 162,
+    "chapters": [
+      [
+        0,
+        "Four cards and two readers"
+      ],
+      [
+        22,
+        "The fifth request"
+      ],
+      [
+        44,
+        "The connection changes direction"
+      ],
+      [
+        67,
+        "Who makes the next move?"
+      ],
+      [
+        89,
+        "Predict the order of the log"
+      ],
+      [
+        111,
+        "Synchronous push in RxJS"
+      ],
+      [
+        133,
+        "Schedule the same four cards"
+      ]
+    ]
+  },
+  {
+    "duration": 163,
+    "chapters": [
+      [
+        0,
+        "A letter on the departure board"
+      ],
+      [
+        22,
+        "Three ways to notify a reader"
+      ],
+      [
+        44,
+        "A normal ending"
+      ],
+      [
+        66,
+        "Change only the ending"
+      ],
+      [
+        88,
+        "Turn the notifications into values"
+      ],
+      [
+        111,
+        "Whose completion is it?"
+      ],
+      [
+        134,
+        "Leave before the source ends"
+      ]
+    ]
+  },
+  {
+    "duration": 162,
+    "chapters": [
+      [
+        0,
+        "Two jobs at the ticket desk"
+      ],
+      [
+        22,
+        "Read the virtual clock"
+      ],
+      [
+        44,
+        "Send each answer as it arrives"
+      ],
+      [
+        66,
+        "Print a single ticket"
+      ],
+      [
+        89,
+        "Hold one job open"
+      ],
+      [
+        111,
+        "Why the printer waits"
+      ],
+      [
+        134,
+        "Swap the finishing order"
+      ]
+    ]
+  }
+]

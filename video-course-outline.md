@@ -1,6 +1,6 @@
 # RxJS Deep Dive · Video course outline
 
-[Watch Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Run Module 01](#run-module-01) · [Run Module 02](#run-module-02) · [20-day workplan](video-workplan.md) · [Plan a session](#one-module-per-session) · [Captions and translations](#captions-and-translations) · [Course home](README.md)
+[Watch Our RxJS Journey](https://netxpert.ch/rxjs-deep-dive-course-gpt/) · [Run Module 01](#run-module-01) · [Run Module 02](#run-module-02) · [Run Module 03](#run-module-03) · [20-day workplan](video-workplan.md) · [Plan a session](#one-module-per-session) · [Captions and translations](#captions-and-translations) · [Course home](README.md)
 
 **Hans Schenker** · Author and teaching direction  
 **ChatGPT (OpenAI)** · AI co-author  
@@ -62,9 +62,11 @@ Follow Erik Meijer’s question about turning a collection query into a way of l
 
 | Video | Code sample after the video | What to check |
 | --- | --- | --- |
-| **03.1** · What changes when the producer takes the initiative? | Compare a `for...of` loop with `from(cards).subscribe(show)` over the same four cards. | The cards arrive in the same order. Both runs can finish synchronously. |
-| **03.2** · What does an Observer hear? | Use `materialize()` to compare `of('A')` with a sequence that sends A and then fails. | Read the notifications as next then complete, or next then error. |
-| **03.3** · One result or many over time? | Let B finish before A. Compare `forkJoin([a$, b$])` with `merge(a$, b$)` for two single-answer jobs. | One produces the pair `[A, B]` at closing. The other delivers B and then A. |
+| **03.1** · What changes when the producer takes the initiative? | [Compare a `for...of` loop with a subscription](labs/video-course/03/03-1-initiative.mts) over the same four cards. | The cards arrive in the same order. Both runs can finish synchronously. |
+| **03.2** · What does an Observer hear? | [Record the notifications](labs/video-course/03/03-2-notifications.mts) from `of('A')` and from a source that sends A and fails. | Read the notifications as next then complete, or next then error. |
+| **03.3** · One result or many over time? | [Let B finish before A](labs/video-course/03/03-3-results.mts). Compare `forkJoin([a$, b$])` with `merge(a$, b$)`. | One produces the pair `[A, B]` at closing. The other delivers B and then A. |
+
+**Ready offline** · [Run all three samples](#run-module-03) · [English captions, chapters and editable scenes](videos/03/README.md). Public playback is pending.
 
 [Lesson 3](lessons/03-rx-net.md) · [Task Parallel Library and Rx.NET](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/01-history-and-evolution.md#from-the-task-parallel-library-to-rxjs) · [Reactive Extensions for .NET](https://github.com/dotnet/reactive)
 
@@ -335,6 +337,21 @@ npm run demo:02
 [02.1 · Trim](labs/video-course/02/02-1-select.mts) · [02.2 · Move the limit](labs/video-course/02/02-2-order.mts) · [02.3 · Count reads](labs/video-course/02/02-3-reads.mts) · [12 tests](labs/video-course/02/module.test.mts) · [Rebuild the offline lab](videos/02/README.md)
 
 **Try one change.** Require three characters after trimming. Limiting the inputs first now yields no matches. Filtering first yields Ber and Bern. Increase the minimum to four. Both readers inspect all four cards and find only Bern. The iterator then makes one last call to discover the end. That call returns no card.
+
+## Run Module 03
+
+Use Node.js 22 or later. From the course root, run the following commands.
+
+```bash
+cd labs/video-course
+npm ci
+npm test
+npm run demo:03
+```
+
+[03.1 · Ask or receive](labs/video-course/03/03-1-initiative.mts) · [03.2 · Record the ending](labs/video-course/03/03-2-notifications.mts) · [03.3 · Wait for a pair](labs/video-course/03/03-3-results.mts) · [13 tests](labs/video-course/03/module.test.mts) · [Rebuild the offline lab](videos/03/README.md)
+
+**Try one change.** B reports the platform at 10 ms. A reports the fare at 30 ms. Keep B open until 50 ms without sending another value. The display still updates twice. The ticket prints once, at 50 ms, because the platform could still change. Both experiments start their own jobs on the same virtual clock.
 
 ## One module per session
 

@@ -1,0 +1,677 @@
+[
+  {
+    "number": "03.1",
+    "stem": "03-1-initiative",
+    "title": "What changes when the producer takes the initiative?",
+    "role": "Intuition",
+    "scenes": [
+      {
+        "title": "Four cards and two readers",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.65,
+            "line": "Remember the four search cards from the station finder?"
+          },
+          {
+            "start": 4.96,
+            "end": 9.45,
+            "line": "This time, two readers copy every card onto a blank sheet."
+          },
+          {
+            "start": 9.8,
+            "end": 13.75,
+            "line": "They finish with exactly the same four lines."
+          },
+          {
+            "start": 14.1,
+            "end": 17.8,
+            "line": "One reader pulled the cards. The other received them."
+          },
+          {
+            "start": 18.2,
+            "end": 21.65,
+            "line": "Can you tell which sheet belongs to which reader?"
+          }
+        ]
+      },
+      {
+        "title": "The fifth request",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.38,
+            "end": 4.65,
+            "line": "Watch the first reader. She asks for the next card."
+          },
+          {
+            "start": 5,
+            "end": 9.4,
+            "line": "Each request brings back one more piece of the station name."
+          },
+          {
+            "start": 9.7,
+            "end": 13.2,
+            "line": "After four requests, she has the word Bern."
+          },
+          {
+            "start": 13.55,
+            "end": 15.98,
+            "line": "How does she know there isn’t a fifth card?"
+          },
+          {
+            "start": 19,
+            "end": 21.65,
+            "line": "She has to ask one more time."
+          }
+        ]
+      },
+      {
+        "title": "The connection changes direction",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.85,
+            "line": "At Microsoft, Erik Meijer studied these two ways of reading."
+          },
+          {
+            "start": 5.2,
+            "end": 9.4,
+            "line": "In .NET, an iterator lets a reader ask for the next value."
+          },
+          {
+            "start": 9.8,
+            "end": 14,
+            "line": "An Observable lets the reader supply an Observer."
+          },
+          {
+            "start": 14.35,
+            "end": 18.6,
+            "line": "Once connected, the source sends each value to that Observer."
+          },
+          {
+            "start": 19,
+            "end": 22.55,
+            "line": "The source can also announce the end."
+          }
+        ]
+      },
+      {
+        "title": "Who makes the next move?",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.5,
+            "line": "Let’s see how that works with our second reader."
+          },
+          {
+            "start": 4.9,
+            "end": 9.4,
+            "line": "She subscribes once. The holder deals four cards in order."
+          },
+          {
+            "start": 9.8,
+            "end": 13.6,
+            "line": "Then the holder tells her the deck is empty."
+          },
+          {
+            "start": 14,
+            "end": 17.85,
+            "line": "She never has to ask for a fifth card."
+          },
+          {
+            "start": 18.2,
+            "end": 21.5,
+            "line": "Now imagine the holder deals all four at once."
+          }
+        ]
+      },
+      {
+        "title": "Predict the order of the log",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.65,
+            "line": "Does push always mean that the values arrive later?"
+          },
+          {
+            "start": 5.05,
+            "end": 9.25,
+            "line": "Write the word before, then subscribe to the saved array."
+          },
+          {
+            "start": 9.6,
+            "end": 13.85,
+            "line": "On the very next line, write the word after."
+          },
+          {
+            "start": 14.2,
+            "end": 18.25,
+            "line": "Which comes first in the log, Bern or the word after?"
+          },
+          {
+            "start": 18.6,
+            "end": 21.55,
+            "line": "Make your prediction before we run it."
+          }
+        ]
+      },
+      {
+        "title": "Synchronous push in RxJS",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.85,
+            "line": "There’s Bern, and only then do we see the word after."
+          },
+          {
+            "start": 5.2,
+            "end": 9.45,
+            "line": "The loop and the subscription both finish synchronously."
+          },
+          {
+            "start": 9.8,
+            "end": 13.65,
+            "line": "The loop asks for each card as it goes."
+          },
+          {
+            "start": 14,
+            "end": 18.15,
+            "line": "With this array, the source pushes all four during subscribe."
+          },
+          {
+            "start": 18.5,
+            "end": 21.65,
+            "line": "Speed alone can’t tell those two runs apart."
+          }
+        ]
+      },
+      {
+        "title": "Schedule the same four cards",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.35,
+            "end": 4.5,
+            "line": "Open the first sample and turn on scheduled delivery."
+          },
+          {
+            "start": 4.85,
+            "end": 9.05,
+            "line": "The word after now appears before the first card."
+          },
+          {
+            "start": 9.4,
+            "end": 13.85,
+            "line": "At ten milliseconds on our virtual clock, all four arrive in order."
+          },
+          {
+            "start": 14.2,
+            "end": 18.6,
+            "line": "We changed when they arrive. The source still pushes them."
+          },
+          {
+            "start": 19,
+            "end": 22.6,
+            "line": "Besides the cards, what else can the Observer hear?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": "03.2",
+    "stem": "03-2-notifications",
+    "title": "What does an Observer hear?",
+    "role": "Specification",
+    "scenes": [
+      {
+        "title": "A letter on the departure board",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.65,
+            "line": "A traveller looks up at the departure board."
+          },
+          {
+            "start": 5,
+            "end": 9.25,
+            "line": "Both screens show the letter A for platform A."
+          },
+          {
+            "start": 9.65,
+            "end": 13.65,
+            "line": "One feed finished normally. The other lost its connection."
+          },
+          {
+            "start": 14,
+            "end": 17.9,
+            "line": "The last value on each screen looks exactly the same."
+          },
+          {
+            "start": 18.25,
+            "end": 21.6,
+            "line": "What would you record to tell the two runs apart?"
+          }
+        ]
+      },
+      {
+        "title": "Three ways to notify a reader",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.7,
+            "line": "In .NET, an Observer has three ways to hear from a source."
+          },
+          {
+            "start": 5.1,
+            "end": 9.1,
+            "line": "OnNext carries a value. Our value is the platform letter."
+          },
+          {
+            "start": 9.5,
+            "end": 13.35,
+            "line": "OnCompleted announces a normal ending."
+          },
+          {
+            "start": 13.7,
+            "end": 17.75,
+            "line": "OnError reports a failure and ends the sequence."
+          },
+          {
+            "start": 18.15,
+            "end": 21.55,
+            "line": "Which names do you recognise in RxJS?"
+          }
+        ]
+      },
+      {
+        "title": "A normal ending",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.5,
+            "line": "Start with a source that sends just one letter."
+          },
+          {
+            "start": 4.85,
+            "end": 9.1,
+            "line": "When we subscribe, the Observer receives next with A."
+          },
+          {
+            "start": 9.5,
+            "end": 13.2,
+            "line": "Then it receives complete. That’s the entire run."
+          },
+          {
+            "start": 13.6,
+            "end": 17.8,
+            "line": "How many values? One. How many notifications?"
+          },
+          {
+            "start": 19.35,
+            "end": 21.55,
+            "line": "Two. Count the ending as well."
+          }
+        ]
+      },
+      {
+        "title": "Change only the ending",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.65,
+            "line": "Now let the source report a failure after the letter."
+          },
+          {
+            "start": 5,
+            "end": 9.15,
+            "line": "We still see A, followed by an error that says offline."
+          },
+          {
+            "start": 10.9,
+            "end": 13.5,
+            "line": "Should we expect a completion message after that?"
+          },
+          {
+            "start": 15.25,
+            "end": 18.2,
+            "line": "The error has already ended this run."
+          },
+          {
+            "start": 18.55,
+            "end": 21.55,
+            "line": "No further values can reach this Observer."
+          }
+        ]
+      },
+      {
+        "title": "Turn the notifications into values",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.46,
+            "end": 2.88,
+            "line": "How can we put both endings into a table?"
+          },
+          {
+            "start": 5.05,
+            "end": 9.65,
+            "line": "In RxJS, materialize turns each notification into a value."
+          },
+          {
+            "start": 10,
+            "end": 14.3,
+            "line": "Read the kind on each record. N stands for next."
+          },
+          {
+            "start": 14.7,
+            "end": 18.55,
+            "line": "C stands for complete. E stands for error."
+          },
+          {
+            "start": 19,
+            "end": 22.6,
+            "line": "Now we can compare the runs one row at a time."
+          }
+        ]
+      },
+      {
+        "title": "Whose completion is it?",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.95,
+            "line": "Look closely at the error run. There’s a completion here too."
+          },
+          {
+            "start": 5.3,
+            "end": 9.65,
+            "line": "To understand it, follow the two streams separately."
+          },
+          {
+            "start": 10,
+            "end": 13.9,
+            "line": "The original source ends with an error."
+          },
+          {
+            "start": 14.25,
+            "end": 18.5,
+            "line": "The recording stream hands us that error as a record."
+          },
+          {
+            "start": 18.9,
+            "end": 22.55,
+            "line": "Then the recording stream itself completes."
+          }
+        ]
+      },
+      {
+        "title": "Leave before the source ends",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.35,
+            "end": 4.65,
+            "line": "Open the second sample and choose the cancellation run."
+          },
+          {
+            "start": 5,
+            "end": 9.3,
+            "line": "The source sends A and stays open. Now the reader leaves."
+          },
+          {
+            "start": 9.65,
+            "end": 13.75,
+            "line": "Will the log contain a completion record?"
+          },
+          {
+            "start": 15.45,
+            "end": 18.45,
+            "line": "All we see is the value record."
+          },
+          {
+            "start": 18.85,
+            "end": 22.55,
+            "line": "Closing a subscription doesn’t tell the Observer it’s complete."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "number": "03.3",
+    "stem": "03-3-results",
+    "title": "One result or many over time?",
+    "role": "Verification",
+    "scenes": [
+      {
+        "title": "Two jobs at the ticket desk",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.5,
+            "line": "A ticket clerk needs two pieces of information."
+          },
+          {
+            "start": 4.95,
+            "end": 9.2,
+            "line": "Job A checks the fare. Job B finds the platform."
+          },
+          {
+            "start": 9.55,
+            "end": 13.6,
+            "line": "Both start together, but the platform comes back first."
+          },
+          {
+            "start": 14,
+            "end": 17.9,
+            "line": "Should the clerk show that answer right away?"
+          },
+          {
+            "start": 18.3,
+            "end": 21.55,
+            "line": "Or wait and print a single ticket?"
+          }
+        ]
+      },
+      {
+        "title": "Read the virtual clock",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.65,
+            "line": "Let’s put both jobs on a clock we control."
+          },
+          {
+            "start": 5,
+            "end": 9.35,
+            "line": "The platform arrives at ten milliseconds. That’s job B."
+          },
+          {
+            "start": 9.75,
+            "end": 13.85,
+            "line": "The fare arrives at thirty milliseconds. That’s job A."
+          },
+          {
+            "start": 14.25,
+            "end": 18.1,
+            "line": "For now, each job ends as soon as it answers."
+          },
+          {
+            "start": 18.5,
+            "end": 21.5,
+            "line": "Which letter will the display show first?"
+          }
+        ]
+      },
+      {
+        "title": "Send each answer as it arrives",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.45,
+            "end": 3.42,
+            "line": "For the live display, we choose merge."
+          },
+          {
+            "start": 5,
+            "end": 9.15,
+            "line": "At ten milliseconds, the traveller sees the platform."
+          },
+          {
+            "start": 9.6,
+            "end": 13.7,
+            "line": "At thirty, the fare appears as well."
+          },
+          {
+            "start": 14,
+            "end": 17.65,
+            "line": "Both jobs have finished, so the display stream completes."
+          },
+          {
+            "start": 18.1,
+            "end": 21.55,
+            "line": "It delivered two values, in arrival order."
+          }
+        ]
+      },
+      {
+        "title": "Print a single ticket",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.35,
+            "line": "Now replay those jobs for the ticket printer."
+          },
+          {
+            "start": 4.7,
+            "end": 9.2,
+            "line": "We use forkJoin, listing the fare first and the platform second."
+          },
+          {
+            "start": 9.55,
+            "end": 13.75,
+            "line": "At ten milliseconds, the printer still has nothing to print."
+          },
+          {
+            "start": 14.1,
+            "end": 18.55,
+            "line": "At thirty, it gets one pair. The fare comes first."
+          },
+          {
+            "start": 18.95,
+            "end": 22.55,
+            "line": "The positions follow the input list, even though B won the race."
+          }
+        ]
+      },
+      {
+        "title": "Hold one job open",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.35,
+            "end": 4.7,
+            "line": "Here’s a trickier run. Keep both answers at the same times."
+          },
+          {
+            "start": 5,
+            "end": 9.5,
+            "line": "Let the platform job stay open until fifty milliseconds."
+          },
+          {
+            "start": 9.85,
+            "end": 13.75,
+            "line": "At thirty, we already have both answers."
+          },
+          {
+            "start": 14.1,
+            "end": 18,
+            "line": "Is that enough for the printer to issue the ticket?"
+          },
+          {
+            "start": 18.3,
+            "end": 21.6,
+            "line": "Pause here and choose a time for each output."
+          }
+        ]
+      },
+      {
+        "title": "Why the printer waits",
+        "seconds": 23,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.85,
+            "line": "The display still gets the platform at ten and the fare at thirty."
+          },
+          {
+            "start": 5.15,
+            "end": 9.35,
+            "line": "But the platform job could still send a correction."
+          },
+          {
+            "start": 9.7,
+            "end": 13.7,
+            "line": "Only at fifty do we know its last value."
+          },
+          {
+            "start": 14.1,
+            "end": 18.75,
+            "line": "That’s when forkJoin sends the pair and completes."
+          },
+          {
+            "start": 19.15,
+            "end": 22.55,
+            "line": "The display stream also completes at fifty."
+          }
+        ]
+      },
+      {
+        "title": "Swap the finishing order",
+        "seconds": 22,
+        "cues": [
+          {
+            "start": 0.4,
+            "end": 4.5,
+            "line": "Open the third sample and swap the finishing times."
+          },
+          {
+            "start": 4.9,
+            "end": 8.6,
+            "line": "Now the fare arrives first. What changes?"
+          },
+          {
+            "start": 10.65,
+            "end": 14.3,
+            "line": "The display reverses the order of its two deliveries."
+          },
+          {
+            "start": 14.7,
+            "end": 18.4,
+            "line": "The printed ticket keeps the same two positions."
+          },
+          {
+            "start": 18.8,
+            "end": 21.55,
+            "line": "Which rule would you want for a live search?"
+          }
+        ]
+      }
+    ]
+  }
+]

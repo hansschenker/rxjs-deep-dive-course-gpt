@@ -1,0 +1,169 @@
+1
+00:00:00,400 --> 00:00:04,500
+A ticket clerk needs two
+pieces of information.
+
+2
+00:00:04,950 --> 00:00:09,200
+Job A checks the fare.
+Job B finds the platform.
+
+3
+00:00:09,550 --> 00:00:13,600
+Both start together,
+but the platform comes back first.
+
+4
+00:00:14,000 --> 00:00:17,900
+Should the clerk show
+that answer right away?
+
+5
+00:00:18,300 --> 00:00:21,550
+Or wait and print a single ticket?
+
+6
+00:00:22,400 --> 00:00:26,650
+Let’s put both jobs on
+a clock we control.
+
+7
+00:00:27,000 --> 00:00:31,350
+The platform arrives at ten
+milliseconds. That’s job B.
+
+8
+00:00:31,750 --> 00:00:35,850
+The fare arrives at thirty
+milliseconds. That’s job A.
+
+9
+00:00:36,250 --> 00:00:40,100
+For now, each job ends
+as soon as it answers.
+
+10
+00:00:40,500 --> 00:00:43,500
+Which letter will
+the display show first?
+
+11
+00:00:44,450 --> 00:00:47,420
+For the live display, we choose merge.
+
+12
+00:00:49,000 --> 00:00:53,150
+At ten milliseconds,
+the traveller sees the platform.
+
+13
+00:00:53,600 --> 00:00:57,700
+At thirty, the fare appears as well.
+
+14
+00:00:58,000 --> 00:01:01,650
+Both jobs have finished,
+so the display stream completes.
+
+15
+00:01:02,100 --> 00:01:05,550
+It delivered two values,
+in arrival order.
+
+16
+00:01:06,400 --> 00:01:10,350
+Now replay those jobs
+for the ticket printer.
+
+17
+00:01:10,700 --> 00:01:15,200
+We use forkJoin, listing the fare
+first and the platform second.
+
+18
+00:01:15,550 --> 00:01:19,750
+At ten milliseconds, the printer
+still has nothing to print.
+
+19
+00:01:20,100 --> 00:01:24,550
+At thirty, it gets one pair.
+The fare comes first.
+
+20
+00:01:24,950 --> 00:01:28,550
+The positions follow the input list,
+even though B won the race.
+
+21
+00:01:29,350 --> 00:01:33,700
+Here’s a trickier run.
+Keep both answers at the same times.
+
+22
+00:01:34,000 --> 00:01:38,500
+Let the platform job stay open
+until fifty milliseconds.
+
+23
+00:01:38,850 --> 00:01:42,750
+At thirty, we already have both answers.
+
+24
+00:01:43,100 --> 00:01:47,000
+Is that enough for the printer
+to issue the ticket?
+
+25
+00:01:47,300 --> 00:01:50,600
+Pause here and choose
+a time for each output.
+
+26
+00:01:51,400 --> 00:01:55,850
+The display still gets the platform
+at ten and the fare at thirty.
+
+27
+00:01:56,150 --> 00:02:00,350
+But the platform job could
+still send a correction.
+
+28
+00:02:00,700 --> 00:02:04,700
+Only at fifty do we know its last value.
+
+29
+00:02:05,100 --> 00:02:09,750
+That’s when forkJoin sends
+the pair and completes.
+
+30
+00:02:10,150 --> 00:02:13,550
+The display stream also
+completes at fifty.
+
+31
+00:02:14,400 --> 00:02:18,500
+Open the third sample and
+swap the finishing times.
+
+32
+00:02:18,900 --> 00:02:22,600
+Now the fare arrives first.
+What changes?
+
+33
+00:02:24,650 --> 00:02:28,300
+The display reverses the order
+of its two deliveries.
+
+34
+00:02:28,700 --> 00:02:32,400
+The printed ticket keeps
+the same two positions.
+
+35
+00:02:32,800 --> 00:02:35,550
+Which rule would you
+want for a live search?

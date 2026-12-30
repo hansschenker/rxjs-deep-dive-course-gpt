@@ -9,15 +9,15 @@
 
 ## Where to resume
 
-**Modules 01 and 02 are ready offline.** Six videos have English captions and six runnable samples. [Module 02 source and review](videos/02/README.md) · [Run the four-card examples](video-course-outline.md#run-module-02). [YouTube testing](#browser-delivery) is pending. The [original public introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) keeps its Lesson 00 address.
+**Modules 01–03 are ready offline.** Nine videos have English captions and nine runnable samples. [Module 03 source and review](videos/03/README.md) · [Run the pull and push experiments](video-course-outline.md#run-module-03). [YouTube testing](#browser-delivery) is pending. The [original public introduction](https://netxpert.ch/rxjs-deep-dive-course-gpt/) keeps its Lesson 00 address.
 
-**Next production session** · [Module 03, From pull to push at Microsoft](video-course-outline.md#module-03--from-pull-to-push-at-microsoft). Start with 03.1. Compare a loop with a subscription to the four cards. Keep the original calendar dates as targets and record actual publication separately.
+**Next production session** · [Module 04, How Rx reached JavaScript](video-course-outline.md#module-04--how-rx-reached-javascript). Start with 04.1. Trace the drag from 10 to 16 to 13. Release the mouse and check that the next move produces no displacement. Keep the original calendar dates as targets and record actual publication separately.
 
 | Progress at 30 December 2026 | Ready | Remaining |
 | --- | ---: | ---: |
-| Videos ready locally with English captions | 6 of 60 | 54 |
+| Videos ready locally with English captions | 9 of 60 | 51 |
 | Published videos with English captions | 1 of 60 | 59 |
-| Tested TypeScript samples for this series | 6 of 60 | 54 |
+| Tested TypeScript samples for this series | 9 of 60 | 51 |
 | Modules with all three pairs reviewed and published | 0 of 20 | 20 |
 
 **Module 01 · What to check in the local edition**
@@ -38,7 +38,7 @@ Open a module title for its three video titles, three code samples and expected 
 | --- | --- | --- | :---: |
 | Tue 29 Dec | [01 · Two keys and a station search](video-course-outline.md#module-01--two-keys-and-a-station-search) | Compare two runs. A stale Berlin reply at 300 ms gets corrected. At 430 ms it stays on screen. | 3/3 local · 1/3 public |
 | Wed 30 Dec | [02 · How LINQ made queries composable](video-course-outline.md#module-02--how-linq-made-queries-composable) | Move the two-card limit before and after the filter. Explain why the same inputs give one or two matches. | 3/3 local · 0/3 public |
-| Thu 31 Dec | [03 · From pull to push at Microsoft](video-course-outline.md#module-03--from-pull-to-push-at-microsoft) | Compare pulling a card with receiving it. Show how two jobs can deliver B first yet report the pair in A, B order. | 0/3 |
+| Thu 31 Dec | [03 · From pull to push at Microsoft](video-course-outline.md#module-03--from-pull-to-push-at-microsoft) | Compare pulling a card with receiving it. Show how two jobs can deliver B first yet report the pair in A, B order. | 3/3 local · 0/3 public |
 | Fri 1 Jan | [04 · How Rx reached JavaScript](video-course-outline.md#module-04--how-rx-reached-javascript) | Recreate the drag and dictionary examples. Trace which edits survive 100 ms of quiet. | 0/3 |
 
 **Part 1 review** · Aim for 12 published pairs across 4 modules by Fri 1 Jan. Review production time and check the first twelve playback links.
@@ -89,9 +89,9 @@ Open a module title for its three video titles, three code samples and expected 
 
 ## Can we finish in 20 days?
 
-**30 December pace check.** Module 02 took one session to produce three videos and three tested samples. It adds 8 min 2.5 s of viewing. The remaining 54 videos would run for about 2 h 25 min at this pace.
+**30 December pace check.** Module 03 adds 8 min 7 s of viewing. The 51 remaining videos would run for about 2 h 18 min at the same average length.
 
-**Forecast.** Local production is on the calendar with 18 modules in 18 daily sessions remaining. Only the original 01.1 is public. The 17 January target for local production still fits. A date for public completion depends on hosting and playback review. Check both counts again after Module 04.
+**Forecast.** Local production is one module ahead of the calendar. There are 17 modules left and 18 calendar days from 31 December through 17 January. Only the original 01.1 is public. The date for public completion depends on hosting and playback review. Check both counts again after Module 04.
 
 If work carries over, finish the first incomplete pair before advancing. Keep the original dates visible. Add a revised finish date to the log using the number of sessions actually needed per module. For example, one extra session moves the finish to 18 January. Reuse tested labs and the same player and drawing templates to save time. Keep the caption, code and playback checks.
 
@@ -138,6 +138,7 @@ Extract each module ZIP directly into **videos**. Each archive has one top-level
 | 28 Dec 2026 | Setup. [01.1 published](https://netxpert.ch/rxjs-deep-dive-course-gpt/). [Opening video check](videos/check-journey.mjs) passed for the original MP4, 51 matching cues and eight chapter starts. All four [sample tests](labs/video-course/01/module.test.mts) passed. Offline bundle tested with all eight chapters, English captions and SRT and WebVTT import. | Baseline only. First full pace check on 30 Dec. | 01.2, then 01.3. |
 | 28 Dec 2026 | Module 01 ready locally. Three 1080p videos with closing credits, 22 chapters and 121 matching English cues. The offline player, interactive [TypeScript examples](labs/video-course/01/) and [four tests](labs/video-course/01/module.test.mts) passed. | 8 min 6 s of viewing. Production started ahead of schedule. Publication of the new editions is pending. | YouTube testing for 01.1–01.3. Next production is 02.1. |
 | 30 Dec 2026 | [Module 02](videos/02/README.md) ready offline. Three narrated 1080p videos, 21 chapters and 105 English cues. All [12 new tests](labs/video-course/02/module.test.mts) and four earlier tests passed. Checked all chapter seeks, caption import and links to the lab. | About 25 minutes from setup through local review, with overlapping tasks. [Timing and checks](videos/02/README.md#local-review). Three new videos await public playback. | 03.1, then 03.2 and 03.3. Check YouTube playback for the earlier modules when links are available. |
+| 30 Dec 2026 | [Module 03](videos/03/README.md) ready offline. Three narrated 1080p videos, 21 chapters and 105 English cues. All [13 new tests](labs/video-course/03/module.test.mts) and 16 earlier tests passed. Checked the extracted player and all eight lab settings. | About 19 minutes through [local review](videos/03/README.md#local-review). 8 min 7 s of viewing. Local production is one module ahead. No new public videos. | 04.1, then 04.2 and 04.3. Check hosted playback when links are available. |
 
 Add one row per session with the date, pairs published, links to playback and test evidence, time spent, any blocker, the current forecast and the next unfinished pair.
 

@@ -4,6 +4,8 @@
 
 **Learning goal** · Explain the difference between asking for the next value and receiving a notification. Show how first-class event sources let a single rule work across APIs. Translate an old timing example by predicting its behavior.
 
+**Module 03 · From pull to push at Microsoft** · [Videos and English captions](../videos/03/README.md) · [Run all three examples](../video-course-outline.md#run-module-03)
+
 ## Run the card exercise twice
 
 Place the four cards from Lesson 2 face down. Put the reader on one side of the table and the holder on the other. One presenter can play both parts by moving a small marker.
@@ -17,6 +19,16 @@ Place the four cards from Lesson 2 face down. Put the reader on one side of the 
 Speed and initiative are separate. Show the .NET and JavaScript names on page 18. Trace the connection towards the source and the delivered values back towards the reader. Take the address away. The reader can leave without being told that the producer has run out of cards.
 
 **Follow the types** · [From Iterable to Observable](iterable-to-observable.md) develops these two rounds in six steps. Ask the reader to request a fifth card. Who announces the end in round two? [Try the station experiment](iterable-to-observable.md#rxjs-experiment) to see what changes when just one reader leaves.
+
+### Three predictions to check
+
+| Ask before running | What to watch |
+| --- | --- |
+| [03.1 · Does Bern arrive before the call returns?](../labs/video-course/03/03-1-initiative.mts) | The array sends all four cards during subscription. Schedule delivery for 10 ms. The call returns first, while the source still decides what to send. |
+| [03.2 · Can two boards show A and tell different stories?](../labs/video-course/03/03-2-notifications.mts) | Read the source records from `materialize()`. One ends in C and the other in E. Closing an open connection creates neither record. |
+| [03.3 · Can we print the ticket as soon as both jobs have replied?](../labs/video-course/03/03-3-results.mts) | With both answers in hand at 30 ms, keep B open until 50 ms. The display has shown both replies, yet the printer still waits for B to finish. |
+
+In .NET the reader calls `MoveNext()` and reads `Current` on success. In the push version the reader registers an Observer. The source can now call `OnNext` for a value and `OnCompleted` or `OnError` for an ending. The cards and tickets translate that idea into RxJS 7.8.2. See [Erik Meijer’s account of the duality](https://csl.stanford.edu/~christos/pldi2010.fit/meijer.duality.pdf) and the [six-step derivation](iterable-to-observable.md).
 
 ## One unifying interface for event sources
 
