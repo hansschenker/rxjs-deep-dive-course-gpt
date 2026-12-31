@@ -59,6 +59,12 @@ The traveller switches to French ten milliseconds after the second station query
 
 Three departure days give six valid trips. Why does a reader see all six under every policy in the first run? Allow just one pair through every 10 ms per row. Now look for `(2,2)` and `(1,3)`.
 
+### Pattern Matching in TypeScript
+
+[Read the lesson](lessons/pattern-matching.md) · [Try the worksheet](lessons/pattern-matching.md#worksheet) · [Download the offline replay](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/pattern-matching/Pattern-Matching-Lab.html) · [Run the TypeScript lab](labs/pattern-matching/README.md)
+
+The counter is quiet at 50 ms and 70 ms. At which instant does the counting rule still run? Match four pairs, predict the deliveries to two readers and let the compiler find two missing decisions when you add reset.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2

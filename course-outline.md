@@ -69,6 +69,8 @@ Two views watch the same button. A late view should see the current count. Closi
 
 **Try it** · Follow [the shared counter](lessons/CF-30-odersky.md#from-a-button-to-a-sequence-of-counts) and [its lifetime check](labs/CF-30/CF-30.readers.test.mts). Then compare [CF-25’s moving symbol](lessons/CF-25.md#1--redirect) with [Lesson 4’s paginated search](lessons/04-first-principles.md#read-the-pipeline-after-the-predictions). Point to the state that survives a change of Branch and the state that starts over.
 
+**Pattern Matching in TypeScript** · [Predict what each reader sees](lessons/pattern-matching.md#worksheet) when the counter pauses and the first reader leaves. [Run the experiment](labs/pattern-matching/README.md) and add a reset action. Which decisions can the compiler check?
+
 ## Level 2 · Reactive Programming
 
 **How do we compose reactions over time?** Give the reader a source that can deliver information later.
