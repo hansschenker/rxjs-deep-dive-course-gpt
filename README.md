@@ -83,6 +83,12 @@ The display shows 15 km. Can the sponsor print a receipt yet? Extract the recurs
 
 Start at 3. The source delivers “add one” and then “double”. Why does one reader show 8 while another shows 7? Reverse the rules, remove both or change how the source ends. Check which readers have an answer to show.
 
+### Curried RxJS OperatorFunctions
+
+[Read the lesson](lessons/curried-operator-functions.md) · [Make a prediction](lessons/curried-operator-functions.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/curried-operator-functions/Curried-Operator-Functions-Lab.html) · [Run the RxJS lab](labs/curried-operator-functions/README.md)
+
+Two accounts use one update rule. Can they start at different balances? Compare `scan(sum, 10)` with `stagedScan(sum)(10)`, then find out why moving a two-message limit changes what a late reader sees.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2

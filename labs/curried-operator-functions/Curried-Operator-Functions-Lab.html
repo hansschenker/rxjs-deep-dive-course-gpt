@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does currying let us reuse? · RxJS Deep Dive</title>
+<style>
+:root{--ink:#132f47;--teal:#00685d;--line:#c8d7de;--muted:#486276;--gold:#ffcf6b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f6f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:auto;padding:18px 0 24px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;font-size:.9rem}
+header span{text-align:right;color:var(--muted)}
+svg{width:32px;vertical-align:middle;margin-right:8px}
+p,h2,h3{margin:0}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em;line-height:1.13;margin:22px 0 8px}
+h2{font-size:1.18rem;letter-spacing:-.02em}
+h3{font-size:1.03rem}
+section{margin:18px 0;border-radius:15px;padding:20px 22px;border:1px solid var(--line);background:white}
+code{font:.94em/1.55 var(--mono);overflow-wrap:anywhere}
+.board{color:white;background:var(--ink);border-color:var(--ink)}
+.board p{color:#d6e6ec;font-size:.94rem;margin:5px 0}
+.board code,.board h2 span{color:var(--gold)}
+label{font-size:.91rem;font-weight:650}
+select,button{min-height:42px;font:650 .94rem system-ui,sans-serif;color:var(--ink);background:white;border:1px solid #a5bbc6;border-radius:8px;padding:7px 10px;cursor:pointer}
+select{margin-left:8px}
+select:hover,button:hover{box-shadow:inset 0 0 0 2px #6caaa4}
+:focus-visible{outline:3px solid #167bdc;outline-offset:3px}
+.board :focus-visible{outline-color:white}
+#seed{background:#23475f;border-color:#7291a4;color:white}
+.trace{display:grid;grid-template-columns:2.5fr repeat(3,1fr);gap:8px;align-items:center;margin-top:15px}
+.trace>*{min-width:0}
+.trace span,.trace b{text-align:center}
+.trace span{font:600 1rem/36px var(--mono);color:#d6e6ec;border-bottom:1px solid #668397}
+.trace b{background:#b8eddc;color:var(--ink);font:700 1.08rem/40px var(--mono);border-radius:6px}
+.trace small{font-weight:600;color:#d6e6ec}
+.trace code{display:block;color:white}
+#calls{margin:14px 0 0}
+#reuse{border-top:1px solid #426078;margin-top:12px;padding-top:10px}
+section>p{margin-top:6px;color:var(--muted)}
+ol{display:flex;padding:0;list-style:none;margin:14px 0;gap:2px}
+li{flex:1;position:relative;isolation:isolate;text-align:center;min-width:0}
+li:before{position:absolute;content:"";inset:18px -2px auto;border-top:2px solid var(--line);z-index:-1}
+li:first-child:before{left:50%}
+li:last-child:before{right:50%}
+li b{display:inline-block;font:700 1rem/38px var(--mono);min-width:38px;background:#d8f1ea;color:var(--teal);border-radius:30px}
+li.join b{font:650 .86rem/38px system-ui,sans-serif;padding:0 10px;background:#e4ebf1;color:var(--ink)}
+li span{display:block;color:var(--muted);margin-top:3px;font-size:.85rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{border:1px solid var(--line);padding:12px 15px 15px;border-radius:10px}
+article code{display:block;color:var(--teal);margin:4px 0 10px;font-weight:650}
+article label{display:flex;align-items:center;justify-content:space-between;gap:5px}
+article select{flex:1;max-width:180px}
+article p{font-size:.92rem;margin-top:10px}
+article p strong{display:block;color:var(--teal);margin-bottom:3px}
+nav{margin-top:14px;flex-wrap:wrap}
+#check{background:var(--teal);color:white;border-color:var(--teal)}
+#score{font-size:.91rem;color:var(--muted);flex:1 1 230px}
+#key{background:#eaf4f1;border-left:4px solid var(--teal);padding:10px 14px;color:var(--ink);margin-top:14px}
+footer{font-size:.87rem;color:var(--muted)}
+footer p+p{margin-top:5px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:740px){
+  .row{align-items:flex-start;flex-direction:column;gap:6px}
+  .pair{grid-template-columns:1fr}
+  section{padding:15px}
+  .trace{grid-template-columns:2.3fr repeat(3,1fr)}
+}
+@media(max-width:530px){
+  header{font-size:.79rem}
+  svg{display:none}
+  section{padding:13px}
+  .trace{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .trace div{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:4px}
+  .trace code{font-size:.85rem}
+  .trace b{line-height:34px}
+  li.join b{padding:0 3px;font-size:.73rem}
+  li span{font-size:.78rem}
+  article{padding:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#132f47"/><path d="M5 16h22" stroke="white" stroke-width="2"/><circle cx="8" cy="16" r="3" fill="white"/><circle cx="17" cy="16" r="4" fill="#ffcf6b"/><path d="M25 10v12" stroke="white" stroke-width="2"/></svg>RxJS Deep Dive</b>
+<span>FP101x · Offline worksheet</span>
+</header>
+<h1>What does currying let us reuse?</h1>
+<p>Choose an opening balance and compare two ways to add each deposit. Here <code>stagedScan</code> names the strict version of <code>scan</code>.</p>
+<noscript>Enable JavaScript to use the offline teaching model.</noscript>
+<section class="board" aria-labelledby="first">
+<div class="row">
+<div>
+<h2 id="first"><span>01</span> · Fix the update rule</h2>
+<p><code>const totalsFrom = stagedScan(sum)</code></p>
+</div>
+<label>Opening balance<select id="seed"><option value="10">10</option><option value="0">0</option><option value="-5">−5</option><option value="">No seed</option></select></label>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="trace">
+<div><small>Deposits in order</small><code>of(1, 2, 3)</code></div><span>+1</span><span>+2</span><span>+3</span>
+<div><small>One call</small><code id="one"></code></div><b></b><b></b><b></b>
+<div><small>Strict stages</small><code id="stages"></code></div><b></b><b></b><b></b>
+</div>
+<p id="calls"></p>
+<p id="reuse"></p>
+</div>
+</section>
+<section aria-labelledby="second">
+<h2 id="second">02 · Who counts the two values?</h2>
+<p>Now A and B subscribe to one shared stream. B joins at 2 ms, after <code>a</code>. There is no replay. Predict what B receives in each pipeline.</p>
+<ol aria-label="Scheduled events in order. Spacing is schematic.">
+<li class="join"><b>A joins</b><span>0 ms</span></li>
+<li><b>a</b><span>1 ms</span></li>
+<li class="join"><b>B joins</b><span>2 ms</span></li>
+<li><b>b</b><span>3 ms</span></li>
+<li><b>c</b><span>5 ms</span></li>
+</ol>
+<div class="pair">
+<article>
+<h3>Share first</h3>
+<code>source$.pipe(share(), take(2))</code>
+<label>B receives<select id="after" aria-label="B receives when share comes first"></select></label>
+<p id="perReader" hidden><strong></strong>Each reader counts separately. A finishes at 3 ms after a and b. B receives b and c. The last reader leaves at 5 ms and the source connection closes.</p>
+</article>
+<article>
+<h3>Take first</h3>
+<code>source$.pipe(take(2), share())</code>
+<label>B receives<select id="before" aria-label="B receives when take comes first"></select></label>
+<p id="perSource" hidden><strong></strong>Both readers share one count. The second value, b, completes the stream for both at 3 ms. The source connection closes before c.</p>
+</article>
+</div>
+<nav aria-label="Check both predictions">
+<p id="score" role="status">Choose a prediction for each pipeline.</p>
+<button id="reset">Reset</button>
+<button id="check" aria-controls="perReader perSource key" aria-expanded="false">Reveal results</button>
+</nav>
+<p id="key" hidden><strong>Reusing a function shares a decision. Sharing a stream shares an execution.</strong> Both call styles give the same traces. Moving <code>take(2)</code> changes whose values it counts.</p>
+</section>
+<footer>
+<p>This offline teaching model calculates running totals and illustrates the two tested timelines. Run the <a href="README.md">RxJS 7.8.2 experiment</a> to verify them. Return to the <a href="../../lessons/curried-operator-functions.md">course lesson</a>.</p>
+<p>Hans Schenker · Author and teaching direction &nbsp; · &nbsp; ChatGPT (OpenAI) · AI co-author</p>
+</footer>
+</main>
+<script>
+const get = id => document.getElementById(id)
+const sum = (s,n) => s+n
+const amounts = [1,2,3]
+// A finite model of seeded scan. Each application creates its own running state.
+const stagedScan = update => seed => values => {
+  let state = seed
+  return values.map(value => state = update(state,value))
+}
+const totalsFrom = stagedScan(sum)
+const noSeed = ([first,...tail]) => [first,...totalsFrom(first)(tail)]
+const scan = (update,seed) => values => {
+  const results = []
+  values.reduce((state,n) => {
+    const next = update(state,n)
+    results.push(next)
+    return next
+  },seed)
+  return results
+}
+function balances() {
+  const seed = get('seed').value
+  const provided = seed !== ''
+  get('one').textContent = provided ? 'scan(sum, '+seed+')' : 'scan(sum)'
+  get('stages').textContent = provided ? 'stagedScan(sum)('+seed+')' : 'stagedScan.at(1)(sum)'
+  const one = provided ? scan(sum,Number(seed)) : noSeed
+  const strict = provided ? totalsFrom(Number(seed)) : noSeed
+  const cells = [...one(amounts),...strict(amounts)]
+  document.querySelectorAll('.trace b').forEach((cell,i)=>cell.textContent=cells[i])
+  get('calls').textContent = provided ?
+    'Three updates. The seed '+seed+' is the starting state. The first deposit produces the first emission.' :
+    'Two updates. The first value passes through unchanged. Compare this with a seed of 0.'
+  get('reuse').textContent = provided ?
+    'Use totalsFrom('+seed+') in one pipeline and totalsFrom('+(seed==='10'?'0':'10')+') in another. Each subscription to this unshared source starts with its own balance.' :
+    'In strict mode, .at(1) selects the path with just the update. The next argument after sum is the source.'
+}
+const questions = [
+  ['after','perReader','b, c','5 ms'],
+  ['before','perSource','b','3 ms']
+]
+function hide() {
+  get('check').setAttribute('aria-expanded','false')
+  get('check').textContent = 'Reveal results'
+  get('key').hidden = true
+  let filled = 0
+  for(const [input,panel] of questions) {
+    get(panel).hidden = true
+    if(get(input).value) filled++
+  }
+  get('score').textContent = filled===2 ? 'Both predictions are ready.' : 'Choose a prediction for each pipeline.'
+}
+function reveal() {
+  if(!get('key').hidden) return hide()
+  let correct = 0
+  for(const [input,panel,answer,time] of questions) {
+    const choice = get(input).value
+    const match = choice === answer
+    if(match) correct++
+    get(panel).firstElementChild.textContent = (choice ? (match ? 'Correct' : 'Review')+' · ' : '')+'B sees '+answer+' · Closes at '+time
+    get(panel).hidden = false
+  }
+  const attempts = questions.filter(([id])=>get(id).value).length
+  get('score').textContent = attempts ? correct+' of '+attempts+' predictions correct. '+(attempts===1?'One left blank.':'') : 'Compare the two closing times.'
+  get('key').hidden = false
+  get('check').textContent = 'Hide results'
+  get('check').setAttribute('aria-expanded','true')
+}
+for(const [input] of questions) {
+  const menu = get(input)
+  menu.add(new Option('Choose…',''))
+  for(const answer of ['a, b','b','b, c','c','No values']) menu.add(new Option(answer,answer))
+  menu.onchange = hide
+}
+get('seed').onchange = balances
+get('check').onclick = reveal
+get('reset').onclick = () => {
+  for(const [input] of questions) get(input).selectedIndex = 0
+  hide()
+  get('after').focus()
+}
+balances()
+</script>
+</body>
+</html>

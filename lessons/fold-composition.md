@@ -98,6 +98,8 @@ Run `npm test` again. In [Haskell](../labs/fold-composition/FoldComposition.hs),
 
 [Read the derivation and practical limits](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/fold-composition.md) · [Try the earlier lesson on decisive events](fp101.md)
 
+[Next lesson · Curried RxJS OperatorFunctions](curried-operator-functions.md) asks which decisions we can reuse before the source arrives.
+
 ## Essential Statements
 
 > **Fold is structural recursion abstracted into a reusable higher-order function.**
