@@ -81,6 +81,8 @@ Two views watch the same button. A late view should see the current count. Closi
 
 **Functional RxJS Programming** · [Build an application vocabulary at five levels](lessons/functional-rxjs-programming.md). [Predict state, history and search](lessons/functional-rxjs-programming.md#worksheet) before [testing each operator and the complete workflows](labs/functional-rxjs-programming/README.md).
 
+**TSDoc for Functional RxJS Operators** · [Read the policy at the call site](lessons/tsdoc-for-functional-rxjs-operators.md). [Predict what survives a gap](lessons/tsdoc-for-functional-rxjs-operators.md#worksheet) and [verify the four hover examples](labs/tsdoc-for-functional-rxjs-operators/README.md).
+
 ## Level 2 · Reactive Programming
 
 **How do we compose reactions over time?** Give the reader a source that can deliver information later.

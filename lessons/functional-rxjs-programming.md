@@ -124,6 +124,8 @@ With a single arrival the combined operator sends a once. With three arrivals, t
 
 **Design assignment.** Pick a repeated policy in your own pipeline. Give it a name, identify one parameter that should remain open and supply a counterexample that distinguishes it from its nearest alternative. Write down the reader's values, their times and the source lifetime. Use the [book's naming table](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/functional-rxjs-programming.md#follow-a-decision-through-the-levels) as a reference.
 
+**Next lesson** · [TSDoc for Functional RxJS Operators](tsdoc-for-functional-rxjs-operators.md). Write the hover that lets a colleague predict the behavior of your named operator, then check the prediction.
+
 ## Essential Statements
 
 > **Functional programming moves complexity into the construction of reusable abstractions so that application programming becomes simpler and more expressive.**

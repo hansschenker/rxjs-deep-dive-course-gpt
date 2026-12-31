@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSDoc for Functional RxJS Operators · RxJS Deep Dive</title>
+<style>
+:root{--ink:#132f47;--teal:#00685d;--line:#c8d7de;--muted:#486276;--gold:#ffcf6b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f6f4;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1080px,94%);margin:auto;padding-block:18px 36px}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:clamp(1.85rem,4vw,2.65rem);line-height:1.15;letter-spacing:-.04em;margin:26px 0 9px}
+h2{font-size:1.18rem;letter-spacing:-.02em}
+h3{font-size:1.01rem}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,.small{font-size:.89rem;color:var(--muted)}
+header{padding-bottom:13px;border-bottom:1px solid var(--line)}
+header b{color:var(--ink)}
+svg{width:32px;vertical-align:middle;margin-right:8px}
+a{color:var(--teal);text-underline-offset:3px}
+button{background:white;border:1px solid #9eb8c1;border-radius:8px;color:var(--ink);font:650 .91rem/1.4 system-ui,sans-serif;cursor:pointer;padding:10px 13px;min-height:44px}
+button:hover{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+:focus-visible{outline:3px solid #0d78cf;outline-offset:3px}
+.bar{margin:22px 0 14px}
+nav,.choices{display:flex;gap:8px;flex-wrap:wrap}
+#score{font-size:.91rem;font-weight:650;color:var(--teal)}
+code{font:.95em/1.55 var(--mono);overflow-wrap:anywhere}
+section{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}
+#reader{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr)}
+#select{background:var(--ink);color:white;padding:24px}
+#select p{color:#d2e5ec;font-size:.9rem}
+#select h2{margin-bottom:5px}
+#select code{font-size:.91rem}
+#select pre{white-space:pre-wrap;color:#ffe0a4;margin:8px 0 15px}
+#select button{display:block;width:100%;margin:10px 0;text-align:left;background:#20445e;color:white;border-color:#558098}
+#select button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#select :focus-visible{outline-color:white}
+#select button:hover{box-shadow:none;border-color:white}
+#select hr{margin:20px 0 12px;border:0;border-top:1px solid #416178}
+#doc,#predict{padding:22px 24px}
+#doc{display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:.95rem;min-height:335px}
+#doc pre{background:#edf5f2;color:#005a51;border-radius:9px;padding:10px 12px;white-space:pre-wrap;font-size:.89rem}
+.tag{color:var(--teal);font-weight:700}
+#name{font-size:1.05rem;display:block;color:var(--teal);font-weight:700}
+#conditions{margin:6px 0 15px}
+#prompt{padding:12px 0 13px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{border:1px solid var(--line);border-radius:11px;padding:15px}
+article h3{margin-bottom:11px}
+.choices button{flex:1 1 auto}
+article p{font-size:.92rem;margin-top:12px}
+article p:empty{display:none}
+article.correct{background:#eff9f5;border-color:#73ab97}
+article.review{background:#fff7e7;border-color:#c07f19}
+.review button[aria-pressed=true]{background:#824207;border-color:#824207}
+article p strong{color:var(--teal)}
+.review p strong{color:#824207}
+#predict .bar{margin:14px 0 0}
+#reset{color:var(--teal)}
+blockquote{margin:22px 0 15px;border-left:4px solid var(--teal);padding:3px 15px;font-weight:650}
+footer{margin-top:20px;align-items:flex-start;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:790px){
+ #reader,.grid{grid-template-columns:minmax(0,1fr)}
+ #select,#doc,#predict{padding:17px}
+ #doc{min-height:0}
+}
+@media(max-width:480px){
+ main{width:94%}
+ header,footer{font-size:.8rem;gap:6px}
+ svg{width:25px}
+ #select,#doc,#predict,article{padding:12px}
+ #select button,#select code,#name{font-size:.85rem}
+ .bar nav{width:100%}
+ nav button{flex:1;font-size:.85rem;padding:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#132f47"/><path d="M5 16h22" stroke="white" stroke-width="2"/><circle cx="8" cy="16" r="3" fill="white"/><circle cx="17" cy="16" r="4" fill="#ffcf6b"/><path d="M25 10v12" stroke="white" stroke-width="2"/></svg>RxJS Deep Dive</b>
+<span>Offline worksheet · RxJS 7.8.2</span>
+</header>
+<h1>TSDoc for Functional RxJS Operators</h1>
+<p>Two operators share a type. Which line of documentation changes your prediction?</p>
+<noscript>Enable JavaScript to use the offline worksheet.</noscript>
+<div class="bar">
+<nav aria-label="Choose an experiment">
+<button id="replay" aria-pressed="true">01 · Replay</button>
+<button id="timing" aria-pressed="false">02 · Timing</button>
+</nav>
+<span id="score" role="status"></span>
+</div>
+<section id="reader" aria-labelledby="inspect">
+<div id="select">
+<h2 id="inspect">Read the shared signature</h2>
+<pre><code id="signature"></code></pre>
+<p>Hover, focus or tap a name to inspect its TSDoc.</p>
+<button aria-controls="doc"><code></code></button>
+<button aria-controls="doc"><code></code></button>
+<hr>
+<p id="hint"></p>
+</div>
+<div id="doc" aria-live="polite" aria-atomic="true">
+<code id="name"></code>
+<p id="behavior"></p>
+<p><code class="tag">@param</code> <span id="param"></span></p>
+<p><code class="tag">@returns</code> <span id="returns"></span></p>
+<div><code class="tag">@example</code><pre><code id="example"></code></pre></div>
+</div>
+</section>
+<section id="predict" aria-labelledby="task">
+<h2 id="task"></h2>
+<p id="conditions"></p>
+<p id="prompt"></p>
+<div class="grid" id="cards"></div>
+<div class="bar">
+<p class="small" id="next"></p>
+<button id="reset">Reset answers</button>
+</div>
+</section>
+<blockquote>The operator name communicates intention. The type signature communicates structure. TSDoc communicates behavior.</blockquote>
+<p class="small">This offline teaching model pairs TSDoc excerpts with worked predictions. The <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/tree/main/labs/tsdoc-for-functional-rxjs-operators">TypeScript lab</a> lets you check the editor hover and run the real RxJS experiments.</p>
+<footer><span>Hans Schenker · Author and teaching direction<br>ChatGPT (OpenAI) · AI co-author</span><span>In the checkout · <a href="../../lessons/tsdoc-for-functional-rxjs-operators.md">Lesson</a> · <a href="README.md">Lab guide</a></span></footer>
+</main>
+<script>
+'use strict'
+// The four excerpts come from rxjs-fp-style at e5b270f4899e442566ae5845e0dcf3600fad96a0.
+const docs = {
+  "replayWhileObserved": {
+    "behavior": "Share one connection and replay recent values to late subscribers. The first reader connects. When the last reader leaves an active source, disconnect and clear the buffer. Completion preserves the buffer. After an error the next reader starts fresh.",
+    "param": "bufferSize - Maximum number of recent values to replay. Use a positive integer.",
+    "returns": "An operator that shares the source and preserves its value type.",
+    "example": "const state$ = interval(1000).pipe(replayWhileObserved(1))"
+  },
+  "replayKeepConnected": {
+    "behavior": "Keep collecting values through gaps between readers after the first subscription. For a live source, place its stop signal upstream of replay. Completion preserves the buffer. After an error the next reader starts fresh.",
+    "param": "bufferSize - Maximum number of recent values to replay. Use a positive integer.",
+    "returns": "A type-preserving operator that keeps the connection alive at zero readers.",
+    "example": "const sessionClosed$ = timer(60_000)\nconst history$ = interval(1000).pipe(takeUntil(sessionClosed$), replayKeepConnected(10))"
+  },
+  "waitForSilence": {
+    "behavior": "Emit the latest value after a quiet interval. Every arrival restarts the wait. Completion flushes the pending value immediately. Error or unsubscription discards it.",
+    "param": "milliseconds - Required silence in milliseconds after the latest arrival.",
+    "returns": "A type-preserving debounce operator with a separate timer per subscription.",
+    "example": "const settled$ = of('B', 'Bern').pipe(waitForSilence(300)) // 'Bern' on completion"
+  },
+  "throttleTrailing": {
+    "behavior": "Emit the latest pending value when the throttle window ends. Later arrivals leave the deadline unchanged. Each emission opens another window while the source is active. Completion waits for pending delivery. Unsubscribing cancels it.",
+    "param": "milliseconds - Duration of each throttle window in milliseconds.",
+    "returns": "A type-preserving operator that emits on the trailing edge.",
+    "example": "const last$ = of('a', 'b', 'c').pipe(throttleTrailing(300)) // 'c' at 300 ms"
+  }
+}
+const runs = {
+  replay: {
+    calls: ['replayWhileObserved(1)', 'replayKeepConnected(1)'],
+    parameter: 'bufferSize',
+    hint: 'The quiz uses a capacity of one for both policies. The TSDoc example also shows a ten-message history.',
+    task: 'What does reader B receive first?',
+    conditions: 'A cold source sends a, b, c and d at 1, 3, 5 and 7 ms after each connection. It completes at 9 ms. Every new connection starts the sequence over.',
+    prompt: 'A joins at 0 ms and leaves at 2 ms. B joins the same shared output at 6 ms and stays until completion.',
+    choices: ['c at 6 ms', 'a at 7 ms', 'd at 7 ms'],
+    correct: [1, 0],
+    why: [
+      'The source disconnects at 2 ms. B starts a fresh connection at 6 ms, receives a at 7, b at 9, c at 11 and d at 13, then sees completion at 15 ms.',
+      'The source stays connected. Its one slot holds c from 5 ms. B receives c immediately at 6, d at 7 and completion at 9 ms.'
+    ],
+    next: 'Try the timing pair next. Keep the argument fixed and change the policy.'
+  },
+  timing: {
+    calls: ['waitForSilence(300)', 'throttleTrailing(300)'],
+    parameter: 'milliseconds',
+    hint: 'One deadline moves with every input. The other stays fixed until its window closes.',
+    task: 'When does c reach the reader?',
+    conditions: 'A source sends a at 0 ms, b at 100 ms and c at 200 ms. It stays open until 600 ms.',
+    prompt: 'One reader stays connected throughout. Both operators receive the same burst and the same 300 ms duration.',
+    choices: ['at 300 ms', 'at 500 ms', 'at 600 ms'],
+    correct: [1, 0],
+    why: [
+      'The final input restarts the 300 ms wait at 200 ms. The quiet period ends at 500 ms. Completion follows at 600 ms.',
+      'The first input opens a window at 0 ms. Later arrivals update the pending value. The deadline stays at 300 ms, when c arrives downstream. Completion follows at 600 ms.'
+    ],
+    next: 'Try closing the source at 250 ms. Which policy would flush c immediately?'
+  }
+}
+let mode = 'replay'
+const answers = new Map()
+/**
+ * Find a worksheet element.
+ * @param id - Identifier of the requested element.
+ * @returns The matching element or null if absent.
+ */
+const get = id => document.getElementById(id)
+const operators = document.querySelectorAll('#select button')
+
+/**
+ * Show one policy without changing the reader's predictions.
+ * @param index - Position in the active pair.
+ */
+function inspect(index) {
+  const call = runs[mode].calls[index]
+  const doc = docs[call.split('(')[0]]
+  operators.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)))
+  get('name').textContent = call
+  for (const field of ['behavior', 'param', 'returns', 'example']) get(field).textContent = doc[field]
+}
+
+/** Count correct answers across both experiments. */
+function progress() {
+  let total = 0
+  for (const run of Object.values(runs)) {
+    run.calls.forEach((call, i) => {
+      if (answers.get(call) === run.choices[run.correct[i]]) total++
+    })
+  }
+  get('score').textContent = total + ' of 4 correct'
+}
+
+/**
+ * Check one prediction and explain the source lifetime or delivery time.
+ * @param i - Position of the operator in the active pair.
+ */
+function check(i) {
+  const run = runs[mode]
+  const card = get('cards').children[i]
+  const selected = answers.get(run.calls[i])
+  const feedback = card.querySelector('p')
+  card.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.textContent === selected))
+  })
+  if (!selected) return
+  const correct = selected === run.choices[run.correct[i]]
+  card.className = correct ? 'correct' : 'review'
+  const label = document.createElement('strong')
+  label.textContent = correct ? 'Correct. ' : 'Try again. '
+  feedback.replaceChildren(label, run.why[i])
+}
+
+/**
+ * Load the matching signature, examples and prediction controls.
+ * @param key - Replay or timing experiment.
+ */
+function experiment(key) {
+  mode = key
+  const run = runs[key]
+  for (const id of Object.keys(runs)) get(id).setAttribute('aria-pressed', String(mode === id))
+  get('signature').textContent = '(' + run.parameter + ': number) =>\n  <T>(source$: Observable<T>) =>\n    Observable<T>'
+  for (const field of ['task', 'prompt', 'hint', 'conditions', 'next']) get(field).textContent = run[field]
+  operators.forEach((button, i) => { button.firstElementChild.textContent = run.calls[i] })
+  inspect(0)
+  get('cards').replaceChildren()
+  run.calls.forEach((call, i) => {
+    const card = document.createElement('article')
+    const heading = document.createElement('h3')
+    const code = document.createElement('code')
+    code.textContent = call
+    heading.append(code)
+    const options = document.createElement('div')
+    options.className = 'choices'
+    options.setAttribute('role', 'group')
+    options.setAttribute('aria-label', call)
+    for (const choice of run.choices) {
+      const option = document.createElement('button')
+      option.textContent = choice
+      option.addEventListener('click', () => {
+        answers.set(call, choice)
+        check(i)
+        progress()
+      })
+      options.append(option)
+    }
+    const message = document.createElement('p')
+    message.setAttribute('role', 'status')
+    card.append(heading, options, message)
+    get('cards').append(card)
+    check(i)
+  })
+  progress()
+}
+operators.forEach((button, i) => {
+  for (const action of ['focus', 'click', 'mouseenter']) button.addEventListener(action, () => inspect(i))
+})
+for (const key of Object.keys(runs)) get(key).addEventListener('click', () => experiment(key))
+get('reset').addEventListener('click', () => {
+  answers.clear()
+  experiment(mode)
+})
+experiment(mode)
+</script>
+</body>
+</html>

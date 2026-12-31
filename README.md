@@ -101,6 +101,12 @@ A station remembers one count. How can a late display receive two? Compare one c
 
 Match five levels of construction to the code behind a station display. Decide when the count restarts, what the message view remembers and which search result can still arrive after the next keystroke.
 
+### TSDoc for Functional RxJS Operators
+
+[Read the lesson](lessons/tsdoc-for-functional-rxjs-operators.md) · [Make four predictions](lessons/tsdoc-for-functional-rxjs-operators.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/tsdoc-for-functional-rxjs-operators/TSDoc-Lab.html) · [Run the hover lab](labs/tsdoc-for-functional-rxjs-operators/README.md)
+
+Hover over two operators with the same type. Predict what the next reader receives and which timer fires first. Verify both answers with virtual time.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2

@@ -1,0 +1,20 @@
+{
+  "name": "rxjs-course-tsdoc-for-functional-rxjs-operators",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "npm run build && node dist/demo.mjs",
+    "test": "npm run build && node --test tsdoc.test.mjs"
+  },
+  "dependencies": {
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
