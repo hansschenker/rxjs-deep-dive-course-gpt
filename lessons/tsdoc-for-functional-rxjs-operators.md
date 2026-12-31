@@ -135,6 +135,8 @@ npm test
 
 **Transfer exercise.** Pick an operator from your project and its closest alternative. Give them the same parameter wherever possible. Write one sentence and one test that distinguish them. Use the [TSDoc convention](https://github.com/hansschenker/rxjs-fp-style/blob/e5b270f4899e442566ae5845e0dcf3600fad96a0/CONTRIBUTING.md) and the [book checklist](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/tsdoc-for-functional-rxjs-operators.md#a-review-checklist-for-the-next-operator) to review the result.
 
+**Next lesson** · [Currying as a Design Strategy](currying-as-a-design-strategy.md). Give the dashboard developer a named operator and the batch processor a configurable limit. Decide what each person should learn on hover.
+
 ## Essential Statement
 
 > **The operator name communicates intention. The type signature communicates structure. TSDoc communicates behavior.**

@@ -83,6 +83,8 @@ Two views watch the same button. A late view should see the current count. Closi
 
 **TSDoc for Functional RxJS Operators** · [Read the policy at the call site](lessons/tsdoc-for-functional-rxjs-operators.md). [Predict what survives a gap](lessons/tsdoc-for-functional-rxjs-operators.md#worksheet) and [verify the four hover examples](labs/tsdoc-for-functional-rxjs-operators/README.md).
 
+**Currying as a Design Strategy** · [Turn one loader into named application operators](lessons/currying-as-a-design-strategy.md). [Predict the first free slot](lessons/currying-as-a-design-strategy.md#worksheet) and [verify the queue and cancellation times](labs/currying-as-a-design-strategy/README.md).
+
 ## Level 2 · Reactive Programming
 
 **How do we compose reactions over time?** Give the reader a source that can deliver information later.

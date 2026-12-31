@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currying as a Design Strategy · RxJS Deep Dive</title>
+<style>
+:root{--ink:#132f47;--green:#00685d;--pale:#e9f5f0;--gold:#ffcf6b;--muted:#476175;--rule:#c9d8df;--red:#a53428;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1110px,94%);margin:auto;padding:20px 0 36px}
+h1,h2,p,pre,blockquote{margin:0}
+h1{font-size:clamp(1.75rem,4.3vw,2.55rem);line-height:1.13;letter-spacing:-.04em;margin:24px 0 8px}
+h2{font-size:1.14rem;letter-spacing:-.02em}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer,.muted{color:var(--muted);font-size:.9rem}
+header{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+header b{color:var(--ink)}
+svg{width:32px;margin-right:8px;vertical-align:middle}
+a{color:var(--green);text-underline-offset:3px}
+button,select{color:var(--ink);font:650 .92rem/1.4 system-ui,sans-serif;cursor:pointer;border:1px solid #9ab4be;background:white;border-radius:8px;min-height:44px;padding:9px 13px}
+button:hover,select:hover{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+:focus-visible{outline:3px solid #1370c4;outline-offset:3px}
+code,pre{font:.93rem/1.52 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+section{background:white;border:1px solid var(--rule);border-radius:14px;margin:18px 0}
+#lab{display:grid;grid-template-columns:minmax(310px,36%) minmax(0,1fr);overflow:hidden}
+#controls{background:var(--ink);padding:22px;color:white}
+#controls p,#controls label{color:#d2e5ec;font-size:.92rem}
+#controls p{margin:6px 0 14px}
+#controls label{display:block;margin-top:17px}
+#controls :focus-visible{outline-color:white}
+#controls button{display:flex;flex-direction:column;width:100%;padding:10px 15px;background:#21465f;border-color:#537790;color:white;text-align:left;margin:9px 0}
+#controls button span{font-weight:450;font-size:.83rem}
+#controls button:hover{border-color:white}
+#controls button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+#controls select{width:100%;margin-top:6px}
+#trace,#exercise{padding:22px 25px}
+#trace pre{background:var(--pale);color:#005d51;padding:10px 13px;border-radius:8px;margin-top:12px}
+#trace pre code{font-size:.91rem}
+#reset{color:var(--green);padding:8px 12px}
+#chart{margin:18px 0 12px;font-size:.88rem;font-variant-numeric:tabular-nums}
+#axis,.lane{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px}
+#axis{color:var(--muted);margin-bottom:7px}
+#scale{position:relative}
+#scale span{position:absolute;transform:translateX(-50%)}
+#scale span:last-child{right:0;transform:none}
+.lane{margin-bottom:11px;align-items:start}
+.lane b{font-size:1rem;line-height:1.5}
+.lane small{font-size:.82rem;color:var(--muted)}
+.track{height:24px;position:relative;background:#f0f4f5;display:flex;border-radius:5px}
+.track::before,.track::after{content:"";position:absolute;width:1px;top:0;bottom:0;background:#c9d8df;left:33.333%}
+.track::after{left:66.666%}
+.track span{z-index:1;position:relative}
+.active{background:var(--green);border-radius:4px}
+.queued{background:repeating-linear-gradient(-45deg,#fce9bc 0 5px,#ffe1a1 5px 8px);border-left:1px solid #ce8200}
+.stop{position:absolute;z-index:2;width:0;height:30px;top:-3px;border-left:3px solid var(--red)}
+.state{color:var(--muted);margin-top:3px;font-size:.87rem}
+.key{display:flex;flex-wrap:wrap;gap:8px 19px;font-size:.8rem;color:var(--muted);margin-top:10px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:16px;height:12px}
+.key .line{border-left:3px solid var(--red);width:1px}
+#result{border-top:1px solid var(--rule);padding-top:13px}
+#values{font-size:1.05rem;color:var(--green);font-weight:700}
+#end{font-size:.93rem;margin-top:3px}
+#exercise h2{margin-bottom:6px}
+#answers{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+#answers button{min-width:88px}
+#answers button[aria-pressed=true]{background:#8a4909;border-color:#8a4909;color:white}
+#answers button.correct[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+#feedback:not(:empty){margin-top:12px;font-weight:550}
+blockquote{margin:22px 0 16px;font-weight:650;border-left:4px solid var(--green);padding:4px 15px}
+footer{margin-top:20px;border-top:1px solid var(--rule);padding-top:15px}
+@media(max-width:810px){
+ #lab{grid-template-columns:minmax(0,1fr)}
+ #trace,#exercise,#controls{padding:17px}
+ #controls button{flex-direction:row;justify-content:space-between;align-items:center;gap:5px}
+}
+@media(max-width:520px){
+ header,footer{font-size:.8rem}
+ #trace,#exercise,#controls{padding:13px}
+ #controls button{flex-direction:column;align-items:start;gap:0;padding:8px 11px}
+ #axis,.lane{grid-template-columns:52px minmax(0,1fr);gap:6px}
+ .lane small{display:block}
+ #trace pre code{font-size:.81rem}
+ .state{font-size:.82rem}
+ #answers button{flex:1 0 27%;min-width:72px;padding:8px}
+ #values{font-size:.96rem}
+ .row h2{font-size:1.04rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#132f47"/><path d="M5 16h22" stroke="white" stroke-width="2"/><circle cx="8" cy="16" r="3" fill="white"/><circle cx="17" cy="16" r="4" fill="#ffcf6b"/><path d="M25 10v12" stroke="white" stroke-width="2"/></svg>RxJS Deep Dive</b><span>Offline worksheet · RxJS 7.8.2</span></header>
+<h1>Currying as a Design Strategy</h1>
+<p>Three report requests arrive in order at 0 ms. A takes 30 ms, B takes 10 ms and C takes 5 ms. Which result reaches the reader first?</p>
+<noscript>Enable JavaScript to use this offline worksheet.</noscript>
+<section id="lab" aria-label="Report loading experiment">
+<div id="controls">
+<h2>01 · Choose a policy</h2>
+<p>The author saves the loader once with <code>const mergeMapLoad = mergeMap(load)</code> using <code>rxjs-curried/strict</code>. Each limit gives the application a named operator.</p>
+<div role="group" aria-label="Maximum active loads" id="policies">
+<button aria-pressed="false"><code>loadSequentially</code><span>mergeMapLoad(1)</span></button>
+<button aria-pressed="true"><code>loadTwoAtOnce</code><span>mergeMapLoad(2)</span></button>
+<button aria-pressed="false"><code>loadThreeAtOnce</code><span>mergeMapLoad(3)</span></button>
+</div>
+<label for="stop">Downstream stop signal</label>
+<select id="stop">
+<option value="0">Let every load finish</option>
+<option value="12">Stop at 12 ms</option>
+<option value="35">Stop at 35 ms</option>
+</select>
+</div>
+<div id="trace">
+<div class="row"><h2>02 · Read the timeline</h2><button id="reset">Reset</button></div>
+<pre><code id="usage"></code></pre>
+<div id="chart">
+<div id="axis" aria-hidden="true"><span>Time</span><div id="scale">0<span style="left:33.333%">15</span><span style="left:66.666%">30</span><span>45 ms</span></div></div>
+<div id="lanes"></div>
+<div class="key" aria-hidden="true"><span><i class="queued"></i>Queued</span><span><i class="active"></i>Loading</span><span id="stopKey"><i class="line"></i>Stop</span></div>
+</div>
+<div id="result" role="status" aria-atomic="true"><p id="values"></p><p id="end"></p></div>
+</div>
+</section>
+<section id="exercise" aria-labelledby="predict">
+<h2 id="predict">03 · Predict the fourth start</h2>
+<p>Imagine D arrives at 0 ms just behind C. Under your selected policy, when does D start?</p>
+<div id="answers" role="group" aria-label="Choose a start time for D"></div>
+<p id="feedback" role="status"></p>
+</section>
+<p class="muted">This offline model calculates one subscription with a separate queue. Each load emits once and completes at the same instant. A slot opens on completion, so an earlier progress update would leave the slot occupied. The <a href="https://github.com/hansschenker/rxjs-curried/blob/068a10529852866c89d76ce474a421249cd1ebcc/test/reports.test.mjs">RxJS tests</a> verify the policies with virtual time.</p>
+<blockquote>The operator author manages the complexity. The application developer expresses the intention.</blockquote>
+<footer><span>Hans Schenker &amp; ChatGPT (OpenAI)</span><span><a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/blob/main/lessons/currying-as-a-design-strategy.md">Read the lesson</a> · <a href="https://github.com/hansschenker/rxjs-curried/blob/068a10529852866c89d76ce474a421249cd1ebcc/examples/functional/reports.ts">View the operators</a></span></footer>
+</main>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const policies = [...byId('policies').querySelectorAll('button')]
+const requests = [{name:'A',ms:30},{name:'B',ms:10},{name:'C',ms:5}]
+const width = time => (time / 45 * 100) + '%'
+let limit = 2
+let fourth
+
+// Each load owns a slot until its completion. A stop truncates this schedule.
+function schedule(capacity) {
+  const ready = Array(capacity).fill(0)
+  const rows = requests.map(request => {
+    const start = Math.min(...ready)
+    const end = start + request.ms
+    ready[ready.indexOf(start)] = end
+    return {...request, start, end}
+  })
+  return {rows, next: Math.min(...ready), finish: Math.max(...ready)}
+}
+
+function render() {
+  const stop = Number(byId('stop').value) || Infinity
+  const {rows,next,finish} = schedule(limit)
+  const stopped = stop < finish
+  const policy = policies[limit-1].querySelector('code').textContent
+  policies.forEach((button,index) => button.setAttribute('aria-pressed', index+1 === limit))
+  byId('usage').textContent = 'requests$.pipe(' + policy +
+    (stop === Infinity ? '' : ', takeUntil(timer(' + stop + '))') + ')'
+  byId('lanes').replaceChildren()
+  byId('stopKey').hidden = !stopped
+  byId('stopKey').style.display = stopped ? 'flex' : 'none'
+  for (const row of rows) {
+    const {name,ms,start,end} = row
+    const waiting = Math.min(start,stop)
+    const elapsed = Math.max(0,Math.min(end,stop)-start)
+    const state = start >= stop ? 'Queued until ' + stop + ' ms · never started' :
+      'Start ' + start + ' ms · ' + (end > stop ? 'cancelled at ' + stop : 'finished at ' + end) + ' ms'
+    const lane = document.createElement('div')
+    lane.className = 'lane'
+    lane.innerHTML = '<div><b>' + name + '</b> <small>' + ms + ' ms</small></div>' +
+      '<div><div class="track" aria-hidden="true">' +
+      (waiting ? '<span class="queued" style="width:' + width(waiting) + '"></span>' : '') +
+      (elapsed ? '<span class="active" style="width:' + width(elapsed) + '"></span>' : '') +
+      (stopped ? '<i class="stop" style="left:' + width(stop) + '"></i>' : '') +
+      '</div><div class="state">' + state + '</div></div>'
+    byId('lanes').append(lane)
+  }
+  const arrived = rows.filter(row => row.end < stop).sort((a,b) => a.end-b.end)
+  byId('values').textContent = arrived.map(row => row.name + ' at ' + row.end + ' ms').join(' → ') || 'No reports emitted'
+  byId('end').textContent = stopped ?
+    'The stop signal completes this reader at ' + stop + ' ms. Active loads are cancelled and any remaining queue is dropped.' :
+    'The output completes at ' + finish + ' ms.' + (stop === Infinity ? '' : ' The reader has already finished before the planned stop at ' + stop + ' ms.')
+  const releasedBy = rows.find(row => row.end === next).name
+  fourth = {answer:next >= stop ? Infinity : next, next, stop, releasedBy}
+  byId('feedback').textContent = ''
+  for (const button of byId('answers').children) {
+    button.className = ''
+    button.setAttribute('aria-pressed',false)
+  }
+}
+
+function check(button, guess) {
+  const {answer,next,stop,releasedBy} = fourth
+  const correct = guess === answer
+  for (const candidate of byId('answers').children) {
+    candidate.setAttribute('aria-pressed',button === candidate)
+    candidate.className = correct && candidate === button ? 'correct' : ''
+  }
+  const reason = answer === Infinity ?
+    'The stop at ' + stop + ' ms drops D from the queue. Its first available slot would have opened at ' + next + ' ms.' :
+    releasedBy + ' completes at ' + next + ' ms and gives D the next free slot.'
+  byId('feedback').textContent = correct ? 'Correct. ' + reason :
+    'Try again. Find the earliest completion after A, B and C have all started. Check whether the stop prevents that start.'
+}
+
+for (const guess of [0,5,10,15,30,45,Infinity]) {
+  const button = document.createElement('button')
+  button.textContent = guess === Infinity ? 'Never' : guess + ' ms'
+  button.addEventListener('click', () => check(button,guess))
+  byId('answers').append(button)
+}
+policies.forEach((button,index) => button.addEventListener('click',() => {
+  limit = index+1
+  render()
+}))
+byId('stop').addEventListener('change', render)
+byId('reset').addEventListener('click', () => {
+  limit = 2
+  byId('stop').value = '0'
+  render()
+})
+render()
+</script>
+</body>
+</html>

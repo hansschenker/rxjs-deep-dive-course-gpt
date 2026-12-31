@@ -107,6 +107,12 @@ Match five levels of construction to the code behind a station display. Decide w
 
 Hover over two operators with the same type. Predict what the next reader receives and which timer fires first. Verify both answers with virtual time.
 
+### Currying as a Design Strategy
+
+[Read the lesson](lessons/currying-as-a-design-strategy.md) · [Make four predictions](lessons/currying-as-a-design-strategy.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/currying-as-a-design-strategy/Currying-Design-Lab.html) · [Run the report lab](labs/currying-as-a-design-strategy/README.md)
+
+Save the loader once as `mergeMapLoad`. Choose one, two or three active loads and predict when the next request can start. Stop one reader and see which loads the other reader still receives.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2
