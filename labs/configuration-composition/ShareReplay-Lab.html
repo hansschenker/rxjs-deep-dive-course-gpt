@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration Composition and Operator Composition · RxJS Deep Dive</title>
+<style>
+:root{--ink:#132f47;--teal:#00685d;--line:#c8d7de;--muted:#486276;--gold:#ffcf6b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f6f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:auto;padding:18px 0 24px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;font-size:.9rem}
+header span{text-align:right;color:var(--muted)}
+svg{width:32px;vertical-align:middle;margin-right:8px}
+p,h2,h3{margin:0}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em;line-height:1.13;margin:22px 0 8px}
+h2{font-size:1.18rem;letter-spacing:-.02em}
+h3{font-size:1.03rem}
+section{margin:18px 0;border-radius:15px;padding:20px 22px;border:1px solid var(--line);background:white}
+code{font:.94em/1.55 var(--mono);overflow-wrap:anywhere}
+.board{color:white;background:var(--ink);border-color:var(--ink)}
+.board p{color:#d6e6ec;font-size:.94rem;margin:5px 0}
+.board code,.board h2 span{color:var(--gold)}
+label{font-size:.91rem;font-weight:650}
+select,button{min-height:42px;font:650 .94rem system-ui,sans-serif;color:var(--ink);background:white;border:1px solid #a5bbc6;border-radius:8px;padding:7px 10px;cursor:pointer}
+select{margin-left:8px}
+select:hover,button:hover{box-shadow:inset 0 0 0 2px #6caaa4}
+:focus-visible{outline:3px solid #167bdc;outline-offset:3px}
+.board :focus-visible{outline-color:white}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{border:1px solid var(--line);padding:12px 15px 15px;border-radius:10px}
+.board{padding-bottom:15px}
+.schedule{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:0;list-style:none;margin:14px 0 10px}
+.schedule li{text-align:center;isolation:isolate;position:relative}
+.schedule li:before{content:"";position:absolute;z-index:-1;inset:18px -1px auto;border-top:2px solid #60849a}
+.schedule li:first-child:before{left:50%}
+.schedule li:last-child:before{right:50%}
+.schedule b{display:inline-block;background:#c2f4e4;border-radius:24px;color:var(--ink);font:700 1.04rem/38px var(--mono);min-width:38px}
+.schedule .event{background:#34556e;color:white;font:650 .87rem/38px system-ui,sans-serif;padding:0 12px}
+.schedule .leave{background:var(--gold);color:var(--ink)}
+.schedule small{display:block;color:#c7e0ed;font-size:.87rem;margin-top:5px}
+.board .hint{border-top:1px solid #44667c;padding-top:10px;font-size:.86rem}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row{margin-bottom:14px}
+.row label{font-size:.86rem;color:var(--muted)}
+article h3{display:flex;align-items:center;gap:9px}
+h3 span{font:700 .8rem/26px var(--mono);background:#dbf0ea;color:var(--teal);width:26px;text-align:center;border-radius:50%}
+pre{background:#ecf4f2;color:#005a51;border-radius:7px;font:650 .89rem/1.5 var(--mono);padding:10px 12px;margin:11px 0;white-space:pre-wrap;min-height:84px;display:flex;align-items:center}
+pre code{font:inherit}
+article label{padding:5px 0}
+article select{width:38%;min-width:110px;max-width:175px}
+article p{font-size:.91rem;margin-top:9px}
+article p strong{display:block;color:var(--teal);margin-bottom:4px}
+select.correct{background:#ecfaf4;border-color:#008975}
+select.review{background:#fff2d8;border-color:#aa6415}
+nav{margin-top:14px;flex-wrap:wrap}
+#check{background:var(--teal);color:white;border-color:var(--teal)}
+#score{font-size:.91rem;color:var(--muted);flex:1 1 280px}
+#finding{background:#eaf4f1;border-left:4px solid var(--teal);padding:10px 14px;margin-top:14px}
+#finding p+p{margin-top:5px}
+footer{font-size:.88rem;color:var(--muted)}
+footer p+p{margin-top:5px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:830px){
+  section{padding:15px}
+  .schedule .event{font-size:.78rem;padding:0 5px}
+  pre{font-size:.81rem}
+}
+@media(max-width:740px){
+  .row{align-items:flex-start;flex-direction:column}
+  .pair{grid-template-columns:1fr}
+  .schedule{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}
+  .schedule li:nth-child(4):before{right:50%}
+  .schedule li:nth-child(5):before{left:50%}
+  .schedule .event{font-size:.84rem;padding:0 9px}
+  pre{min-height:0}
+}
+@media(max-width:460px){
+  section{padding:12px}
+  header{font-size:.79rem}
+  svg{display:none}
+  .schedule .event{font-size:.75rem;padding:0 4px}
+  article{padding:10px}
+  .row label{width:100%;flex-wrap:wrap}
+  select{margin-left:0;padding:6px}
+  pre{font-size:.78rem;padding:9px}
+  nav{justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#132f47"/><path d="M5 16h22" stroke="white" stroke-width="2"/><circle cx="8" cy="16" r="3" fill="white"/><circle cx="17" cy="16" r="4" fill="#ffcf6b"/><path d="M25 10v12" stroke="white" stroke-width="2"/></svg>RxJS Deep Dive</b>
+<span>FP101x · Offline worksheet</span>
+</header>
+<h1>One buffer or two?</h1>
+<p>Compare composing settings with chaining <code>shareReplay</code> operators. Who remembers the first value, and who keeps the source running?</p>
+<noscript>Enable JavaScript to use the offline teaching model.</noscript>
+<section class="board" aria-labelledby="first">
+<h2 id="first"><span>01</span> · Follow the clock</h2>
+<p>A starts a fresh cold source in each run. B joins the same output at 4 ms. Both readers unsubscribe at 6 ms.</p>
+<ol class="schedule" aria-label="Scheduled events in order. Spacing is schematic.">
+<li><b class="event">A joins</b><small>0 ms</small></li>
+<li><b>a</b><small>1 ms</small></li>
+<li><b>b</b><small>3 ms</small></li>
+<li><b class="event">B joins</b><small>4 ms</small></li>
+<li><b>c</b><small>5 ms</small></li>
+<li><b class="event leave">Both leave</b><small>6 ms</small></li>
+<li><b>d</b><small>7 ms</small></li>
+<li><b class="event">End</b><small>9 ms</small></li>
+</ol>
+<p class="hint">The clock shows the planned schedule. The source can produce <code>d</code> and complete only if it stays connected.</p>
+</section>
+<section aria-labelledby="second">
+<div class="row">
+<h2 id="second">02 · Predict both runs</h2>
+<label>Second operator’s buffer<select id="size"><option value="default">Default</option><option value="1">One value</option></select></label>
+</div>
+<div class="pair">
+<article aria-labelledby="config">
+<h3 id="config"><span>1</span> Configuration composition</h3>
+<pre><code>shareReplay({
+  bufferSize: 1,
+  refCount: true
+})</code></pre>
+<label>B’s replay at 4 ms<select id="replay1" aria-label="One operator, B’s replay at 4 ms"></select></label>
+<label>B’s next live value<select id="live1" aria-label="One operator, B’s next live value"></select></label>
+<label>Source closes<select id="close1" aria-label="One operator, source closes"></select></label>
+<p id="one" hidden><strong></strong>A single buffer holds b when B joins. Both readers then receive c. Once the last reader leaves, <code>refCount: true</code> disconnects the active source.</p>
+</article>
+<article aria-labelledby="chain">
+<h3 id="chain"><span>2</span> Operator composition</h3>
+<pre><code>shareReplay(1),
+shareReplay({
+  <span id="setting"></span>refCount: true
+})</code></pre>
+<label>B’s replay at 4 ms<select id="replay2" aria-label="Two operators, B’s replay at 4 ms"></select></label>
+<label>B’s next live value<select id="live2" aria-label="Two operators, B’s next live value"></select></label>
+<label>Source closes<select id="close2" aria-label="Two operators, source closes"></select></label>
+<p id="two" hidden><strong></strong><span id="reason"></span> The second operator disconnects at 6 ms. The first uses <code>refCount: false</code> by default, so the source still produces d and completes at 9 ms.</p>
+</article>
+</div>
+<nav aria-label="Check predictions">
+<p id="score" role="status"></p>
+<button id="reset">Reset</button>
+<button id="check" aria-controls="one two finding" aria-expanded="false">Reveal results</button>
+</nav>
+<div id="finding" hidden>
+<p><strong id="takeaway"></strong></p>
+<p id="try"></p>
+</div>
+</section>
+<footer>
+<p>This offline worksheet uses a teaching model. Check its predictions in the separate <a href="README.md">RxJS 7.8.2 lab</a> or return to the <a href="../../lessons/configuration-composition.md">course lesson</a>.</p>
+<p>Hans Schenker · Author and teaching direction &nbsp; · &nbsp; ChatGPT (OpenAI) · AI co-author</p>
+</footer>
+</main>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const inputs = [...document.querySelectorAll('article select')]
+const choices = {
+  replay:['a','b','a, b','Nothing'],
+  live:['a','b','c','d','Nothing'],
+  close:['4 ms','6 ms','7 ms','9 ms']
+}
+for (const field of inputs) {
+  field.add(new Option('Choose…',''))
+  for (const value of choices[field.id.slice(0,-1)]) field.add(new Option(value,value))
+  field.onchange = hide
+}
+function hide() {
+  for (const id of ['one','two','finding']) get(id).hidden = true
+  get('check').setAttribute('aria-expanded','false')
+  get('check').textContent = 'Reveal results'
+  inputs.forEach(field=>field.className='')
+  get('score').textContent = inputs.filter(f=>f.value).length+' of 6 predictions ready.'
+}
+function changeBuffer() {
+  const capped = get('size').value === '1'
+  get('setting').textContent = capped ? 'bufferSize: 1, ' : ''
+  for(const field of inputs.slice(3)) field.selectedIndex = 0
+  hide()
+  get('score').textContent = 'Only the second buffer changed. Predict the chained run again.'
+}
+function reveal() {
+  if (!get('finding').hidden) return hide()
+  const capped = get('size').value === '1'
+  const feedback = []
+  for(const [i,id] of ['one','two'].entries()){
+    const answers = [i===0 || capped ? 'b' : 'a, b','c',i===0 ? '6 ms' : '9 ms']
+    const fields=inputs.slice(3*i,3*i+3)
+    const results = fields.map((field,k)=>{
+      if (!field.value) return ''
+      field.className = field.value===answers[k] ? 'correct' : 'review'
+      return field.className
+    })
+    const count=results.filter(s=>s==='correct').length
+    const attempted=results.filter(Boolean).length
+    feedback.push({count,attempted})
+    const mark=attempted ? count+' of '+attempted+' correct · ' : ''
+    get(id).querySelector('strong').textContent=mark+'Replay '+answers[0]+' · Live c · Source closes '+answers[2]
+    get(id).hidden=false
+  }
+  get('reason').textContent = capped ?
+    'Both buffers retain only b at 4 ms. B receives b immediately and c at 5 ms.' :
+    'The second buffer saw both a and b live and has no size limit by default. It replays both to B, then sends c at 5 ms.'
+  get('takeaway').textContent = capped ?
+    'B sees the same values in both runs. The source still closes three milliseconds later in the chain.' :
+    'B reads the downstream buffer. The first operator controls the source connection.'
+  get('try').textContent = capped ?
+    'Check the upstream subscription interval as well as the messages. Neither reader receives d in either run.' :
+    'Try “One value” for the second buffer. Can matching both replays also make the source disconnect at 6 ms?'
+  const done=feedback[0].attempted+feedback[1].attempted
+  const right=feedback[0].count+feedback[1].count
+  get('score').textContent = done ? right+' of '+done+' correct.'+(done===6?'':' '+(6-done)+' left blank.') : 'Compare B’s replay and the two closing times.'
+  get('finding').hidden=false
+  get('check').textContent='Hide results'
+  get('check').setAttribute('aria-expanded','true')
+}
+get('check').onclick=reveal
+get('size').onchange=changeBuffer
+get('reset').onclick=()=>{
+  get('size').selectedIndex=0
+  get('setting').textContent=''
+  for(const field of inputs) field.selectedIndex=0
+  hide()
+  inputs[0].focus()
+}
+hide()
+</script>
+</body>
+</html>

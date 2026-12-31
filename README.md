@@ -89,6 +89,12 @@ Start at 3. The source delivers “add one” and then “double”. Why does on
 
 Two accounts use one update rule. Can they start at different balances? Compare `scan(sum, 10)` with `stagedScan(sum)(10)`, then find out why moving a two-message limit changes what a late reader sees.
 
+### Configuration Composition and Operator Composition
+
+[Read the lesson](lessons/configuration-composition.md) · [Make six predictions](lessons/configuration-composition.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/configuration-composition/ShareReplay-Lab.html) · [Run the RxJS lab](labs/configuration-composition/README.md)
+
+A station remembers one count. How can a late display receive two? Compare one configured `shareReplay` with two chained operators, then limit both buffers and check when the source disconnects.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2

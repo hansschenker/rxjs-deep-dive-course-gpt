@@ -121,6 +121,8 @@ For a known limit use `mergeMap(load, 2)`. With the strict import renamed to `st
 
 [Original experiment](https://github.com/hansschenker/rxjs-curried/blob/a106b7bcb11001e5edb0f7a86884633463b41539/examples/lesson.mjs) · [Why RxJS counts the arguments to scan](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/scan.ts#L88-L95) · [Book analysis](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/curried-operator-functions.md)
 
+[Next lesson · Configuration Composition and Operator Composition](configuration-composition.md) explores what happens when we assign the history and lifetime decisions to two separate operators.
+
 ## Essential Statements
 
 > **A factory chooses the settings. An operator transforms a source. A subscription starts observing the result.**
