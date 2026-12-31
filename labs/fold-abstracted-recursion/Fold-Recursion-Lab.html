@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold — Abstracted Recursion · Charity run worksheet</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #162f37;
+  --paper: #f6f4ee;
+  --edge: #c7d4d1;
+  --muted: #455d65;
+  --green: #036654;
+  --rust: #993f16;
+  --mint: #e5f5ee;
+  --peach: #fff0e5;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif }
+main, footer { width: min(56rem, 94%); margin: auto }
+header { padding: 2rem 0 1.15rem }
+.eyebrow { margin: 0; font-size: .76rem; text-transform: uppercase; font-weight: 750; letter-spacing: .1em; color: var(--green) }
+h1 { font: 600 clamp(2rem, 5vw, 3rem)/1.15 Georgia, serif; margin: .5rem 0 }
+p { margin: .45rem 0; max-width: 77ch }
+h2 { margin: 0 0 .55rem; font-size: 1.2rem; line-height: 1.35 }
+code, .number { font: .93em ui-monospace, "Courier New", monospace }
+.number { color: var(--green); font-weight: bold; padding-right: .45rem }
+section { background: white; border-radius: 1rem; padding: clamp(.85rem, 3vw, 1.6rem); border: 1px solid var(--edge); margin-bottom: .9rem }
+.columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0 }
+.control { display: flex; flex-direction: column; justify-content: end; gap: .35rem }
+select, button { color: inherit; font: inherit; cursor: pointer; padding: .65rem .7rem; min-height: 2.9rem; border: 1px solid #78918e; background: white; border-radius: .5rem; max-width: 100% }
+select { width: 100%; min-width: 0 }
+button { font-weight: 650; padding-inline: 1.25rem }
+button[type=submit] { color: white; background: var(--green); border-color: var(--green) }
+button:hover { box-shadow: 0 0 0 2px var(--edge) }
+:focus-visible { outline: 3px solid #1c61c7; outline-offset: 3px }
+.toggle { display: flex; align-items: center; gap: .65rem; min-height: 2.9rem; cursor: pointer }
+input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--green); margin: 0 }
+.track { background: var(--ink); color: white; padding: 1rem; border-radius: .65rem }
+.track p { margin: 0; font-size: .93rem }
+ol { display: flex; padding: 0; list-style: none; margin: .2rem 0 .8rem; align-items: center }
+li { flex: 1; display: grid; text-align: center; font-size: .83rem; color: #cce3e3; gap: .2rem }
+li + li { border-left: 1px solid #4f676e }
+li b { color: #fff9da; font-size: 1.1rem; font-variant-numeric: tabular-nums }
+.running, .final { border-radius: .7rem; padding: .85rem; display: grid; gap: .4rem }
+.running { color: var(--green); background: var(--mint) }
+.final { color: var(--rust); background: var(--peach) }
+.running select,.final select { color: var(--ink); align-self: end }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem }
+.hint, footer { font-size: .91rem; color: var(--muted) }
+footer { padding: .5rem 0 2rem }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 .65rem; font-variant-numeric: tabular-nums; font-size: .95rem }
+td, th { text-align: left; padding: .55rem; border-bottom: 1px solid var(--edge) }
+thead { background: #edf1ef }
+tr > :nth-child(3) { color: var(--green); background: var(--mint) }
+tr > :nth-child(4) { color: var(--rust); background: var(--peach) }
+#feedback { font-weight: 600 }
+#why { border-top: 1px solid var(--edge); padding-top: .85rem; margin-top: 1rem }
+@media (max-width: 40rem) {
+  .columns { grid-template-columns: 1fr; gap: .65rem }
+  header { padding-top: 1.2rem }
+  .track { padding: .8rem .35rem }
+  .track p { padding-inline: .4rem }
+  li b { font-size: .94rem }
+  li { font-size: .76rem }
+  td, th { padding: .45rem .2rem; overflow-wrap: anywhere }
+  table { font-size: .83rem; table-layout: fixed }
+  tr > :first-child { width: 15% }
+  tr > :nth-child(2) { width: 31% }
+  button { padding-inline: .8rem }
+}
+@media print { section, table { break-inside: avoid } .actions { display: none } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">RxJS Deep Dive · Charity run worksheet</p>
+<h1>Fold — Abstracted Recursion</h1>
+<p>When can a charity issue a distance receipt? A display and a receipt printer both start at zero. Each adds the length of the next lap to the distance so far. Predict what each one sends to its reader.</p>
+</header>
+<form id="experiment">
+<section>
+<h2><span class="number">01</span> Choose the run</h2>
+<div class="columns">
+<label class="control"><strong>Source and ending</strong>
+<select id="scenario">
+<option value="full">Five laps · Complete at 11 ms</option>
+<option value="empty">No laps · Complete at 11 ms</option>
+<option value="error">Error at 6 ms</option>
+<option value="cancel">Unsubscribe at 6 ms</option>
+<option value="open">Stay open · Observe through 12 ms</option>
+</select></label>
+<div class="control">
+<label class="toggle"><input type="checkbox" id="initial"><span>Show an initial zero with <code>startWith(0)</code> after <code>scan</code></span></label>
+</div>
+</div>
+<div class="track" aria-live="polite">
+<ol id="laps" aria-label="Lap lengths and arrival times"></ol>
+<p id="ending"></p>
+</div>
+<p class="hint">Each reader subscribes at 0 ms and gets a private run of the same cold source. Times use a virtual clock. No subscription is shared.</p>
+</section>
+<section>
+<h2><span class="number">02</span> Predict the distances</h2>
+<p>Choose all the values each reader will see, in order, in kilometres. A zero counts as a value.</p>
+<div class="columns">
+<label class="running"><strong>Running display</strong>
+<code id="scanCode">scan(add, 0)</code>
+<select id="running" required></select></label>
+<label class="final"><strong>Final receipt</strong>
+<code>reduce(add, 0)</code>
+<select id="receipt" required></select></label>
+</div>
+<div class="actions">
+<button type="submit" aria-controls="trace" aria-expanded="false" id="reveal">Reveal results</button>
+<button type="button" id="reset">Try again</button>
+</div>
+</section>
+</form>
+<section id="trace" hidden>
+<h2 id="title" tabindex="-1"><span class="number">03</span> Read the trace</h2>
+<p id="feedback"></p>
+<table aria-label="Input events and emitted distances over time">
+<thead><tr><th scope="col">ms</th><th scope="col">Event</th><th scope="col">Display</th><th scope="col">Receipt</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="hint">A dash means no distance was emitted. Only times with an event or the observation boundary are shown.</p>
+<p id="why"></p>
+<p id="seed"></p>
+<p><strong>Try one change.</strong> Compare the empty run with and without the initial zero. Then compare an error with unsubscription. Can two traces show identical distances and end differently?</p>
+</section>
+</main>
+<footer>
+<p>This offline worksheet models the RxJS 7.8.2 experiment in plain JavaScript. The companion TypeScript lab runs RxJS with <code>TestScheduler</code>.</p>
+<p>Hans Schenker · Author and teaching direction<br>ChatGPT (OpenAI) · AI co-author</p>
+</footer>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const running = byId('running')
+const receipt = byId('receipt')
+const initial = byId('initial')
+const scenario = byId('scenario')
+const options = ['No values', '0', '6', '15', '1, 3, 6', '0, 1, 3, 6', '1, 3, 6, 10, 15', '0, 1, 3, 6, 10, 15']
+for (const select of [running, receipt]) {
+  select.add(new Option('Your prediction…', ''))
+  for (const value of options) select.add(new Option(value, value))
+}
+const runs = {
+  full: {
+    time: 11, event: 'Complete', completes: true,
+    note: 'The source completes at 11 ms.',
+    why: 'The running display reaches 15 km at 9 ms. Only at 11 ms does completion tell the printer that the total is final. It sends 15 km and then completes. The display completes without repeating its last value.'
+  },
+  empty: {
+    time: 11, event: 'Complete', completes: true,
+    note: 'No laps arrive. The source completes at 11 ms.',
+    why: 'With no laps, the update never runs. The printer still has its initial total, so it sends 0 km at 11 ms and completes. The display completes without any lap updates.'
+  },
+  error: {
+    time: 6, event: 'Error',
+    note: 'The source fails at 6 ms. Both readers receive an error.',
+    why: 'Both readers receive an error at 6 ms. The display has already sent 1, 3 and 6 km. The printer has accumulated 6 km, but an error never releases a final total.'
+  },
+  cancel: {
+    time: 6, event: 'Unsubscribe',
+    note: 'Both readers unsubscribe at 6 ms.',
+    why: 'At 6 ms both readers close their subscriptions. The display has already sent 1, 3 and 6 km. Neither reader receives an error or completion. The printer sends no receipt.'
+  },
+  open: {
+    time: 12, event: 'Still open',
+    note: 'No further values arrive through 12 ms. The source stays open.',
+    why: 'The display reaches 15 km at 9 ms. At 12 ms both subscriptions are still open. Silence gives the printer no reason to treat 15 km as final. The observation boundary sends no notification.'
+  }
+}
+const lapsFor = run => run === runs.empty ? [] :
+  [1, 2, 3, 4, 5].map(km => ({ km, time: 2 * km - 1 })).filter(lap => lap.time < run.time)
+const cell = (tag, content) => {
+  const el = document.createElement(tag)
+  el.textContent = content
+  return el
+}
+function hideTrace() {
+  byId('trace').hidden = true
+  byId('reveal').setAttribute('aria-expanded', 'false')
+}
+function refresh() {
+  hideTrace()
+  const run = runs[scenario.value]
+  const laps = lapsFor(run)
+  byId('laps').replaceChildren(...laps.map(({ km, time }) => {
+    const item = document.createElement('li')
+    item.append(cell('b', km + ' km'), cell('span', time + ' ms'))
+    return item
+  }))
+  byId('laps').hidden = !laps.length
+  byId('ending').textContent = run.note
+  byId('scanCode').textContent = initial.checked ? 'scan(add, 0), startWith(0)' : 'scan(add, 0)'
+  running.value = receipt.value = ''
+}
+scenario.addEventListener('change', refresh)
+initial.addEventListener('change', refresh)
+running.addEventListener('change', hideTrace)
+receipt.addEventListener('change', hideTrace)
+byId('reset').addEventListener('click', () => {
+  refresh()
+  scenario.focus()
+})
+byId('experiment').addEventListener('submit', event => {
+  event.preventDefault()
+  const run = runs[scenario.value]
+  const display = []
+  const printer = []
+  const rows = byId('rows')
+  rows.replaceChildren()
+  const format = km => km === undefined ? '—' : km + ' km'
+  const row = (time, event, preview, final) => {
+    const tr = document.createElement('tr')
+    const th = cell('th', time)
+    th.scope = 'row'
+    tr.append(th, cell('td', event), cell('td', format(preview)), cell('td', format(final)))
+    rows.append(tr)
+    if (preview !== undefined) display.push(preview)
+    if (final !== undefined) printer.push(final)
+  }
+  row(0, 'Subscribe', initial.checked ? 0 : undefined)
+  let total = 0
+  for (const { time, km } of lapsFor(run)) {
+    total += km
+    row(time, 'Lap +' + km + ' km', total)
+  }
+  row(run.time, run.event, undefined, run.completes ? total : undefined)
+  const grade = (choice, values) => choice.value === (values.join(', ') || 'No values') ? 'correct' : 'check the trace'
+  byId('feedback').textContent = 'Display · ' + grade(running, display) + '. Receipt · ' + grade(receipt, printer) + '.'
+  byId('why').textContent = run.why
+  byId('seed').textContent = initial.checked
+    ? 'The extra 0 km at subscription comes from startWith(0). It reaches the display without going through the update. The printer is unchanged.'
+    : 'The seed initializes the total. scan waits for a lap before sending its first distance.'
+  byId('trace').hidden = false
+  byId('reveal').setAttribute('aria-expanded', 'true')
+  byId('title').focus()
+})
+refresh()
+</script>
+</body>
+</html>

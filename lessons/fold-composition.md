@@ -4,6 +4,8 @@
 
 **Learning goal** · Look at the type of a fold’s answer and explain what it remembers. Predict which rule receives an input first, when a reader sees a result and which results survive an interrupted run.
 
+[Previous lesson · Fold — Abstracted Recursion](fold-abstracted-recursion.md) uses numbers on the cards. This time each card carries a function.
+
 ## Intuition · Play two roles
 
 Write **+1** on one card and **×2** on another. Reveal them in that order. Start with 3.

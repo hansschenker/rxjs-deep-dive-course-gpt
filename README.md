@@ -71,6 +71,12 @@ The counter is quiet at 50 ms and 70 ms. At which instant does the counting rule
 
 A gate and an auditor both need to know whether ticket 2 appeared. Why can the gate open at 3 ms while the auditor must wait? Revisit Erik Meijer’s Haskell list, introduce a failure at 6 ms and use the outcome to choose a pipeline.
 
+### Fold — Abstracted Recursion
+
+[Read the lesson](lessons/fold-abstracted-recursion.md) · [Predict the five endings](lessons/fold-abstracted-recursion.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/fold-abstracted-recursion/Fold-Recursion-Lab.html) · [Run the RxJS lab](labs/fold-abstracted-recursion/README.md)
+
+The display shows 15 km. Can the sponsor print a receipt yet? Extract the recursion in two Haskell functions, compare `scan` and `reduce`, then move one stop signal across the reduction.
+
 ### Fold as Abstracted Recursion and Function Composition
 
 [Read the lesson](lessons/fold-composition.md) · [Make a prediction](lessons/fold-composition.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/fold-composition/Fold-Composition-Lab.html) · [Run the RxJS lab](labs/fold-composition/README.md)
