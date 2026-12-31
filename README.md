@@ -71,6 +71,12 @@ The counter is quiet at 50 ms and 70 ms. At which instant does the counting rule
 
 A gate and an auditor both need to know whether ticket 2 appeared. Why can the gate open at 3 ms while the auditor must wait? Revisit Erik Meijer’s Haskell list, introduce a failure at 6 ms and use the outcome to choose a pipeline.
 
+### Fold as Abstracted Recursion and Function Composition
+
+[Read the lesson](lessons/fold-composition.md) · [Make a prediction](lessons/fold-composition.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/fold-composition/Fold-Composition-Lab.html) · [Run the RxJS lab](labs/fold-composition/README.md)
+
+Start at 3. The source delivers “add one” and then “double”. Why does one reader show 8 while another shows 7? Reverse the rules, remove both or change how the source ends. Check which readers have an answer to show.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2

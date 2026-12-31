@@ -51,6 +51,8 @@ A click is an occurrence. An increment is a rule. Give the same rule to a button
 
 **Higher-Order Functions and Combinators** · [Can two queries produce three updates?](lessons/higher-order-functions-and-combinators.md) Compare the signature of `pipe` with the job of `combineLatest`. Then [move the limit in the station display](labs/dsl/README.md#two-queries-three-pairs).
 
+**Fold as Abstracted Recursion and Function Composition** · [Build a function with a fold](lessons/fold-composition.md). Then [predict the output of four readers](lessons/fold-composition.md#worksheet) as two functions arrive. Can the result be used again with a different input?
+
 **Picture experiment** · [Pict and RxJS as functional DSLs](lessons/pict-and-rxjs.md) takes the same idea into the Animation Lab. Can a rule that surrounds one fish with a tank also surround a school? [Try the five predictions](lessons/pict-and-rxjs.md#worksheet--five-experiments), then separate the picture from the clock that drives it.
 
 ### 2 Compose a function that returns a sequence
