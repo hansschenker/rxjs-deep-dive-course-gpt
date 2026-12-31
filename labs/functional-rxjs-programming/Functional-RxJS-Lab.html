@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functional RxJS Programming · RxJS Deep Dive</title>
+<style>
+:root{--ink:#132f47;--teal:#00685d;--line:#c8d7de;--muted:#486276;--gold:#ffcf6b;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f6f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:18px 0 24px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;font-size:.9rem}
+header span{text-align:right;color:var(--muted)}
+svg{width:32px;vertical-align:middle;margin-right:8px}
+p,h2,h3{margin:0}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em;line-height:1.13;margin:22px 0 8px}
+h2{font-size:1.18rem;letter-spacing:-.02em}
+h3{font-size:1.03rem}
+section{margin:18px 0;border-radius:15px;padding:20px 22px;border:1px solid var(--line);background:white}
+code{font:.94em/1.55 var(--mono);overflow-wrap:anywhere}
+.board{color:white;background:var(--ink);border-color:var(--ink)}
+.board p{color:#d6e6ec;font-size:.94rem;margin:5px 0}
+.board code,.board h2 span{color:var(--gold)}
+label{font-size:.91rem;font-weight:650}
+select,button{min-height:42px;font:650 .94rem system-ui,sans-serif;color:var(--ink);background:white;border:1px solid #a5bbc6;border-radius:8px;padding:7px 10px;cursor:pointer}
+select:hover,button:hover{box-shadow:inset 0 0 0 2px #6caaa4}
+:focus-visible{outline:3px solid #167bdc;outline-offset:3px}
+.board :focus-visible{outline-color:white}
+.board h2 span{margin-right:.1em}
+label{display:block}
+select{width:100%;font-size:.91rem;padding:7px;max-width:100%;min-width:0}
+#expressions{margin:14px 0}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,31%);align-items:center;gap:4px 12px;border-top:1px solid #36556e;padding:7px 0}
+.match code{font-size:.9rem;color:#ffe1a4}
+.match p{grid-column:1/-1;margin:0;font-size:.88em}
+.match select{background:#20455d;color:white;border-color:#6c91a8}
+.match strong{color:#b4f5e0}
+.match.review strong{color:var(--gold)}
+.match.correct select{background:#0f514f;border-color:#8ddec4}
+.match.review select{background:#623f1b;border-color:#f9c06d}
+.row,nav{flex-wrap:wrap}
+button{border-color:var(--line);color:var(--teal)}
+.primary{background:var(--teal);border:1px solid var(--teal);color:white}
+.board button{background:transparent;border-color:#78a2b9;color:white}
+.board .primary{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+nav{margin-top:14px;gap:9px}
+nav p,.board nav p{font-size:.9rem;flex:1 1 260px}
+.row label{color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+article{border:1px solid var(--line);padding:15px;border-radius:11px;display:flex;flex-direction:column}
+h3{display:flex;align-items:center;gap:.5em}
+h3 span{background:#dcf1eb;color:var(--teal);border-radius:50%;font:700 .81rem/1.95rem var(--mono);text-align:center;width:1.95rem}
+pre{background:#edf5f2;color:#005a51;border-radius:8px;padding:11px;margin:12px 0;white-space:pre-wrap;min-height:168px}
+pre code{font:650 .86rem/1.5 var(--mono)}
+article p{font-size:.94rem;line-height:1.5}
+article label{margin-top:auto;padding-top:15px}
+article select{margin-top:5px}
+article .answer{margin-top:10px;font-size:.9rem}
+.answer strong{color:var(--teal)}
+article.review select{background:#fff1d7;border-color:#a66011}
+article.correct select{background:#e6f7f0;border-color:var(--teal)}
+article.review strong{color:#944900}
+aside{border-left:4px solid var(--teal);background:#eaf4f1;padding:12px 14px;margin-top:14px;font-size:.94rem}
+#timeline{display:grid;grid-template-columns:repeat(var(--count,4),minmax(0,1fr));list-style:none;padding:0;margin:10px 0 2px;gap:8px}
+#timeline li{padding:7px 10px;border-radius:5px;background:white;line-height:1.4}
+#timeline b{display:block;font:700 .89rem var(--mono);color:var(--teal);margin-bottom:4px}
+@media(max-width:680px){#timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{font-size:.88rem;color:var(--muted)}
+footer p+p{margin-top:5px}
+a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:1000px){
+ .grid{grid-template-columns:1fr}
+ article{display:grid;grid-template-columns:minmax(260px,42%) minmax(0,1fr);gap:10px 18px;align-items:start}
+ article h3,article .answer{grid-column:1/-1}
+ pre{margin:0;min-height:0;grid-row:2/4}
+ article label{padding:0}
+ .match{grid-template-columns:minmax(0,1fr) 255px}
+}
+@media(max-width:680px){
+ section{padding:15px}
+ .match{grid-template-columns:1fr;gap:7px;padding:12px 0}
+ .match code{font-size:.86rem}
+ article{display:flex;gap:0;align-items:stretch}
+ pre{margin:10px 0}
+ article label{padding-top:12px}
+ nav p{flex-basis:100%}
+ nav{justify-content:flex-end}
+}
+@media(max-width:430px){
+ header{font-size:.8rem}
+ svg{display:none}
+ section{padding:12px}
+ article{padding:10px}
+ select,button{font-size:.85rem}
+ pre code{font-size:.8rem}
+ nav{gap:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#132f47"/><path d="M5 16h22" stroke="white" stroke-width="2"/><circle cx="8" cy="16" r="3" fill="white"/><circle cx="17" cy="16" r="4" fill="#ffcf6b"/><path d="M25 10v12" stroke="white" stroke-width="2"/></svg>RxJS Deep Dive</b>
+<span>FP101x · Offline worksheet</span>
+</header>
+<h1>Functional RxJS Programming</h1>
+<p>What decision has each function already made? Identify the five levels of construction, then predict three workflows.</p>
+<noscript>Enable JavaScript to use the offline teaching model.</noscript>
+<section class="board" aria-labelledby="first">
+<h2 id="first"><span>01</span> · Match the five levels</h2>
+<p>Choose the most specific role of each expression in this design. Use each level once.</p>
+<div id="expressions"></div>
+<nav aria-label="Check the five levels">
+<p id="matches" role="status"></p>
+<button id="clearLevels">Reset</button>
+<button class="primary" id="checkLevels" aria-controls="expressions" aria-expanded="false">Check levels</button>
+</nav>
+</section>
+<section aria-labelledby="second">
+<div class="row">
+<h2 id="second">02 · Predict three workflows</h2>
+<label>Bern response time <select id="delay"><option value="500">500 ms</option><option value="200">200 ms</option></select></label>
+</div>
+<div class="grid">
+<article>
+<h3><span>A</span> State</h3>
+<pre><code>actions$.pipe(
+  accumulateState(initialModel),
+  suppressUnchanged(),
+  replayWhileObserved(1)
+)</code></pre>
+<p>A station starts empty. The actions are leave, enter, enter. The count cannot fall below zero.</p>
+<label>What appears in order?<select id="state"></select></label>
+<p class="answer" hidden></p>
+</article>
+<article>
+<h3><span>B</span> History</h3>
+<pre><code>messages$.pipe(
+  takeUntil(sessionClosed$),
+  replayKeepConnected(10)
+)</code></pre>
+<p>A reads a, then leaves. The source sends b and c. B joins the same output before the session closes.</p>
+<label>What does B get on arrival?<select id="history"></select></label>
+<p class="answer" hidden></p>
+</article>
+<article>
+<h3><span>C</span> Search</h3>
+<pre><code>searchTerms$.pipe(
+  waitForSilence(300),
+  suppressUnchanged(),
+  searchLatest(),
+  replayWhileObserved(1)
+)</code></pre>
+<p>Type B at 0 ms, Bern at 100 ms and Basel at 500 ms. The input stays open. Basel takes 100 ms.</p>
+<label>Which results reach the reader?<select id="search"></select></label>
+<p class="answer" hidden></p>
+</article>
+</div>
+<nav aria-label="Check the three workflows">
+<p id="predictions" role="status"></p>
+<button id="clearRuns">Reset</button>
+<button class="primary" id="checkRuns" aria-controls="explanation" aria-expanded="false">Check predictions</button>
+</nav>
+<aside id="explanation" hidden><strong>When does Bern lose its place?</strong> The raw keystroke arrives at 500 ms. The next distinct query reaches <code>searchLatest()</code> at 800 ms. Change Bern’s response time and try the search again.
+<ol id="timeline" aria-label="Search trace in virtual time">
+<li><b>400 ms</b>Bern starts</li>
+<li><b>500 ms</b>Basel typed</li>
+<li id="early"><b>600 ms</b>Bern arrives</li>
+<li><b>800 ms</b><span id="replaced"></span></li>
+<li><b>900 ms</b>Basel arrives</li>
+</ol></aside>
+</section>
+<footer>
+<p>This offline teaching model uses the proposed operator names. Verify the traces with the <a href="README.md">RxJS 7.8.2 lab</a> or return to the <a href="../../lessons/functional-rxjs-programming.md">course lesson</a>.</p>
+<p>Hans Schenker · Author and teaching direction &nbsp; · &nbsp; ChatGPT (OpenAI) · AI co-author</p>
+</footer>
+</main>
+<script>
+'use strict'
+const get = id => document.getElementById(id)
+const levels = ['Pure functions','Configuration functions','Curried operator factories','Named OperatorFunctions','Reactive pipelines']
+const examples = [
+  ['replayWhileObserved(1)',4,'The lifetime policy and capacity are fixed. The operator can receive a source.'],
+  ['shareReplayRefCount(true)',2,'This creates one setting, { refCount: true }.'],
+  ['messages$.pipe(takeUntil(sessionClosed$), replayKeepConnected(10))',5,'The operators now have a source. A subscriber can observe the resulting dataflow.'],
+  ['update(state, action)',1,'The rule calculates a new state from its inputs.'],
+  ['shareReplayWith',3,'Supply the lifetime policy, then the buffer size, to obtain a replay operator.']
+]
+function options(field, labels, hint) {
+  field.add(new Option(hint,''))
+  labels.forEach((text,i)=>field.add(new Option(text,String(i+1))))
+  return field
+}
+const matches = examples.map(([expression],i)=>{
+  const row=document.createElement('div')
+  row.className='match'
+  const name=document.createElement('label')
+  name.htmlFor='level'+i
+  const code=document.createElement('code')
+  code.textContent=expression
+  name.append(code)
+  const field=options(document.createElement('select'),levels.map((value,i)=>(i+1)+' · '+value),'Choose a level…')
+  field.id=name.htmlFor
+  const answer=document.createElement('p')
+  answer.className='answer'
+  answer.hidden=true
+  row.append(name,field,answer)
+  get('expressions').append(row)
+  return field
+})
+const predictions=[
+  options(get('state'),['0, 0, 1','0, 1, 2','0, 0, 1, 2'],'Choose values…'),
+  options(get('history'),['c only','No past messages','a, b, c'],'Choose messages…'),
+  options(get('search'),['Basel only','Bern only','Bern then Basel'],'Choose results…')
+]
+function results(){
+  const duration=Number(get('delay').value)
+  const arrival=400+duration
+  const replaced=arrival>800
+  get('early').hidden=replaced
+  get('replaced').textContent=replaced?'Cancel Bern, start Basel':'Basel starts'
+  get('timeline').style.setProperty('--count',replaced?4:5)
+  return [
+    [2,'startWith emits 0. The first departure leaves the count unchanged, so only the next two arrivals update the display.'],
+    [3,'A opened the connection. It stays active when A leaves, storing all three messages. The session close signal ends the feed.'],
+    [replaced?1:3,'Bern starts at 400 ms. '+(replaced?
+      'Basel replaces it at 800 ms, before its reply at '+arrival+' ms.':
+      'Its reply arrives at '+arrival+' ms, before Basel replaces the query at 800 ms.')+' Basel replies at 900 ms.']
+  ]
+}
+function exercise(fields, button, status, key, extra) {
+  const original=button.textContent
+  const feedback=fields.map(f=>f.closest('.match, article'))
+  function clear(){
+    feedback.forEach((row,i)=>{
+      row.classList.remove('correct','review')
+      row.querySelector('.answer').hidden=true
+      fields[i].removeAttribute('aria-describedby')
+    })
+    if(extra)extra.hidden=true
+    status.textContent=fields.filter(f=>f.value).length+' of '+fields.length+' selected.'
+    button.setAttribute('aria-expanded','false')
+    button.textContent=original
+  }
+  button.onclick=()=>{
+    if(button.getAttribute('aria-expanded')==='true')return clear()
+    const answers=key()
+    let correct=0
+    feedback.forEach((row,i)=>{
+      const field=fields[i]
+      const [expected,why]=answers[i]
+      const chosen=field.value!==''
+      const right=Number(field.value)===expected
+      const prefix=chosen?(right?'Correct':'Review'):'Answer'
+      if(right) correct++
+      if(chosen)row.classList.add(right?'correct':'review')
+      const target=row.querySelector('.answer')
+      const head=document.createElement('strong')
+      head.textContent=prefix+' · '+field.options[expected].text+' — '
+      target.replaceChildren(head,why)
+      target.hidden=false
+      target.id=field.id+'Answer'
+      field.setAttribute('aria-describedby',target.id)
+    })
+    if(extra)extra.hidden=false
+    status.textContent=correct+' of '+fields.length+' correct. Review the explanations above.'
+    button.setAttribute('aria-expanded','true')
+    button.textContent='Hide results'
+  }
+  fields.forEach(f=>f.onchange=clear)
+  clear()
+  return {clear,reset(){
+    fields.forEach(f=>f.selectedIndex=0)
+    clear()
+    fields[0].focus()
+  }}
+}
+const levelsGame=exercise(matches,get('checkLevels'),get('matches'),()=>examples.map(([expression,n,reason])=>[n,reason]))
+const runsGame=exercise(predictions,get('checkRuns'),get('predictions'),results,get('explanation'))
+get('clearLevels').onclick=levelsGame.reset
+get('clearRuns').onclick=()=>{get('delay').selectedIndex=0;runsGame.reset()}
+get('delay').onchange=()=>{
+  get('search').selectedIndex=0
+  runsGame.clear()
+  get('predictions').textContent='Only Bern’s response time changed. Predict the search again.'
+}
+</script>
+</body>
+</html>

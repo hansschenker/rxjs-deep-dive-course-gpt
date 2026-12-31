@@ -79,6 +79,8 @@ Two views watch the same button. A late view should see the current count. Closi
 
 **Pattern Matching in TypeScript** · [Predict what each reader sees](lessons/pattern-matching.md#worksheet) when the counter pauses and the first reader leaves. [Run the experiment](labs/pattern-matching/README.md) and add a reset action. Which decisions can the compiler check?
 
+**Functional RxJS Programming** · [Build an application vocabulary at five levels](lessons/functional-rxjs-programming.md). [Predict state, history and search](lessons/functional-rxjs-programming.md#worksheet) before [testing each operator and the complete workflows](labs/functional-rxjs-programming/README.md).
+
 ## Level 2 · Reactive Programming
 
 **How do we compose reactions over time?** Give the reader a source that can deliver information later.

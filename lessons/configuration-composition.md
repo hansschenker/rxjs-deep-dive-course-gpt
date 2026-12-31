@@ -126,6 +126,8 @@ The configured output starts a new cold execution at 8 ms. Its first a arrives a
 
 [RxJS 7.8.2 defaults](https://github.com/ReactiveX/rxjs/blob/7.8.2/src/internal/operators/shareReplay.ts#L155-L172) · [Book analysis](https://github.com/hansschenker/rxjs-deep-dive-book-gpt/blob/main/chapters/configuration-composition.md) · [Curried account example](https://github.com/hansschenker/rxjs-curried/blob/b01372f5d1e9f054c5cc32792d9e2cbd1cbd881b/examples/functional/account.ts)
 
+[Next lesson · Functional RxJS Programming](functional-rxjs-programming.md) applies the two replay policies to shared station state and message history. It adds a search workflow to test when a new term takes over.
+
 ## Essential Statements
 
 > **Configuration composition combines behavioral decisions into one operator. Operator composition combines operators into a new reactive computation.**

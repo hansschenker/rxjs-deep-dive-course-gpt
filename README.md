@@ -95,6 +95,12 @@ Two accounts use one update rule. Can they start at different balances? Compare 
 
 A station remembers one count. How can a late display receive two? Compare one configured `shareReplay` with two chained operators, then limit both buffers and check when the source disconnects.
 
+### Functional RxJS Programming
+
+[Read the lesson](lessons/functional-rxjs-programming.md) · [Predict three workflows](lessons/functional-rxjs-programming.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/functional-rxjs-programming/Functional-RxJS-Lab.html) · [Run the RxJS lab](labs/functional-rxjs-programming/README.md)
+
+Match five levels of construction to the code behind a station display. Decide when the count restarts, what the message view remembers and which search result can still arrive after the next keystroke.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2
