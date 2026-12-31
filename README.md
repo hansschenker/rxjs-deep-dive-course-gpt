@@ -65,6 +65,12 @@ Three departure days give six valid trips. Why does a reader see all six under e
 
 The counter is quiet at 50 ms and 70 ms. At which instant does the counting rule still run? Match four pairs, predict the deliveries to two readers and let the compiler find two missing decisions when you add reset.
 
+### From FP101x to RxJS
+
+[Read the lesson](lessons/fp101.md) · [Predict when each reader leaves](lessons/fp101.md#worksheet) · [Download the offline worksheet](https://github.com/hansschenker/rxjs-deep-dive-course-gpt/raw/refs/heads/main/labs/fp101/Decisive-Event-Lab.html) · [Run the TypeScript lab](labs/fp101/README.md)
+
+A gate and an auditor both need to know whether ticket 2 appeared. Why can the gate open at 3 ms while the auditor must wait? Revisit Erik Meijer’s Haskell list, introduce a failure at 6 ms and use the outcome to choose a pipeline.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2

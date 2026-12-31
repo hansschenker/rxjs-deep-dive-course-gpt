@@ -83,6 +83,8 @@ Two views watch the same button. A late view should see the current count. Closi
 
 Give one ticket reader two jobs. First ask for one reading. Then ask to follow the readings as passengers arrive. The station name has the same type in both jobs. What changes is how many times an answer can arrive and how long we stay connected.
 
+**From FP101x to RxJS** · [Turn Erik Meijer’s list into a sequence of arrivals](lessons/fp101.md). A gate and an auditor agree on the answer when the scanner finishes. [Change the ending at 6 ms](lessons/fp101.md#worksheet) and derive a test that distinguishes the readers.
+
 ### 4 Wait for one outcome
 
 The Scala course introduces Futures. Our JavaScript example uses a ticket reader that returns a Promise. Its eventual outcome can be a station or a failure. The traveller can also click a favourite station while waiting.

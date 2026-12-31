@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When can we answer? · RxJS Deep Dive</title>
+<style>
+:root { --ink:#132f47; --teal:#00685d; --line:#c8d7de; --muted:#486276; --gold:#ffcf6b; --mono:ui-monospace,Consolas,monospace }
+* { box-sizing:border-box }
+body { margin:0; background:#f4f6f4; color:var(--ink); font:16px/1.45 system-ui,sans-serif }
+main { width:min(1060px,94%); margin:auto; padding:18px 0 }
+header,nav,.bar { display:flex; align-items:center; justify-content:space-between; gap:10px }
+header { padding-bottom:12px; border-bottom:1px solid var(--line); font-size:.9rem }
+header span { color:var(--muted); text-align:right }
+svg { width:32px; vertical-align:middle; margin-right:8px }
+h1 { font-size:clamp(1.75rem,4vw,2.5rem); line-height:1.12; letter-spacing:-.04em; margin:18px 0 8px }
+h2,p { margin:0 }
+h2 { font-size:1.2rem; letter-spacing:-.02em }
+code { font: .89rem/1.4 var(--mono); overflow-wrap:anywhere }
+section { margin:16px 0; background:white; border:1px solid var(--line); border-radius:15px; padding:18px 22px }
+.board { background:var(--ink); color:white; border-color:var(--ink) }
+.bar,.endings,nav { flex-wrap:wrap }
+.endings { display:flex; gap:6px }
+button,select { font:650 .9rem system-ui,sans-serif; padding:9px 12px; min-height:42px; border:1px solid #a5bbc6; background:white; color:var(--ink); border-radius:8px; cursor:pointer }
+.endings button { background:#23475f; color:white; border-color:#638398 }
+.endings button[aria-pressed=true] { color:var(--ink); background:var(--gold); border-color:var(--gold) }
+button:hover,select:enabled:hover { box-shadow:inset 0 0 0 2px #6caaa4 }
+:focus-visible { outline:3px solid #167bdc; outline-offset:3px }
+.board :focus-visible { outline-color:white }
+ol { margin:16px 0 0; padding:0; list-style:none; display:flex }
+li { flex:1 1 0; text-align:center; position:relative; isolation:isolate }
+li:first-child { text-align:left }
+li:last-child { text-align:right; color:var(--gold) }
+li:before { position:absolute; content:""; inset:21px 0 auto; border-bottom:2px solid #69899d; z-index:-1 }
+li b { display:inline-block; font:700 1.1rem/42px var(--mono); min-width:42px; border-radius:25px; background:#b8eddc; color:var(--ink) }
+li:first-child b,li:last-child b { padding:0 13px; color:inherit; font:650 .9rem/42px system-ui,sans-serif; background:#23475f }
+li:last-child b { border:1px solid currentColor; line-height:40px }
+li span { display:block; font-size:.82rem; margin-top:5px; color:#d6e6ec }
+#sheet { margin:12px 0 }
+.row { display:grid; grid-template-columns:minmax(0,3fr) 106px minmax(0,4fr); align-items:center; gap:16px; min-height:78px; padding:10px 0; border-top:1px solid var(--line) }
+.row:last-child { border-bottom:1px solid var(--line) }
+label { font-weight:650 }
+label code { display:block; margin-top:4px; font-size:.82rem; color:var(--muted) }
+select { width:100%; padding-inline:7px }
+select:disabled { opacity:1; color:var(--ink); background:#eff3f4; cursor:default }
+.answer { font-size:.89rem; color:var(--muted) }
+.answer strong { display:block; font-size:.92rem; color:var(--teal); margin-bottom:2px }
+.answer strong.miss { color:#923f1c }
+#reveal { background:var(--teal); color:white; border-color:var(--teal) }
+#status { font-size:.92rem; color:var(--muted) }
+footer { color:var(--muted); font-size:.86rem; line-height:1.5 }
+a { color:var(--teal); text-underline-offset:3px }
+@media(max-width:780px) {
+  section { padding:15px }
+  .row { grid-template-columns:minmax(0,1fr) 95px; gap:8px 12px }
+  .answer { grid-column:1/-1 }
+  .board h2 { width:100% }
+  .endings { width:100% }
+  .endings button { flex:1; padding:6px; font-size:.83rem }
+}
+@media(max-width:560px) {
+  svg { display:none }
+  header { font-size:.8rem }
+  .board { padding:12px 9px }
+  li b { min-width:28px; line-height:30px; font-size:.94rem }
+  li:first-child b,li:last-child b { padding:0 6px; font-size:.76rem; line-height:30px }
+  li:last-child b { line-height:28px }
+  li:before { top:15px }
+  li span { font-size:.69rem; white-space:nowrap }
+  #status { flex-basis:100% }
+  .row { grid-template-columns:minmax(0,1fr) 89px }
+  select { font-size:1rem; padding-inline:3px }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<b><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#132f47"/><path d="M5 16h22" stroke="white" stroke-width="2"/><circle cx="8" cy="16" r="3" fill="white"/><circle cx="17" cy="16" r="4" fill="#ffcf6b"/><path d="M25 10v12" stroke="white" stroke-width="2"/></svg>RxJS Deep Dive</b>
+<span>FP101x · Offline worksheet</span>
+</header>
+<h1>When can we answer?</h1>
+<p>Five pipelines start at 0 ms. Each gets its own cold source on the same virtual clock. No subscriptions are shared.</p>
+<noscript>Enable JavaScript to use this worksheet.</noscript>
+<section class="board" aria-labelledby="source">
+<div class="bar">
+<h2 id="source">Choose an ending</h2>
+<div class="endings" role="group" aria-labelledby="source">
+<button>Complete at 11 ms</button><button>Error at 6 ms</button><button>Unsubscribe at 6 ms</button>
+</div>
+</div>
+<ol id="events" aria-label="Event order for a source that stays connected. Spacing is schematic." role="list"></ol>
+</section>
+<section aria-labelledby="prompt">
+<h2 id="prompt">When does each subscription close?</h2>
+<p>Predict a time for each row, then reveal the outputs. Change the ending to test the same five questions again.</p>
+<div id="sheet"></div>
+<nav aria-label="Check your predictions">
+<p role="status" id="status" aria-atomic="true"></p>
+<button id="reveal">Reveal results</button>
+</nav>
+</section>
+<footer>
+<p>This teaching model shows fixed traces. Run the <a href="https://github.com/hansschenker/rxjs-deep-dive-course-gpt/tree/main/labs/fp101">RxJS 7.8.2 tests</a> to check the outputs and subscription times.</p>
+<p>Hans Schenker · Author and teaching direction &nbsp; · &nbsp; ChatGPT (OpenAI) · AI co-author</p>
+</footer>
+</main>
+<script>
+const get = id => document.getElementById(id)
+const endings = [...document.querySelectorAll('.endings button')]
+const terminal = [['Complete',11], ['Error',6], ['Cancel',6]]
+const schedule = [['Start',0],[3,1],[2,3],[4,5],[1,7],[5,9]]
+// Each trace specifies the normal answer and the point at which the pipeline emits it.
+const traces = [
+  ['Does 2 occur?', 'findIndex(x => x === 2), map(i => i >= 0)', 3, 'true',
+    'The first match settles the search. The pipeline disconnects immediately.'],
+  ['Does 2 occur? Use a fold.', 'reduce((seen, x) => seen || x === 2, false)', 11, 'true',
+    'The accumulator holds true at 3 ms. Only completion releases the answer.'],
+  ['Does 9 occur?', 'findIndex(x => x === 9), map(i => i >= 0)', 11, 'false',
+    'Completion rules out another value. The search returns −1 and the comparison gives false.'],
+  ['What arrives at index 2?', 'elementAt(2, null)', 5, '4',
+    'Counting from zero, the third arrival supplies the answer. The pipeline disconnects immediately.'],
+  ['What is the full sorted list?', 'toArray(), map(numericSort)', 11, '[1,2,3,4,5]',
+    'The last value arrives at 9 ms. Completion releases the array for sorting.']
+]
+function node(tag,text) {
+  const el = document.createElement(tag)
+  el.textContent = text
+  return el
+}
+const rows = traces.map(([title,code,ms,value,why],i) => {
+  const row = document.createElement('div')
+  row.className = 'row'
+  const label = node('label', title)
+  label.append(node('code',code))
+  const select = document.createElement('select')
+  label.htmlFor = select.id = 'choice-' + i
+  select.add(new Option('Guess',''))
+  for (const time of [3,5,6,9,11]) select.add(new Option(time+' ms',time))
+  const result = document.createElement('div')
+  result.className = 'answer'
+  row.append(label,select,result)
+  get('sheet').append(row)
+  return { select, result, ms, value, why }
+})
+let ending = 0
+let shown = false
+function reset(index) {
+  ending = index
+  shown = false
+  endings.forEach((button,i) => button.setAttribute('aria-pressed',String(i===ending)))
+  const last = terminal[ending]
+  const events = schedule.filter(([,ms]) => ms < last[1]).concat([last])
+  get('events').replaceChildren(...events.map(([name,ms]) => {
+    const item = document.createElement('li')
+    item.append(node('b',name),node('span',ms+' ms'))
+    return item
+  }))
+  for (const { select, result } of rows) {
+    select.value = ''
+    select.disabled = false
+    result.textContent = 'Output hidden'
+  }
+  get('status').textContent = endings[index].textContent + ' · Compare the first two rows.'
+  get('reveal').textContent = 'Reveal results'
+}
+function reveal() {
+  shown = true
+  let guesses = 0, hits = 0
+  for (const { select, result, ms, value, why } of rows) {
+    const earlyEnd = terminal[ending][1] < ms
+    const close = earlyEnd ? 6 : ms
+    const guess = Number(select.value)
+    const correct = guess === close
+    if (guess) guesses++
+    if (correct) hits++
+    select.disabled = true
+    const verdict = !guess ? '' : correct ? 'Correct · ' : 'Check · '
+    const outcome = !earlyEnd ? value+' then complete' : ending===1 ? 'Error' : 'Unsubscribed silently'
+    const title = node('strong',verdict + outcome + ' at ' + close + ' ms')
+    if (guess && !correct) title.className = 'miss'
+    const reason = !earlyEnd ? why : ending===1
+      ? 'The source failed before completion. The pending pipeline sends the error without a value.'
+      : 'The subscription closes without a value, completion or error.'
+    result.replaceChildren(title,reason)
+  }
+  const score = guesses ? hits+' of '+guesses+' predictions correct. ' : ''
+  get('status').textContent = score + (ending===0
+    ? 'Both searches for 2 return true. Their subscriptions differ by 8 ms.'
+    : 'The first search has closed. The fold still holds true internally at the cutoff.')
+  get('reveal').textContent = 'Try again'
+}
+endings.forEach((button,i) => button.onclick = () => { if (i !== ending) reset(i) })
+get('reveal').onclick = () => {
+  if (shown) { reset(ending); rows[0].select.focus() }
+  else reveal()
+}
+reset(0)
+</script>
+</body>
+</html>
