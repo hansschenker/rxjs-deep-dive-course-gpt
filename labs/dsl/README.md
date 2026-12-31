@@ -70,6 +70,18 @@ The [offline page](Combinators-Lab.html) replays the two reference runs. If you 
 
 [Predict the missing name](../../lessons/composable-behaviors.md) · [Worksheet](../../lessons/composable-behaviors.md#worksheet) · [Read the trace code](composable-behaviors.mts) · [Eight checks](composable-behaviors.test.mts)
 
-From this directory run `npm ci` once. Use `npm run demo:behaviors` for the six recorded runs and `npm test` for all three sets of checks. Each run uses a fresh virtual clock and private lookups.
+From this directory run `npm ci` once. Use `npm run demo:behaviors` for the six recorded runs and `npm test` for the full suite. Each run uses a fresh virtual clock and private lookups.
 
 Follow **Bern** at 100 ms. When is the query projected? Does a connection start? Compare the two runs with only Ber on screen. Finally, let the only reader leave a queue at 120 ms. Look for the projected query that never starts in one run and the queued query that is never projected in another.
+
+## Dependent generators
+
+[Lesson](../../lessons/dependent-generators.md) · [Worksheet](../../lessons/dependent-generators.md#worksheet) · [TypeScript](dependent-generators.mts) · [Demo](dependent-generators-demo.mts) · [Eight checks](dependent-generators.test.mts)
+
+From this directory use Node.js 22 or later. Run `npm ci` once, then `npm run demo:generators` and `npm test`.
+
+1. Follow `x = 2`. The return range offers 2 and 3. Find both pairs in the ordered six-pair result.
+2. Compare the synchronous and timed runs. Under which two policies does `(2,2)` arrive at 25 ms? Look at 30 ms to distinguish them.
+3. Leave at 18 ms. Read `projected` and `connected` separately. Which queue holds a description for day 2 when the reader leaves?
+
+The clock is virtual. Each row takes one pair per 10 ms tick. Each run starts fresh and shares no connections.

@@ -53,6 +53,12 @@ The clerk wants **up to two** useful searches on a receipt. The auditor wants **
 
 The traveller switches to French ten milliseconds after the second station query. Can the display still change? Combine two predicates with `and`, two operators with `pipe` and two sources with `combineLatest`. Move `take(2)` to find out what the limit counts.
 
+### Dependent Generators and Higher-Order Observables
+
+[Read the lesson](lessons/dependent-generators.md) · [Predict the four results](lessons/dependent-generators.md#worksheet) · [Run the TypeScript lab](labs/dsl/README.md#dependent-generators)
+
+Three departure days give six valid trips. Why does a reader see all six under every policy in the first run? Allow just one pair through every 10 ms per row. Now look for `(2,2)` and `(1,3)`.
+
 ## Introduction · Our RxJS Journey
 
 **[Watch Lesson 00 in your browser](https://netxpert.ch/rxjs-deep-dive-course-gpt/)** · 2 min 50 sec · English AI narration and captions · RxJS 7.8.2
